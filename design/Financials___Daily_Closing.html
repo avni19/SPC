@@ -1,0 +1,818 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financials &amp; Daily Closing — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SP</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Owner · Bengaluru</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Cash &amp; P&amp;L</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Financials &amp; Daily Closing</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Cash-drawer reconciliation, petty cash expenses, and monthly P&amp;L ledger</p>
+            </div>
+          </div>
+
+          <!-- Switcher Tabs -->
+          <div role="tablist" aria-label="Financial views" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" type="button" id="tab-closing" aria-selected="true" onclick="switchFinanceTab(&#39;closing&#39;)" class="fin-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm">Daily Cash Closing</button>
+            <button role="tab" type="button" id="tab-expenses" aria-selected="false" onclick="switchFinanceTab(&#39;expenses&#39;)" class="fin-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Expenses Ledger</button>
+            <button role="tab" type="button" id="tab-pnl" aria-selected="false" onclick="switchFinanceTab(&#39;pnl&#39;)" class="fin-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Monthly P&amp;L</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- KPI Summary Strip -->
+        <section aria-label="Today&#39;s financial snapshot" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Cash Inflow Today</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">payments</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹64,950.00</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">POS ₹56,450 · Receipts ₹8,500</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">UPI &amp; Bank Settlements</span>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">qr_code_2</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹1,14,820.00</p>
+            <p class="font-body text-body-sm text-success tabular-nums">14 verified transfers today</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shop Expenses Today</span>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">receipt_long</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹4,680.00</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4 vouchers recorded in cash</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Expected Closing Cash</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Pending Close</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-primary tabular-nums">₹72,270.00</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Includes ₹12,000 opening float</p>
+          </div>
+        </section>
+
+        <!-- PANEL 1: DAILY CASH CLOSING -->
+        <section id="panel-closing" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Cash Drawer Reconciliation & Note Counter -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Shift Cash-Drawer Reconciliation</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">25 Dec 2026 · Counter #1 · Assigned to Ramesh K.</p>
+              </div>
+              <span id="close-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Open Shift</span>
+            </div>
+
+            <div class="p-5 flex flex-col gap-6">
+              <!-- System Cash Formula Breakdown -->
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Opening Float</span>
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹12,000.00</p>
+                </div>
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">+ Cash Inflow</span>
+                  <p class="font-mono text-mono-md text-success tabular-nums">₹64,950.00</p>
+                </div>
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">- Cash Expenses</span>
+                  <p class="font-mono text-mono-md text-light-error tabular-nums">₹4,680.00</p>
+                </div>
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">= Expected Cash</span>
+                  <p class="font-mono text-mono-md text-light-primary font-semibold tabular-nums">₹72,270.00</p>
+                </div>
+              </div>
+
+              <!-- Physical Note & Coin Counter -->
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Physical Cash Count</h3>
+                  <button type="button" onclick="autoFillExact()" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-body text-label-sm">Match Expected</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹500 ×</span>
+                    <input type="number" min="0" value="110" data-denom="500" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹55,000</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹200 ×</span>
+                    <input type="number" min="0" value="54" data-denom="200" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹10,800</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹100 ×</span>
+                    <input type="number" min="0" value="52" data-denom="100" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹5,200</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹50 ×</span>
+                    <input type="number" min="0" value="18" data-denom="50" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹900</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹20 ×</span>
+                    <input type="number" min="0" value="12" data-denom="20" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹240</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 px-3 py-2 rounded border border-light-outline-variant bg-light-surface">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums w-16">₹10 / Coins</span>
+                    <input type="number" min="0" value="130" data-denom="1" oninput="recalcDrawer()" class="denom-input w-20 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-0">
+                    <span class="denom-total font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-24 text-right">₹130</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Counted Total & Variance Bar -->
+              <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Actual Counted Cash</span>
+                  <span id="actual-counted" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹72,270.00</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Drawer Variance</span>
+                  <span id="drawer-variance" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">₹0.00 · Balanced</span>
+                </div>
+              </div>
+
+              <!-- Handover & Next-Day Float -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Retain Next-Day Float (₹)</span>
+                  <input type="number" id="next-float" value="12000" class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Closing Remarks</span>
+                  <input type="text" id="close-notes" placeholder="e.g., ₹60,270 kept in safe for HDFC deposit" class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:border-light-primary focus:ring-0">
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">
+                <button type="button" onclick="showToast(&#39;Cash closing summary exported to PDF&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-lg">Download Shift Sheet</button>
+                <button type="button" id="submit-close-btn" onclick="submitDailyClose()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg">Lock &amp; Submit Daily Close</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Recent Daily Closings Log -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Recent Daily Closings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Verified by owner remotely</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant">
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">24 Dec 2026</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Closed by Suresh M. · 8:24 PM</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹58,420.00</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Balanced</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">23 Dec 2026</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Closed by Ramesh K. · 8:31 PM</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹64,180.00</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums">-₹120.00</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">22 Dec 2026</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Closed by Ramesh K. · 8:15 PM</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹49,950.00</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Balanced</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">21 Dec 2026</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Closed by Suresh M. · 8:19 PM</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹71,300.00</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Balanced</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">20 Dec 2026</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Closed by Ramesh K. · 8:28 PM</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-mono-md text-light-on-surface tabular-nums">₹53,610.00</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Balanced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: EXPENSES LEDGER -->
+        <section id="panel-expenses" hidden class="flex flex-col gap-4">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Shop Expenses &amp; Petty Cash Vouchers</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">December 2026 · Total ₹42,890.00 across 28 vouchers</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select aria-label="Filter expense category" class="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm focus:border-light-primary focus:ring-0">
+                  <option>All Categories</option>
+                  <option>Freight &amp; Transport</option>
+                  <option>Packing &amp; Supplies</option>
+                  <option>Utilities &amp; Rent</option>
+                  <option>Staff Welfare</option>
+                </select>
+                <button type="button" onclick="toggleExpenseForm()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span>Record Expense</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Quick-Add Expense Form -->
+            <div id="expense-form" hidden class="p-4 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+              <label class="flex flex-col gap-1 sm:col-span-2">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Description</span>
+                <input type="text" id="exp-desc" placeholder="e.g., Porter delivery to Bommasandra" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Category</span>
+                <select id="exp-cat" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md">
+                  <option>Freight &amp; Transport</option>
+                  <option>Packing &amp; Supplies</option>
+                  <option>Utilities &amp; Rent</option>
+                  <option>Staff Welfare</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Amount (₹)</span>
+                <input type="number" id="exp-amt" placeholder="450" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <button type="button" onclick="addExpenseRow()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-sm">Save Voucher</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Voucher</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Date</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Category</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Description</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Paid By</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="expense-tbody" class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-412</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">25 Dec</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">Freight &amp; Transport</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Tempo freight from Peenya Industrial Area (GRN-884)</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Petty Cash · Ramesh K.</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹2,450.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-411</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">25 Dec</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">Packing &amp; Supplies</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Corrugated cartons, BOPP tape &amp; bubble wrap</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Petty Cash · Suresh M.</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹1,380.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-410</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">25 Dec</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">Staff Welfare</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Shop tea, snacks &amp; drinking water cans</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Petty Cash · Ramesh K.</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹450.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-409</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">25 Dec</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">Freight &amp; Transport</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Auto courier dispatch to Jigani Industrial Estate</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Petty Cash · Ramesh K.</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹400.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-408</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">24 Dec</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">Utilities &amp; Rent</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">BESCOM Commercial Electricity Bill (Shop &amp; Godown)</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">HDFC UPI · Owner</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹6,840.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: MONTHLY P&L -->
+        <section id="panel-pnl" hidden class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Trading &amp; Gross Profit (Dec 2026)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Calculated using Weighted Average Cost (WAC)</p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">24.8% Margin</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface">Gross Sales (Excl. GST)</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹18,42,600.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface-variant">Less: Sales Returns &amp; Credit Notes</span>
+                <span class="font-mono text-mono-md text-light-error tabular-nums">- ₹24,100.00</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-t border-light-outline-variant">
+                <span class="font-body text-label-lg text-light-on-surface">Net Revenue</span>
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">₹18,18,500.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface-variant">Less: Cost of Goods Sold (WAC)</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">- ₹13,67,510.00</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-headline text-title-md text-light-on-surface">Gross Profit</span>
+                <span class="font-mono text-mono-md text-success font-semibold tabular-nums">₹4,50,990.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Operating Expenses &amp; Net Profit</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">1 Dec – 25 Dec 2026 MTD</p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums">16.5% Net</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface">Shop Rent &amp; Godown Lease</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹48,000.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface">Staff Salaries (3 Employees)</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹58,500.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface">Freight, Packing &amp; Petty Cash</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹36,050.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-light-on-surface">Utilities, Internet &amp; Software</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹8,400.00</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded bg-success-container border border-light-outline-variant">
+                <span class="font-headline text-title-md text-on-success-container">Net Operating Profit</span>
+                <span class="font-mono text-mono-md text-on-success-container font-semibold tabular-nums">₹3,00,040.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded shadow-lg flex items-center gap-3 font-body text-body-md">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const EXPECTED_CASH = 72270;
+
+    function toggleMobileNav(open) {
+      const aside = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        aside.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        aside.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchFinanceTab(tab) {
+      const tabs = ['closing', 'expenses', 'pnl'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const isActive = t === tab;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'fin-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm';
+          panel.removeAttribute('hidden');
+        } else {
+          btn.className = 'fin-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function formatINR(num) {
+      return '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function recalcDrawer() {
+      const inputs = document.querySelectorAll('.denom-input');
+      let total = 0;
+      inputs.forEach(inp => {
+        const count = Math.max(0, parseInt(inp.value || '0', 10));
+        const denom = parseInt(inp.dataset.denom, 10);
+        const lineTotal = count * denom;
+        total += lineTotal;
+        const label = inp.parentElement.querySelector('.denom-total');
+        if (label) label.textContent = '₹' + lineTotal.toLocaleString('en-IN');
+      });
+
+      document.getElementById('actual-counted').textContent = formatINR(total);
+      const diff = total - EXPECTED_CASH;
+      const badge = document.getElementById('drawer-variance');
+
+      if (diff === 0) {
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums';
+        badge.textContent = '₹0.00 · Balanced';
+      } else if (diff > 0) {
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums';
+        badge.textContent = '+' + formatINR(diff) + ' · Excess';
+      } else {
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-mono-sm tabular-nums';
+        badge.textContent = '-' + formatINR(diff) + ' · Shortage';
+      }
+    }
+
+    function autoFillExact() {
+      const values = [110, 54, 52, 18, 12, 130];
+      document.querySelectorAll('.denom-input').forEach((inp, idx) => {
+        inp.value = values[idx];
+      });
+      recalcDrawer();
+      showToast('Denomination counts matched to expected ₹72,270.00');
+    }
+
+    function submitDailyClose() {
+      const badge = document.getElementById('close-status-badge');
+      badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm';
+      badge.textContent = 'Closed & Locked';
+      const btn = document.getElementById('submit-close-btn');
+      btn.textContent = 'Shift Locked';
+      btn.disabled = true;
+      btn.className = 'px-4 py-2 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-lg cursor-not-allowed';
+      showToast('Daily close locked & synced with Owner Control Centre');
+    }
+
+    function toggleExpenseForm() {
+      const form = document.getElementById('expense-form');
+      if (form.hasAttribute('hidden')) {
+        form.removeAttribute('hidden');
+      } else {
+        form.setAttribute('hidden', '');
+      }
+    }
+
+    function addExpenseRow() {
+      const desc = document.getElementById('exp-desc').value.trim();
+      const cat = document.getElementById('exp-cat').value;
+      const amt = parseFloat(document.getElementById('exp-amt').value || '0');
+      if (!desc || amt <= 0) {
+        showToast('Enter a valid expense description and amount');
+        return;
+      }
+      const tbody = document.getElementById('expense-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-light-surface-container-low/50';
+      tr.innerHTML = `
+        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">EXP-2026-413</td>
+        <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">25 Dec</td>
+        <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">${cat}</span></td>
+        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">${desc}</td>
+        <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Petty Cash · Owner</td>
+        <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">${formatINR(amt)}</td>
+      `;
+      tbody.prepend(tr);
+      document.getElementById('exp-desc').value = '';
+      document.getElementById('exp-amt').value = '';
+      document.getElementById('expense-form').setAttribute('hidden', '');
+      showToast('Expense voucher EXP-2026-413 recorded');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 3200);
+    }
+  </script>
+
+
+</body></html>

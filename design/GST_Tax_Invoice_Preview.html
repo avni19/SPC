@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Tax Invoice Preview — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SP</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Owner · Bengaluru</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Tax Invoice</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <a href="#sales-pos" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>POS</span>
+            </a>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Tax Invoice INV-2026-1854</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">GST-compliant B2B selling invoice ready for print or WhatsApp</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="copy-select" onchange="updateCopyLabel()" aria-label="Invoice copy type" class="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm focus:border-light-primary focus:ring-0">
+              <option value="Original for Recipient">Original for Recipient</option>
+              <option value="Duplicate for Transporter">Duplicate for Transporter</option>
+              <option value="Triplicate for Supplier">Triplicate for Supplier</option>
+            </select>
+            <button type="button" onclick="showToast(&#39;Invoice PDF sent to Sri Lakshmi Borewells via WhatsApp&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">share</span>
+              <span>WhatsApp</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Tax Invoice INV-2026-1854 queued for A4 PDF export&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span>Print / PDF</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main A4 Invoice Sheet -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1040px] w-full mx-auto">
+        <article aria-label="GST Tax Invoice" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+
+          <!-- 1. Letterhead & Invoice Meta -->
+          <div class="p-6 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                  <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                  <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-light-on-surface">SHIV PNEUMATIC COMPANY (SPC)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">No. 42, S.J.P. Road, Bengaluru - 560002, Karnataka</p>
+                <p class="font-mono text-mono-sm text-light-on-surface">GSTIN: 29AABCS1429B1Z5 · State Code: 29</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Ph: +91 80 2223 4890 · sales@shivpneumatic.com</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:items-end gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-headline text-label-sm">TAX INVOICE</span>
+                <span class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-body text-label-sm">PAID</span>
+              </div>
+              <p id="copy-label" class="font-body text-body-sm text-light-on-surface-variant">Original for Recipient</p>
+              <p class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">INV-2026-1854</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Date: 25 Dec 2026 · 04:48 PM</p>
+            </div>
+          </div>
+
+          <!-- 2. Buyer & Payment Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant border-b border-light-outline-variant bg-light-surface-container-low/40">
+            <div class="p-5 flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Billed To (Customer)</span>
+              <p class="font-headline text-title-md text-light-on-surface">Sri Lakshmi Borewells &amp; Engineering</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Plot 18, Peenya Industrial Area Phase II, Bengaluru - 560058</p>
+              <p class="font-mono text-mono-sm text-light-on-surface">GSTIN: 29AADFL8821K1Z9 · Place of Supply: Karnataka (29)</p>
+            </div>
+
+            <div class="p-5 grid grid-cols-2 gap-3">
+              <div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Payment Mode</span>
+                <p class="font-body text-label-lg text-light-on-surface">HDFC UPI Verified</p>
+              </div>
+              <div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">UTR / Ref No.</span>
+                <p class="font-mono text-mono-sm text-light-on-surface tabular-nums">UPI63591844201</p>
+              </div>
+              <div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Billed By</span>
+                <p class="font-body text-body-md text-light-on-surface">Ramesh Kumar</p>
+              </div>
+              <div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Dispatch</span>
+                <p class="font-body text-body-md text-light-on-surface">Counter Handover</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Line Items Table -->
+          <div class="overflow-x-auto border-b border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">#</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Product Description</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">HSN</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Qty</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Rate</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Disc</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Taxable</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">GST</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">1</td>
+                  <td class="px-4 py-3">
+                    <p class="font-body text-label-lg text-light-on-surface">LT Button Bit 115mm (6-Spline)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SKU: SPC-BIT-115 · Rack A-12</p>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">8467</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">4 Nos</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹2,200.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">5%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹8,360.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface font-semibold text-right tabular-nums">₹9,864.80</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">2</td>
+                  <td class="px-4 py-3">
+                    <p class="font-body text-label-lg text-light-on-surface">Pneumatic PU Hose 8mm (100m Roll)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SKU: SPC-HOSE-08 · Rack B-04</p>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">3917</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">2 Rolls</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹1,800.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">0%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹3,600.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface font-semibold text-right tabular-nums">₹4,248.00</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">3</td>
+                  <td class="px-4 py-3">
+                    <p class="font-body text-label-lg text-light-on-surface">Castrol CRB Plus 20W-40 (5L Can)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SKU: SPC-OIL-5L · Rack D-02</p>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">2710</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">1 Can</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹600.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">0%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹600.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface font-semibold text-right tabular-nums">₹708.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 4. HSN Tax Summary & Totals -->
+          <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-b border-light-outline-variant">
+            <div class="md:col-span-7 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-label-lg text-light-on-surface mb-2">HSN Tax Breakup</h3>
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-body text-label-sm">
+                      <th class="py-1.5">HSN</th>
+                      <th class="py-1.5 text-right">Taxable</th>
+                      <th class="py-1.5 text-right">CGST (9%)</th>
+                      <th class="py-1.5 text-right">SGST (9%)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant font-mono text-mono-sm tabular-nums">
+                    <tr>
+                      <td class="py-1.5">8467</td>
+                      <td class="py-1.5 text-right">₹8,360.00</td>
+                      <td class="py-1.5 text-right">₹752.40</td>
+                      <td class="py-1.5 text-right">₹752.40</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5">3917</td>
+                      <td class="py-1.5 text-right">₹3,600.00</td>
+                      <td class="py-1.5 text-right">₹324.00</td>
+                      <td class="py-1.5 text-right">₹324.00</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5">2710</td>
+                      <td class="py-1.5 text-right">₹600.00</td>
+                      <td class="py-1.5 text-right">₹54.00</td>
+                      <td class="py-1.5 text-right">₹54.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Amount in Words:</span>
+                <p class="font-body text-label-lg text-light-on-surface">INR Fourteen Thousand Eight Hundred Twenty-One Only</p>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 p-5 flex flex-col justify-between gap-3 bg-light-surface-container-low/40">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-light-on-surface-variant">Taxable Subtotal</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹12,560.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-light-on-surface-variant">CGST (9%)</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,130.40</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-light-on-surface-variant">SGST (9%)</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,130.40</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Round Off</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+ ₹0.20</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-headline text-title-md text-light-on-surface">Grand Total</span>
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">₹14,821.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Bank Details, UPI QR & Authorized Signatory -->
+          <div class="p-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded border border-light-outline-variant bg-light-surface p-2 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 36 36" width="64" height="64" fill="currentColor" class="text-light-on-surface" aria-label="UPI Payment QR">
+                  <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="5" y="5" width="4" height="4"></rect>
+                  <rect x="24" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="27" y="5" width="4" height="4"></rect>
+                  <rect x="2" y="24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="5" y="27" width="4" height="4"></rect>
+                  <rect x="15" y="4" width="3" height="3"></rect><rect x="19" y="8" width="3" height="3"></rect>
+                  <rect x="15" y="15" width="6" height="6"></rect><rect x="4" y="16" width="4" height="3"></rect>
+                  <rect x="25" y="16" width="4" height="3"></rect><rect x="16" y="25" width="4" height="4"></rect>
+                  <rect x="24" y="24" width="4" height="4"></rect><rect x="30" y="29" width="4" height="4"></rect>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-body text-label-sm text-light-on-surface">Bank &amp; UPI Details</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">HDFC Bank · S.J.P. Road, Bengaluru</p>
+                <p class="font-mono text-mono-sm text-light-on-surface tabular-nums">A/c: 50200048192011 · IFSC: HDFC0000142</p>
+                <p class="font-mono text-mono-sm text-light-primary">UPI: shivpneumatic@hdfcbank</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:items-end gap-4 max-w-sm">
+              <p class="font-body text-body-sm text-light-on-surface-variant sm:text-right text-pretty">Declaration: Goods once sold will not be taken back without original invoice. Subject to Bengaluru jurisdiction.</p>
+              <div class="pt-6 border-t border-light-outline-variant w-52 text-center sm:text-right">
+                <p class="font-body text-label-sm text-light-on-surface">For Shiv Pneumatic Company</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Authorized Signatory</p>
+              </div>
+            </div>
+          </div>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded shadow-lg flex items-center gap-3 font-body text-body-md">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Ready</span>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      const aside = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        aside.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        aside.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function updateCopyLabel() {
+      const val = document.getElementById('copy-select').value;
+      document.getElementById('copy-label').textContent = val;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 3200);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers &amp; Suppliers — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SP</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Owner · Bengaluru</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Receivables &amp; Payables</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Customers &amp; Suppliers</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">B2B/B2C credit receivables, GSTIN profiles, and supplier payables</p>
+            </div>
+          </div>
+
+          <!-- Switcher Tabs -->
+          <div role="tablist" aria-label="Party type" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" type="button" id="tab-customers" aria-selected="true" onclick="switchPartyTab(&#39;customers&#39;)" class="party-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm">Customers (B2B/B2C)</button>
+            <button role="tab" type="button" id="tab-suppliers" aria-selected="false" onclick="switchPartyTab(&#39;suppliers&#39;)" class="party-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Suppliers &amp; Payables</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-5">
+
+        <!-- KPI Summary Strip -->
+        <section aria-label="Receivables and Payables Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Customer Receivables</span>
+            <span id="kpi-receivables" class="font-headline text-headline-md text-warning tabular-nums">₹3,14,800</span>
+            <span class="text-body-sm text-light-on-surface-variant">Across 18 credit accounts</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Overdue (&gt;30 Days)</span>
+            <span class="font-headline text-headline-md text-light-error tabular-nums">₹84,500</span>
+            <span class="text-body-sm text-light-on-surface-variant">4 B2B invoices pending</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Supplier Payables</span>
+            <span id="kpi-payables" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹2,48,500</span>
+            <span class="text-body-sm text-light-on-surface-variant">3 active OEM vendors</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Active B2B GST Accounts</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums">142</span>
+            <span class="text-body-sm text-light-on-surface-variant">Workshops &amp; OEMs</span>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section aria-label="Search Parties" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[240px]">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="party-search" type="text" oninput="renderTables()" placeholder="Search by name, company, phone, or GSTIN..." class="w-full pl-10 pr-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md">
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showToast(&#39;Exported Outstanding Statement CSV&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-label-sm hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export Statement</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;New Party form opened&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span>Add Party</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PANEL 1: Customers Table -->
+        <section id="panel-customers" aria-label="Customer Accounts" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+                <tr>
+                  <th class="px-4 py-3 text-label-sm uppercase">Customer ID</th>
+                  <th class="px-4 py-3 text-label-sm uppercase">Name / Company</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">Type &amp; GSTIN</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Total Purchases</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Outstanding</th>
+                  <th class="px-4 py-3 text-label-sm uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody" class="divide-y divide-light-outline-variant text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL 2: Suppliers Table -->
+        <section id="panel-suppliers" hidden aria-label="Supplier Accounts" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+                <tr>
+                  <th class="px-4 py-3 text-label-sm uppercase">Supplier Name</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">Contact &amp; Phone</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">GSTIN</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">Products Supplied</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Total Purchased</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Payable</th>
+                  <th class="px-4 py-3 text-label-sm uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="suppliers-tbody" class="divide-y divide-light-outline-variant text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Payment Modal -->
+  <div id="payment-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h3 id="pay-modal-title" class="font-headline text-headline-md text-light-on-surface">Record Payment</h3>
+          <p id="pay-modal-sub" class="font-body text-body-sm text-light-on-surface-variant">Linked to employee &amp; audit trail</p>
+        </div>
+        <button type="button" aria-label="Close modal" onclick="closePayModal()" class="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3 text-body-sm">
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Amount (₹)</label>
+          <input id="pay-modal-amount" type="number" min="1" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md">
+        </div>
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Payment Method</label>
+          <select id="pay-modal-method" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2">
+            <option value="UPI">UPI</option>
+            <option value="Bank NEFT">Bank NEFT</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" onclick="closePayModal()" class="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm">Cancel</button>
+        <button type="button" onclick="submitPartyPayment()" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Confirm Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-4 right-4 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded shadow-lg font-body text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    const customersData = [
+      { id: 'CUS-0104', name: 'Sri Lakshmi Borewells', contact: 'Venkatesh Rao · +91 98450 22190', type: 'B2B', gstin: '29AABCS1429B1Z5', total: 482000, due: 28400 },
+      { id: 'CUS-0118', name: 'Apex Automation Pvt Ltd', contact: 'Karthik M · +91 99001 44812', type: 'B2B', gstin: '29AAACA8821K1Z2', total: 645000, due: 12600 },
+      { id: 'CUS-0142', name: 'Peenya Precision CNC Works', contact: 'Manjunath S · +91 98802 11094', type: 'B2B', gstin: '29AABCP7712L1Z9', total: 318400, due: 43500 },
+      { id: 'CUS-0205', name: 'Walk-in Retail Customers', contact: 'Counter Cash / UPI', type: 'B2C', gstin: 'Unregistered', total: 894000, due: 0 }
+    ];
+
+    const suppliersData = [
+      { id: 'SUP-01', name: 'Janatics Pneumatic India', contact: 'Arjun Nair · +91 98422 19001', gstin: '33AAACJ2819M1Z4', products: 'PU Hoses, FRL Units, Solenoid Valves', total: 940000, due: 84200 },
+      { id: 'SUP-02', name: 'Festo India Pvt Ltd', contact: 'Deepak Sharma · +91 80 4089 4999', gstin: '29AAACF1920D1Z8', products: 'Pneumatic Pistons, Cylinders, Fittings', total: 1120000, due: 112000 },
+      { id: 'SUP-03', name: 'Atlas Copco Distributors', contact: 'Raghavendra K · +91 98451 77210', gstin: '27AAACA4410P1Z1', products: 'Grinding Motors, Air Compressors', total: 685000, due: 52300 }
+    ];
+
+    let activePayContext = null;
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function renderTables() {
+      const q = document.getElementById('party-search').value.trim().toLowerCase();
+
+      const cTbody = document.getElementById('customers-tbody');
+      cTbody.innerHTML = customersData
+        .filter(c => !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || c.gstin.toLowerCase().includes(q))
+        .map((c, idx) => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">${c.id}</td>
+            <td class="px-4 py-3">
+              <p class="font-body text-title-md text-light-on-surface">${c.name}</p>
+              <p class="text-body-sm text-light-on-surface-variant">${c.contact}</p>
+            </td>
+            <td class="px-3 py-3">
+              <span class="px-2 py-0.5 rounded-full ${c.type === 'B2B' ? 'bg-light-surface-container-low text-light-primary' : 'bg-light-surface-container text-light-on-surface-variant'} text-label-sm">${c.type}</span>
+              <span class="ml-1 font-mono text-mono-sm text-light-on-surface-variant">${c.gstin}</span>
+            </td>
+            <td class="px-3 py-3 text-right font-mono tabular-nums">${formatINR(c.total)}</td>
+            <td class="px-3 py-3 text-right font-mono tabular-nums ${c.due > 0 ? 'text-warning font-semibold' : 'text-success'}">${formatINR(c.due)}</td>
+            <td class="px-4 py-3 text-right">
+              ${c.due > 0 ? `<button type="button" onclick="openPayModal('customer', ${idx})" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Receive Payment</button>` : '<span class="text-body-sm text-light-on-surface-variant">Settled</span>'}
+            </td>
+          </tr>
+        `).join('');
+
+      const sTbody = document.getElementById('suppliers-tbody');
+      sTbody.innerHTML = suppliersData
+        .filter(s => !q || s.name.toLowerCase().includes(q) || s.gstin.toLowerCase().includes(q) || s.products.toLowerCase().includes(q))
+        .map((s, idx) => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-4 py-3 font-body text-title-md text-light-on-surface">${s.name}</td>
+            <td class="px-3 py-3 text-light-on-surface-variant">${s.contact}</td>
+            <td class="px-3 py-3 font-mono text-mono-sm text-light-on-surface-variant">${s.gstin}</td>
+            <td class="px-3 py-3 text-light-on-surface-variant">${s.products}</td>
+            <td class="px-3 py-3 text-right font-mono tabular-nums">${formatINR(s.total)}</td>
+            <td class="px-3 py-3 text-right font-mono tabular-nums ${s.due > 0 ? 'text-light-error font-semibold' : 'text-success'}">${formatINR(s.due)}</td>
+            <td class="px-4 py-3 text-right">
+              ${s.due > 0 ? `<button type="button" onclick="openPayModal('supplier', ${idx})" class="px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary text-label-sm hover:bg-light-surface-container-low">Pay Supplier</button>` : '<span class="text-body-sm text-light-on-surface-variant">Settled</span>'}
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    function switchPartyTab(tab) {
+      const isCust = tab === 'customers';
+      document.getElementById('panel-customers').toggleAttribute('hidden', !isCust);
+      document.getElementById('panel-suppliers').toggleAttribute('hidden', isCust);
+      document.getElementById('tab-customers').className = isCust
+        ? 'party-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm'
+        : 'party-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm';
+      document.getElementById('tab-suppliers').className = !isCust
+        ? 'party-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm'
+        : 'party-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm';
+    }
+
+    function openPayModal(kind, idx) {
+      activePayContext = { kind, idx };
+      const party = kind === 'customer' ? customersData[idx] : suppliersData[idx];
+      document.getElementById('pay-modal-title').textContent = (kind === 'customer' ? 'Receive from ' : 'Pay ') + party.name;
+      document.getElementById('pay-modal-amount').value = party.due;
+      document.getElementById('payment-modal').removeAttribute('hidden');
+    }
+
+    function closePayModal() {
+      document.getElementById('payment-modal').setAttribute('hidden', '');
+    }
+
+    function submitPartyPayment() {
+      if (!activePayContext) return;
+      const amt = Math.max(0, Number(document.getElementById('pay-modal-amount').value) || 0);
+      const method = document.getElementById('pay-modal-method').value;
+      const list = activePayContext.kind === 'customer' ? customersData : suppliersData;
+      const party = list[activePayContext.idx];
+      party.due = Math.max(0, party.due - amt);
+      closePayModal();
+      renderTables();
+      showToast(`Recorded ${formatINR(amt)} (${method}) for ${party.name} & logged to audit trail`);
+    }
+
+    function toggleMobileNav(open) {
+      const nav = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        nav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      el.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.setAttribute('hidden', ''), 3000);
+    }
+
+    renderTables();
+  </script>
+
+
+</body></html>

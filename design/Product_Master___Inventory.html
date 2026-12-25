@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Master &amp; Inventory — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">RK</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Ramesh Kumar</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Manager · Catalogue Admin</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Product Master &amp; Inventory</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">3,842 active pneumatic SKUs · HSN/GST, rack locations &amp; stock guardrails</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span>Import CSV/Excel</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Exported 3,842 SKUs to SPC_Product_Master_2026-12-25.csv&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export</span>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add Product</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-5">
+
+        <!-- Summary Strip -->
+        <section aria-label="Inventory Summary" class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Total SKUs</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums">3,842</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Stock Valuation (WAC)</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums">₹48,92,600</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Low-Stock Alerts</span>
+            <span class="font-headline text-headline-md text-warning tabular-nums">18 SKUs</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase">Out of Stock</span>
+            <span class="font-headline text-headline-md text-light-error tabular-nums">5 SKUs</span>
+          </div>
+        </section>
+
+        <!-- Search, Category Filter, Stock Health Tabs & View Toggle -->
+        <section aria-label="Catalogue Filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[240px]">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="catalogue-search" type="text" oninput="applyFilters()" placeholder="Search by Product Name, SKU, Barcode, HSN, or Rack (e.g., A1, 8483)..." class="w-full pl-10 pr-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="category-filter" onchange="applyFilters()" class="rounded-sm border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-2 focus:border-light-primary">
+                <option value="all">All 12 Categories</option>
+                <option value="Pneumatic Spare Parts">Pneumatic Spare Parts</option>
+                <option value="Hoses &amp; Pipes">Hoses &amp; Pipes</option>
+                <option value="Piston Components">Piston Components</option>
+                <option value="Button Bits">Button Bits</option>
+                <option value="Grinding Motors">Grinding Motors</option>
+                <option value="Engine Oils &amp; Lubricants">Engine Oils &amp; Lubricants</option>
+                <option value="Industrial Valves &amp; Cylinders">Industrial Valves &amp; Cylinders</option>
+                <option value="FRL Units">FRL Units</option>
+              </select>
+
+              <!-- Table vs Grid View Switcher -->
+              <div role="tablist" aria-label="View mode" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+                <button type="button" id="btn-view-table" onclick="setViewMode(&#39;table&#39;)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+                  <span>Table</span>
+                </button>
+                <button type="button" id="btn-view-grid" onclick="setViewMode(&#39;grid&#39;)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+                  <span>Grid</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stock Health Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-stock="all" onclick="setStockFilter(&#39;all&#39;)" class="stock-pill px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm">All Items</button>
+              <button type="button" data-stock="healthy" onclick="setStockFilter(&#39;healthy&#39;)" class="stock-pill px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm hover:text-light-on-surface">In Stock</button>
+              <button type="button" data-stock="low" onclick="setStockFilter(&#39;low&#39;)" class="stock-pill px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm hover:text-light-on-surface">Low Stock</button>
+              <button type="button" data-stock="out" onclick="setStockFilter(&#39;out&#39;)" class="stock-pill px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm hover:text-light-on-surface">Out of Stock</button>
+            </div>
+            <span id="showing-count" class="font-mono text-mono-sm text-light-on-surface-variant">Showing 10 products</span>
+          </div>
+        </section>
+
+        <!-- TABLE VIEW -->
+        <section id="catalogue-table-view" aria-label="Product Master Table" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+                <tr>
+                  <th class="px-4 py-3 text-label-sm uppercase">SKU / Barcode</th>
+                  <th class="px-4 py-3 text-label-sm uppercase">Product &amp; Brand</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">Category</th>
+                  <th class="px-3 py-3 text-label-sm uppercase">HSN / GST</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Purchase (₹)</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Selling (₹)</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-center">Rack</th>
+                  <th class="px-3 py-3 text-label-sm uppercase text-right">Stock</th>
+                  <th class="px-4 py-3 text-label-sm uppercase text-right">Ledger</th>
+                </tr>
+              </thead>
+              <tbody id="catalogue-tbody" class="divide-y divide-light-outline-variant text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- GRID VIEW (hidden by default) -->
+        <section id="catalogue-grid-view" hidden aria-label="Product Inventory Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch">
+          <!-- Populated by JS -->
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Stock Ledger Drill-down Modal -->
+  <div id="ledger-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h3 id="ledger-title" class="font-headline text-headline-md text-light-on-surface">Stock Ledger</h3>
+          <p id="ledger-subtitle" class="font-mono text-mono-sm text-light-on-surface-variant">SKU · Rack</p>
+        </div>
+        <button type="button" aria-label="Close ledger" onclick="closeModal(&#39;ledger-modal&#39;)" class="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="ledger-body" class="flex flex-col gap-2 text-body-sm">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button type="button" onclick="closeModal(&#39;ledger-modal&#39;)" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk CSV/Excel Import & Duplicate Detection Modal -->
+  <div id="import-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h3 class="font-headline text-headline-md text-light-on-surface">Bulk Import Products (CSV / Excel)</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Automatic duplicate SKU &amp; barcode detection enabled</p>
+        </div>
+        <button type="button" aria-label="Close import modal" onclick="closeModal(&#39;import-modal&#39;)" class="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="border-2 border-dashed border-light-outline-variant rounded p-6 text-center bg-light-surface flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-[32px] text-light-primary" aria-hidden="true">cloud_upload</span>
+        <p class="font-body text-title-md text-light-on-surface">Drop SPC_Catalog_Batch.xlsx or .csv here</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Validates HSN codes, GST %, Minimum Selling Price, and duplicate barcodes.</p>
+      </div>
+      <div class="bg-warning-container rounded-sm p-3 text-body-sm text-on-warning-container flex items-start gap-2">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">content_copy</span>
+        <span><strong>Duplicate Guard:</strong> Matching SKUs or barcodes are flagged for review instead of creating duplicate catalogue entries.</span>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal(&#39;import-modal&#39;)" class="px-3.5 py-2 rounded-sm border border-light-outline-variant text-light-on-surface text-label-sm">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;import-modal&#39;); showToast(&#39;Validated 140 rows: 138 ready, 2 duplicate SKUs flagged&#39;);" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Run Import Check</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal with Duplicate Detection -->
+  <div id="add-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h3 class="font-headline text-headline-md text-light-on-surface">Add New Pneumatic Product</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Checks existing 3,842 SKUs for duplicates in real time</p>
+        </div>
+        <button type="button" aria-label="Close add modal" onclick="closeModal(&#39;add-modal&#39;)" class="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+        <div class="sm:col-span-2">
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Product Name</label>
+          <input id="new-prod-name" type="text" placeholder="e.g., FRL Unit 1/2 Inch" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">SKU Code</label>
+          <input id="new-prod-sku" type="text" oninput="checkDuplicateSku(this.value)" placeholder="SPC-FRL-050" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2 font-mono">
+          <p id="dup-sku-msg" hidden class="text-body-sm text-light-error mt-1">Duplicate SKU detected in catalogue!</p>
+        </div>
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Rack / Shelf</label>
+          <input type="text" placeholder="B2-04" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2 font-mono">
+        </div>
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Purchase Price (₹)</label>
+          <input type="number" placeholder="950" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2 font-mono">
+        </div>
+        <div>
+          <label class="block text-label-sm text-light-on-surface-variant mb-1">Selling Price (₹)</label>
+          <input type="number" placeholder="1350" class="w-full rounded-sm border-light-outline-variant bg-light-surface px-3 py-2 font-mono">
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" onclick="closeModal(&#39;add-modal&#39;)" class="px-3.5 py-2 rounded-sm border border-light-outline-variant text-light-on-surface text-label-sm">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;add-modal&#39;); showToast(&#39;Product saved to SPC Master Catalogue &amp; logged&#39;);" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-4 right-4 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded shadow-lg font-body text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    const products = [
+      { id: 'SPC-CS-001', barcode: '89041001001', name: 'Counter Shaft (Transmission)', brand: 'SPC Heavy', category: 'Pneumatic Spare Parts', hsn: '8483', gst: 18, purchase: 2680, selling: 3578, minSelling: 3250, rack: 'A1-02', stock: 24, minStock: 10, unit: 'pcs', open: 18, inw: 44, out: 38 },
+      { id: 'SPC-PU-008', barcode: '89041001008', name: 'Pneumatic PU Hose (8mm)', brand: 'Janatics', category: 'Hoses & Pipes', hsn: '3917', gst: 18, purchase: 54, selling: 80, minSelling: 70, rack: 'B4-01', stock: 45, minStock: 100, unit: 'm', open: 400, inw: 765, out: 1120 },
+      { id: 'SPC-PS-014', barcode: '89041001014', name: 'Industrial Pneumatic Piston', brand: 'Festo / SPC', category: 'Piston Components', hsn: '8412', gst: 18, purchase: 860, selling: 1200, minSelling: 1080, rack: 'A3-05', stock: 42, minStock: 15, unit: 'pcs', open: 30, inw: 66, out: 54 },
+      { id: 'SPC-PG-009', barcode: '89041001009', name: 'PAT Gear Shaft', brand: 'PAT India', category: 'Pneumatic Spare Parts', hsn: '8483', gst: 18, purchase: 1590, selling: 2149, minSelling: 1950, rack: 'A2-03', stock: 19, minStock: 8, unit: 'pcs', open: 15, inw: 25, out: 21 },
+      { id: 'SPC-EO-040', barcode: '89041001040', name: 'Castrol CRB Plus 20W-40 Engine Oil', brand: 'Castrol', category: 'Engine Oils & Lubricants', hsn: '2710', gst: 18, purchase: 310, selling: 389, minSelling: 360, rack: 'E1-01', stock: 64, minStock: 20, unit: 'can', open: 60, inw: 100, out: 96 },
+      { id: 'SPC-GM-012', barcode: '89041001012', name: 'Grinding Motor (Heavy Duty)', brand: 'Atlas Copco', category: 'Grinding Motors', hsn: '8501', gst: 18, purchase: 2450, selling: 3350, minSelling: 3100, rack: 'C2-02', stock: 14, minStock: 6, unit: 'pcs', open: 12, inw: 24, out: 22 },
+      { id: 'SPC-LT-021', barcode: '89041001021', name: 'LT Button Bit (Rock Drill)', brand: 'Sandvik', category: 'Button Bits', hsn: '8207', gst: 18, purchase: 810, selling: 1100, minSelling: 1000, rack: 'D1-04', stock: 0, minStock: 12, unit: 'pcs', open: 20, inw: 28, out: 48 },
+      { id: 'SPC-CN-005', barcode: '89041001005', name: 'Chuck Nut (Heavy Duty)', brand: 'SPC OEM', category: 'Pneumatic Spare Parts', hsn: '7318', gst: 18, purchase: 105, selling: 160, minSelling: 140, rack: 'A1-08', stock: 110, minStock: 25, unit: 'pcs', open: 90, inw: 100, out: 80 },
+      { id: 'SPC-FR-019', barcode: '89041001019', name: 'FRL Filter Regulator Lubricator 1/2"', brand: 'SMC', category: 'FRL Units', hsn: '8481', gst: 18, purchase: 1420, selling: 1980, minSelling: 1800, rack: 'C1-03', stock: 7, minStock: 10, unit: 'set', open: 10, inw: 12, out: 15 },
+      { id: 'SPC-SV-027', barcode: '89041001027', name: '5/2 Solenoid Valve 24V DC', brand: 'Festo', category: 'Industrial Valves & Cylinders', hsn: '8481', gst: 18, purchase: 1150, selling: 1650, minSelling: 1500, rack: 'C1-07', stock: 28, minStock: 10, unit: 'pcs', open: 22, inw: 30, out: 24 }
+    ];
+
+    let currentStockFilter = 'all';
+    let currentView = 'table';
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function getStockBadge(p) {
+      if (p.stock === 0) return '<span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container text-label-sm tabular-nums">0 ' + p.unit + ' (Out)</span>';
+      if (p.stock < p.minStock) return '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm tabular-nums">' + p.stock + ' ' + p.unit + ' (Low)</span>';
+      return '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">' + p.stock + ' ' + p.unit + '</span>';
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('catalogue-search').value.trim().toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const filtered = products.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.barcode.includes(q) || p.hsn.includes(q) || p.rack.toLowerCase().includes(q);
+        const matchCat = cat === 'all' || p.category === cat;
+        let matchStock = true;
+        if (currentStockFilter === 'healthy') matchStock = p.stock >= p.minStock;
+        if (currentStockFilter === 'low') matchStock = p.stock > 0 && p.stock < p.minStock;
+        if (currentStockFilter === 'out') matchStock = p.stock === 0;
+        return matchQ && matchCat && matchStock;
+      });
+
+      document.getElementById('showing-count').textContent = `Showing ${filtered.length} of ${products.length} sample SKUs (3,842 total)`;
+
+      const tbody = document.getElementById('catalogue-tbody');
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-light-surface-container-low transition-colors">
+          <td class="px-4 py-3">
+            <p class="font-mono text-mono-sm text-light-primary">${p.id}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">${p.barcode}</p>
+          </td>
+          <td class="px-4 py-3">
+            <p class="font-body text-title-md text-light-on-surface">${p.name}</p>
+            <p class="text-body-sm text-light-on-surface-variant">${p.brand} · Min sell: ${formatINR(p.minSelling)}</p>
+          </td>
+          <td class="px-3 py-3 text-light-on-surface-variant">${p.category}</td>
+          <td class="px-3 py-3 font-mono text-mono-sm text-light-on-surface-variant">${p.hsn} · ${p.gst}%</td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums">${formatINR(p.purchase)}</td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums font-semibold text-light-on-surface">${formatINR(p.selling)}</td>
+          <td class="px-3 py-3 text-center font-mono text-mono-sm">${p.rack}</td>
+          <td class="px-3 py-3 text-right">${getStockBadge(p)}</td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" onclick="openLedger('${p.id}')" class="px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-label-sm text-light-primary hover:bg-light-surface-container-low">Ledger</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const grid = document.getElementById('catalogue-grid-view');
+      grid.innerHTML = filtered.map(p => `
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-primary">${p.id}</span>
+              ${getStockBadge(p)}
+            </div>
+            <h3 class="font-body text-title-md text-light-on-surface">${p.name}</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${p.category} · Rack ${p.rack}</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <div>
+              <p class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">${formatINR(p.selling)} <span class="text-body-sm font-normal text-light-on-surface-variant">/ ${p.unit}</span></p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant">HSN ${p.hsn} · ${p.gst}% GST</p>
+            </div>
+            <button type="button" onclick="openLedger('${p.id}')" class="px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-label-sm text-light-primary hover:bg-light-surface-container-low">Ledger</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setStockFilter(status) {
+      currentStockFilter = status;
+      document.querySelectorAll('.stock-pill').forEach(btn => {
+        const active = btn.dataset.stock === status;
+        btn.className = active
+          ? 'stock-pill px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm'
+          : 'stock-pill px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm hover:text-light-on-surface';
+      });
+      applyFilters();
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const tBtn = document.getElementById('btn-view-table');
+      const gBtn = document.getElementById('btn-view-grid');
+      const tView = document.getElementById('catalogue-table-view');
+      const gView = document.getElementById('catalogue-grid-view');
+      if (mode === 'table') {
+        tBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary text-label-sm shadow-sm';
+        gBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm';
+        tView.removeAttribute('hidden');
+        gView.setAttribute('hidden', '');
+      } else {
+        gBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary text-label-sm shadow-sm';
+        tBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm';
+        gView.removeAttribute('hidden');
+        tView.setAttribute('hidden', '');
+      }
+    }
+
+    function openLedger(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('ledger-title').textContent = p.name;
+      document.getElementById('ledger-subtitle').textContent = `${p.id} · Rack ${p.rack} · Min Stock: ${p.minStock} ${p.unit}`;
+      document.getElementById('ledger-body').innerHTML = `
+        <div class="bg-light-surface-container-low rounded-sm p-3 flex flex-col gap-1.5">
+          <div class="flex justify-between"><span>Opening Stock</span><span class="font-mono tabular-nums">${p.open} ${p.unit}</span></div>
+          <div class="flex justify-between text-success"><span>+ Purchases Inward (Confirmed GRN)</span><span class="font-mono tabular-nums">+${p.inw} ${p.unit}</span></div>
+          <div class="flex justify-between text-light-error"><span>− Sales Outward</span><span class="font-mono tabular-nums">−${p.out} ${p.unit}</span></div>
+          <div class="flex justify-between"><span>± Approved Adjustments / Returns</span><span class="font-mono tabular-nums">0 ${p.unit}</span></div>
+          <div class="flex justify-between pt-2 border-t border-light-outline-variant font-semibold text-light-on-surface">
+            <span>Closing Available Stock</span>
+            <span class="font-mono tabular-nums">${p.stock} ${p.unit}</span>
+          </div>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">Formula: Closing = Opening + Purchases + Customer Returns − Sales − Supplier Returns − Damaged ± Approved Adjustments.</p>
+      `;
+      document.getElementById('ledger-modal').removeAttribute('hidden');
+    }
+
+    function openImportModal() { document.getElementById('import-modal').removeAttribute('hidden'); }
+    function openAddModal() { document.getElementById('add-modal').removeAttribute('hidden'); }
+    function closeModal(id) { document.getElementById(id).setAttribute('hidden', ''); }
+
+    function checkDuplicateSku(val) {
+      const exists = products.some(p => p.id.toLowerCase() === val.trim().toLowerCase());
+      const msg = document.getElementById('dup-sku-msg');
+      if (exists) msg.removeAttribute('hidden');
+      else msg.setAttribute('hidden', '');
+    }
+
+    function toggleMobileNav(open) {
+      const nav = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        nav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      el.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.setAttribute('hidden', ''), 3000);
+    }
+
+    applyFilters();
+  </script>
+
+
+</body></html>

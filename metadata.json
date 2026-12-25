@@ -1,0 +1,6 @@
+{
+  "name": "SPC Ledger — Shiv Pneumatic Company",
+  "description": "Industrial pneumatic parts POS, GST billing, inventory master, purchase inward, daily cash closing, reports, and owner audit control centre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

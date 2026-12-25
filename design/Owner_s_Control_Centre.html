@@ -1,0 +1,978 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner&#39;s Control Centre — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span id="nav-approval-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Owner Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SP</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Owner · Bengaluru</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Shop Counter 1 Live</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">Owner&#39;s Control Centre</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Real-time stock, GST billing &amp; rupee accountability · Peenya / Bengaluru Shop</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Date Filter Tabs -->
+            <div role="tablist" aria-label="Dashboard date range" class="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+              <button role="tab" type="button" data-range="today" aria-selected="true" onclick="setDateRange(&#39;today&#39;)" class="date-tab px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm transition-colors duration-state-change">Today</button>
+              <button role="tab" type="button" data-range="yesterday" aria-selected="false" onclick="setDateRange(&#39;yesterday&#39;)" class="date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change">Yesterday</button>
+              <button role="tab" type="button" data-range="week" aria-selected="false" onclick="setDateRange(&#39;week&#39;)" class="date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change">This Week</button>
+              <button role="tab" type="button" data-range="month" aria-selected="false" onclick="setDateRange(&#39;month&#39;)" class="date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change">This Month</button>
+              <button role="tab" type="button" data-range="year" aria-selected="false" onclick="setDateRange(&#39;year&#39;)" class="date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change">This Year</button>
+              <button role="tab" type="button" data-range="custom" aria-selected="false" onclick="setDateRange(&#39;custom&#39;)" class="date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change">Custom</button>
+            </div>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Exported Owner Summary CSV for active period&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export</span>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showToast(&#39;Opening Fast GST Billing POS...&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>New GST Bill</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- Custom Date Picker Bar (hidden unless Custom selected) -->
+        <div id="custom-date-bar" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-body text-label-lg text-light-on-surface">Custom Date Range:</span>
+            <input type="date" value="2026-12-01" class="rounded-sm border-light-outline-variant bg-light-surface text-body-sm font-mono px-2.5 py-1.5">
+            <span class="text-body-sm text-light-on-surface-variant">to</span>
+            <input type="date" value="2026-12-25" class="rounded-sm border-light-outline-variant bg-light-surface text-body-sm font-mono px-2.5 py-1.5">
+            <button type="button" onclick="showToast(&#39;Applied custom date filter: 01 Dec – 25 Dec 2026&#39;)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Apply Range</button>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant">Showing GST &amp; WAC profit figures for selected dates</span>
+        </div>
+
+        <!-- SECTION 1: 15 Owner KPIs -->
+        <section aria-label="Key Performance Indicators" class="flex flex-col gap-4">
+          <!-- Primary 5 Financial & Stock Health KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Today&#39;s Sales</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">point_of_sale</span>
+              </header>
+              <div>
+                <p id="kpi-today-sales" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹68,420</p>
+                <p class="font-body text-body-sm text-success mt-1">+14.2% vs yesterday · 29 bills</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Monthly Sales</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">trending_up</span>
+              </header>
+              <div>
+                <p id="kpi-monthly-sales" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹18,45,900</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Dec 2026 · 612 GST invoices</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Gross Profit (WAC)</h2>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">payments</span>
+              </header>
+              <div>
+                <p id="kpi-gross-profit" class="font-headline text-headline-lg text-success tabular-nums">₹4,82,350</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">26.1% weighted avg margin</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Total Inventory Value</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">inventory_2</span>
+              </header>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹48,92,600</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">3,842 SKUs · 46,180 units</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Cash / UPI / Credit</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">qr_code_2</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Cash</span>
+                  <span id="kpi-cash-sales" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹19,200</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">UPI</span>
+                  <span id="kpi-upi-sales" class="font-mono text-mono-sm text-light-primary tabular-nums">₹31,820</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Credit</span>
+                  <span id="kpi-credit-sales" class="font-mono text-mono-sm text-warning tabular-nums">₹17,400</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Secondary 6 Operational & Payables/Receivables KPIs -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-stretch">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Today&#39;s Purchases</span>
+              <span id="kpi-today-purchases" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹42,150</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Monthly Purchases</span>
+              <span id="kpi-monthly-purchases" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹12,18,400</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Customer Receivables</span>
+              <span class="font-headline text-headline-md text-warning tabular-nums">₹3,14,800</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Supplier Payables</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">₹2,48,500</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Low-Stock SKUs</span>
+              <span class="font-headline text-headline-md text-warning tabular-nums">18 SKUs</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Out-of-Stock SKUs</span>
+              <span class="font-headline text-headline-md text-light-error tabular-nums">5 SKUs</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Owner Approvals & Audit Alerts (Zero-Leakage Wedge) -->
+        <section aria-label="Owner Approvals and Live Alerts" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+          <div class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Pending Owner Approvals</h2>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Requires owner sign-off before ledger commits</span>
+            </div>
+
+            <div id="approvals-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Approval 1 -->
+              <article id="approval-adj-104" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="border border-light-outline-variant rounded p-3.5 bg-light-surface flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-light-primary">ADJ-2026-104</span>
+                    <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">Stock Adjustment</span>
+                  </div>
+                  <p class="font-body text-title-md text-light-on-surface">Pneumatic PU Hose (8mm) · -4 meters</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">By Ramesh Kumar · Reason: Damaged coil end during cutting</p>
+                </div>
+                <div class="flex items-center gap-2 pt-2 border-t border-light-outline-variant">
+                  <button type="button" onclick="handleApproval(&#39;approval-adj-104&#39;, &#39;Approved&#39;, &#39;ADJ-2026-104&#39;)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container transition-colors">Approve</button>
+                  <button type="button" onclick="handleApproval(&#39;approval-adj-104&#39;, &#39;Rejected&#39;, &#39;ADJ-2026-104&#39;)" class="px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container-low transition-colors">Reject</button>
+                </div>
+              </article>
+
+              <!-- Approval 2 -->
+              <article id="approval-disc-0842" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="border border-light-outline-variant rounded p-3.5 bg-light-surface flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-light-error">INV-2026-0842</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container text-label-sm">Discount &gt; 10%</span>
+                  </div>
+                  <p class="font-body text-title-md text-light-on-surface">Counter Shaft (Transmission) · 12% off</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">By Suresh Gowda · Customer: Sri Lakshmi Borewells (B2B)</p>
+                </div>
+                <div class="flex items-center gap-2 pt-2 border-t border-light-outline-variant">
+                  <button type="button" onclick="handleApproval(&#39;approval-disc-0842&#39;, &#39;Approved&#39;, &#39;INV-2026-0842&#39;)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container transition-colors">Approve</button>
+                  <button type="button" onclick="handleApproval(&#39;approval-disc-0842&#39;, &#39;Rejected&#39;, &#39;INV-2026-0842&#39;)" class="px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container-low transition-colors">Reject</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Daily Cash Closing Snapshot (Workflow E) -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Daily Cash Closing</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Matched</span>
+            </div>
+            <div class="flex flex-col gap-2 text-body-sm">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Opening Cash</span>
+                <span class="font-mono text-mono-sm tabular-nums">₹5,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">+ Cash Sales Today</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums">+₹19,200</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">− Cash Expenses (Freight/Tea)</span>
+                <span class="font-mono text-mono-sm text-light-error tabular-nums">−₹850</span>
+              </div>
+              <div class="flex justify-between pt-2 border-t border-light-outline-variant font-body text-label-lg text-light-on-surface">
+                <span>Expected Closing Cash</span>
+                <span class="font-mono tabular-nums">₹23,350</span>
+              </div>
+              <div class="flex justify-between text-body-sm text-light-on-surface-variant">
+                <span>Actual Counted (Counter 1)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹23,350 (Diff: ₹0)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Interactive Charts Row 1 (Revenue, Purchase vs Sales, Profit, Payment Breakdown) -->
+        <section aria-label="Revenue, Purchase vs Sales, Profit and Payment Charts" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Monthly Purchase vs Sales + Revenue & Profit Toggleable Chart -->
+          <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Revenue, Purchase &amp; Profit Trends</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">6-month comparison (₹ in Lakhs) · Weighted Average Costing</p>
+              </div>
+              <div role="tablist" aria-label="Trend chart view" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+                <button type="button" onclick="switchTrendChart(&#39;pvs&#39;)" id="btn-trend-pvs" class="trend-btn px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary text-label-sm shadow-sm">Purchase vs Sales</button>
+                <button type="button" onclick="switchTrendChart(&#39;rev&#39;)" id="btn-trend-rev" class="trend-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm">Revenue Trend</button>
+                <button type="button" onclick="switchTrendChart(&#39;prof&#39;)" id="btn-trend-prof" class="trend-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm">Profit Trend</button>
+              </div>
+            </div>
+
+            <!-- SVG Chart Container -->
+            <div id="trend-chart-container" class="w-full overflow-x-auto">
+              <svg viewBox="0 0 680 220" class="w-full h-52" role="img" aria-label="Monthly Purchase vs Sales and Profit Chart">
+                <!-- Gridlines -->
+                <line x1="48" y1="20" x2="660" y2="20" stroke="#E1E1EE" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="65" x2="660" y2="65" stroke="#E1E1EE" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="110" x2="660" y2="110" stroke="#E1E1EE" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="155" x2="660" y2="155" stroke="#E1E1EE" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="190" x2="660" y2="190" stroke="#C3C6D8"></line>
+                <!-- Y Labels -->
+                <text x="40" y="24" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-mono">₹20L</text>
+                <text x="40" y="69" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-mono">₹15L</text>
+                <text x="40" y="114" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-mono">₹10L</text>
+                <text x="40" y="159" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-mono">₹5L</text>
+                <text x="40" y="194" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-mono">₹0</text>
+                <!-- Grouped Bars (Jul - Dec) -->
+                <g id="chart-bars-pvs">
+                  <!-- Jul -->
+                  <rect x="72" y="68" width="22" height="122" rx="3" fill="#155EEF"></rect>
+                  <rect x="98" y="102" width="22" height="88" rx="3" fill="#A5B9FE"></rect>
+                  <text x="96" y="208" text-anchor="middle" class="fill-light-on-surface-variant text-[11px]">Jul</text>
+                  <!-- Aug -->
+                  <rect x="172" y="56" width="22" height="134" rx="3" fill="#155EEF"></rect>
+                  <rect x="198" y="92" width="22" height="98" rx="3" fill="#A5B9FE"></rect>
+                  <text x="196" y="208" text-anchor="middle" class="fill-light-on-surface-variant text-[11px]">Aug</text>
+                  <!-- Sep -->
+                  <rect x="272" y="62" width="22" height="128" rx="3" fill="#155EEF"></rect>
+                  <rect x="298" y="88" width="22" height="102" rx="3" fill="#A5B9FE"></rect>
+                  <text x="296" y="208" text-anchor="middle" class="fill-light-on-surface-variant text-[11px]">Sep</text>
+                  <!-- Oct -->
+                  <rect x="372" y="45" width="22" height="145" rx="3" fill="#155EEF"></rect>
+                  <rect x="398" y="78" width="22" height="112" rx="3" fill="#A5B9FE"></rect>
+                  <text x="396" y="208" text-anchor="middle" class="fill-light-on-surface-variant text-[11px]">Oct</text>
+                  <!-- Nov -->
+                  <rect x="472" y="38" width="22" height="152" rx="3" fill="#155EEF"></rect>
+                  <rect x="498" y="84" width="22" height="106" rx="3" fill="#A5B9FE"></rect>
+                  <text x="496" y="208" text-anchor="middle" class="fill-light-on-surface-variant text-[11px]">Nov</text>
+                  <!-- Dec -->
+                  <rect x="572" y="30" width="22" height="160" rx="3" fill="#0047C1"></rect>
+                  <rect x="598" y="76" width="22" height="114" rx="3" fill="#A5B9FE"></rect>
+                  <text x="596" y="208" text-anchor="middle" class="fill-light-on-surface text-[11px] font-semibold">Dec</text>
+                </g>
+                <!-- Revenue / Profit Polyline (hidden by default) -->
+                <g id="chart-line-trend" hidden>
+                  <polyline id="trend-polyline" fill="none" stroke="#0047C1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="96,68 196,56 296,62 396,45 496,38 596,30"></polyline>
+                  <circle cx="96" cy="68" r="4.5" fill="#0047C1"></circle>
+                  <circle cx="196" cy="56" r="4.5" fill="#0047C1"></circle>
+                  <circle cx="296" cy="62" r="4.5" fill="#0047C1"></circle>
+                  <circle cx="396" cy="45" r="4.5" fill="#0047C1"></circle>
+                  <circle cx="496" cy="38" r="4.5" fill="#0047C1"></circle>
+                  <circle cx="596" cy="30" r="5.5" fill="#0E7A4B"></circle>
+                </g>
+              </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant text-body-sm">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span> Sales Revenue</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-secondary-container inline-block"></span> Purchases Inward</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Dec Gross Profit: ₹4,82,350 (26.1%)</span>
+            </div>
+          </div>
+
+          <!-- Payment Method Breakdown -->
+          <div class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Payment Method Breakdown</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Collection mix across Cash, UPI, Bank &amp; Credit</p>
+            </div>
+
+            <div class="flex items-center justify-center py-2">
+              <svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="Payment method donut chart">
+                <circle cx="74" cy="74" r="54" fill="none" stroke="#EDEDF9" stroke-width="18"></circle>
+                <!-- UPI 46% -->
+                <circle cx="74" cy="74" r="54" fill="none" stroke="#0047C1" stroke-width="18" stroke-dasharray="156 339" stroke-dashoffset="0" transform="rotate(-90 74 74)"></circle>
+                <!-- Cash 28% -->
+                <circle cx="74" cy="74" r="54" fill="none" stroke="#0E7A4B" stroke-width="18" stroke-dasharray="95 339" stroke-dashoffset="-156" transform="rotate(-90 74 74)"></circle>
+                <!-- Credit 18% -->
+                <circle cx="74" cy="74" r="54" fill="none" stroke="#9A5B00" stroke-width="18" stroke-dasharray="61 339" stroke-dashoffset="-251" transform="rotate(-90 74 74)"></circle>
+                <!-- Bank 8% -->
+                <circle cx="74" cy="74" r="54" fill="none" stroke="#475C9A" stroke-width="18" stroke-dasharray="27 339" stroke-dashoffset="-312" transform="rotate(-90 74 74)"></circle>
+                <text x="74" y="70" text-anchor="middle" class="font-headline text-[16px] font-bold fill-light-on-surface">₹68.4k</text>
+                <text x="74" y="87" text-anchor="middle" class="font-body text-[11px] fill-light-on-surface-variant">Today</text>
+              </svg>
+            </div>
+
+            <div class="flex flex-col gap-2 text-body-sm">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>UPI (GPay / PhonePe)</span>
+                <span class="font-mono text-mono-sm tabular-nums">46.5% · ₹31,820</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Cash Counter</span>
+                <span class="font-mono text-mono-sm tabular-nums">28.1% · ₹19,200</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>B2B Credit</span>
+                <span class="font-mono text-mono-sm tabular-nums">18.4% · ₹12,600</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary"></span>Bank Transfer (NEFT)</span>
+                <span class="font-mono text-mono-sm tabular-nums">7.0% · ₹4,800</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Category Inventory Value + Employee-wise Sales -->
+        <section aria-label="Category Inventory Value and Employee Sales" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+          <!-- Category-wise Inventory Value -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Category-wise Inventory Value</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Stock valuation across SPC pneumatic lines</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹48,92,600</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span>Pneumatic Spare Parts &amp; Pistons</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹14,20,000 (29%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-primary rounded-full" style="width: 29%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span>Industrial Valves, Cylinders &amp; FRL Units</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹11,74,200 (24%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-primary-container rounded-full" style="width: 24%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span>Jackhammers, Button Bits &amp; Grinding Motors</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹9,29,600 (19%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded-full" style="width: 19%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span>Air Compressors &amp; Accessories</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹6,85,000 (14%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-secondary-container rounded-full" style="width: 14%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span>PU Hoses, Fittings &amp; Engine Oils</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹6,83,800 (14%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 14%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Employee-wise Sales & Accountability -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Employee-wise Sales &amp; Activity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Every bill, discount &amp; cash entry linked to staff login</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary text-label-sm">3 Active Staff</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="border-b border-light-outline-variant text-light-on-surface-variant">
+                  <tr>
+                    <th class="py-2 pr-3 font-body text-label-sm uppercase">Employee</th>
+                    <th class="py-2 px-2 font-body text-label-sm uppercase text-right">Bills</th>
+                    <th class="py-2 px-2 font-body text-label-sm uppercase text-right">Sales</th>
+                    <th class="py-2 pl-2 font-body text-label-sm uppercase text-right">Cash Collected</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant text-body-sm">
+                  <tr>
+                    <td class="py-2.5 pr-3">
+                      <p class="font-body text-title-md text-light-on-surface">Ramesh Kumar</p>
+                      <p class="text-body-sm text-light-on-surface-variant">Manager · Login 09:02 AM</p>
+                    </td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">14</td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">₹34,820</td>
+                    <td class="py-2.5 pl-2 text-right font-mono tabular-nums">₹9,400</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3">
+                      <p class="font-body text-title-md text-light-on-surface">Suresh Gowda</p>
+                      <p class="text-body-sm text-light-on-surface-variant">Shop Staff · Login 09:15 AM</p>
+                    </td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">10</td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">₹22,450</td>
+                    <td class="py-2.5 pl-2 text-right font-mono tabular-nums">₹6,800</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3">
+                      <p class="font-body text-title-md text-light-on-surface">Priya Nair</p>
+                      <p class="text-body-sm text-light-on-surface-variant">Shop Staff · Login 09:30 AM</p>
+                    </td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">5</td>
+                    <td class="py-2.5 px-2 text-right font-mono tabular-nums">₹11,150</td>
+                    <td class="py-2.5 pl-2 text-right font-mono tabular-nums">₹3,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Top 10 Selling Products & Slow-Moving Inventory -->
+        <section aria-label="Product Movement Tables" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Top 10 Selling Products -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Top 10 Selling Products</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Ranked by revenue &amp; gross profit contribution</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Rack Locations</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+                  <tr>
+                    <th class="px-4 py-2.5 text-label-sm uppercase">SKU / Rack</th>
+                    <th class="px-4 py-2.5 text-label-sm uppercase">Product</th>
+                    <th class="px-4 py-2.5 text-label-sm uppercase text-right">Sold</th>
+                    <th class="px-4 py-2.5 text-label-sm uppercase text-right">Revenue</th>
+                    <th class="px-4 py-2.5 text-label-sm uppercase text-right">Stock</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant text-body-sm">
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-CS-001 · A1</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">Counter Shaft (Transmission)</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">38 pcs</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹1,35,964</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">24</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-PU-008 · B4</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">Pneumatic PU Hose (8mm)</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">1,120 m</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹89,600</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm tabular-nums">45 m</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-GM-012 · C2</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">Grinding Motor (Heavy Duty)</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">22 pcs</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹73,700</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">14</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-PS-014 · A3</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">Industrial Pneumatic Piston</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">54 pcs</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹64,800</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">42</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-LT-021 · D1</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">LT Button Bit (Rock Drill)</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">48 pcs</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹52,800</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container text-label-sm tabular-nums">0</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-PG-009 · A2</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">PAT Gear Shaft</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">21 pcs</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹45,129</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">19</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-2.5 font-mono text-mono-sm text-light-on-surface-variant">SPC-EO-040 · E1</td>
+                    <td class="px-4 py-2.5 text-light-on-surface">Castrol CRB Plus 20W-40</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">96 cans</td>
+                    <td class="px-4 py-2.5 text-right font-mono tabular-nums">₹37,344</td>
+                    <td class="px-4 py-2.5 text-right"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm tabular-nums">64</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Slow-Moving Products & Recent Audit Trail -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+              <div class="p-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-on-surface">Slow-Moving &amp; Dead Stock</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">No outward movement in 60+ days</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">₹1.84L tied up</span>
+              </div>
+              <div class="divide-y divide-light-outline-variant text-body-sm">
+                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-body text-title-md text-light-on-surface">Pulley 18 Inch (V-Belt)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SPC-PL-018 · 74 days idle</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono tabular-nums text-light-on-surface">12 pcs</p>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums">₹40,800</p>
+                  </div>
+                </div>
+                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-body text-title-md text-light-on-surface">Chuck Bush (Rock Drill)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SPC-CB-032 · 68 days idle</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono tabular-nums text-light-on-surface">85 pcs</p>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums">₹17,000</p>
+                  </div>
+                </div>
+                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-body text-title-md text-light-on-surface">Pawl Set (Rock Drill)</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant">SPC-PW-004 · 62 days idle</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono tabular-nums text-light-on-surface">140 sets</p>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums">₹14,000</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Audit Log Feed -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex-1">
+              <div class="p-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md text-light-on-surface">Immutable Audit Log</h2>
+                <span class="font-mono text-mono-sm text-light-primary">Live Feed</span>
+              </div>
+              <div id="audit-feed" class="divide-y divide-light-outline-variant text-body-sm">
+                <div class="px-4 py-2.5 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-light-on-surface">Goods Receipt Confirmed · <span class="font-mono text-mono-sm">GRN-2026-219</span></p>
+                    <p class="text-light-on-surface-variant">Ramesh Kumar · +40 pcs Industrial Pneumatic Piston</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">14:22</span>
+                </div>
+                <div class="px-4 py-2.5 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-light-on-surface">GST Sale Completed · <span class="font-mono text-mono-sm">INV-2026-0841</span></p>
+                    <p class="text-light-on-surface-variant">Suresh Gowda · ₹14,280 (UPI) · Apex Automation</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">13:50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-4 right-4 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded shadow-lg font-body text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    const rangeData = {
+      today: { sales: '₹68,420', monthly: '₹18,45,900', profit: '₹4,82,350', cash: '₹19,200', upi: '₹31,820', credit: '₹17,400', todayPurch: '₹42,150', monthPurch: '₹12,18,400' },
+      yesterday: { sales: '₹59,910', monthly: '₹18,45,900', profit: '₹4,64,200', cash: '₹16,500', upi: '₹28,410', credit: '₹15,000', todayPurch: '₹28,400', monthPurch: '₹12,18,400' },
+      week: { sales: '₹4,12,800', monthly: '₹18,45,900', profit: '₹1,08,400', cash: '₹1,14,200', upi: '₹1,92,600', credit: '₹1,06,000', todayPurch: '₹2,64,000', monthPurch: '₹12,18,400' },
+      month: { sales: '₹18,45,900', monthly: '₹18,45,900', profit: '₹4,82,350', cash: '₹5,18,400', upi: '₹8,58,300', credit: '₹4,69,200', todayPurch: '₹12,18,400', monthPurch: '₹12,18,400' },
+      year: { sales: '₹2,14,80,000', monthly: '₹18,45,900', profit: '₹56,28,000', cash: '₹58,40,000', upi: '₹98,20,000', credit: '₹58,20,000', todayPurch: '₹1,42,60,000', monthPurch: '₹1,42,60,000' },
+      custom: { sales: '₹14,92,300', monthly: '₹18,45,900', profit: '₹3,89,500', cash: '₹4,12,000', upi: '₹6,94,300', credit: '₹3,86,000', todayPurch: '₹9,84,200', monthPurch: '₹12,18,400' }
+    };
+
+    function setDateRange(range) {
+      document.querySelectorAll('.date-tab').forEach(btn => {
+        const active = btn.dataset.range === range;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'date-tab px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm transition-colors duration-state-change'
+          : 'date-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm transition-colors duration-state-change';
+      });
+      const customBar = document.getElementById('custom-date-bar');
+      if (range === 'custom') { customBar.removeAttribute('hidden'); } else { customBar.setAttribute('hidden', ''); }
+      const d = rangeData[range] || rangeData.today;
+      document.getElementById('kpi-today-sales').textContent = d.sales;
+      document.getElementById('kpi-monthly-sales').textContent = d.monthly;
+      document.getElementById('kpi-gross-profit').textContent = d.profit;
+      document.getElementById('kpi-cash-sales').textContent = d.cash;
+      document.getElementById('kpi-upi-sales').textContent = d.upi;
+      document.getElementById('kpi-credit-sales').textContent = d.credit;
+      document.getElementById('kpi-today-purchases').textContent = d.todayPurch;
+      document.getElementById('kpi-monthly-purchases').textContent = d.monthPurch;
+    }
+
+    function switchTrendChart(mode) {
+      document.querySelectorAll('.trend-btn').forEach(btn => {
+        btn.className = 'trend-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant text-label-sm';
+      });
+      document.getElementById('btn-trend-' + mode).className = 'trend-btn px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary text-label-sm shadow-sm';
+      const bars = document.getElementById('chart-bars-pvs');
+      const line = document.getElementById('chart-line-trend');
+      const poly = document.getElementById('trend-polyline');
+      if (mode === 'pvs') {
+        bars.removeAttribute('hidden');
+        line.setAttribute('hidden', '');
+      } else {
+        bars.setAttribute('hidden', '');
+        line.removeAttribute('hidden');
+        poly.setAttribute('stroke', mode === 'prof' ? '#0E7A4B' : '#0047C1');
+        poly.setAttribute('points', mode === 'prof' ? '96,138 196,128 296,132 396,118 496,112 596,104' : '96,68 196,56 296,62 396,45 496,38 596,30');
+      }
+    }
+
+    let pendingCount = 3;
+    function handleApproval(cardId, status, ref) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.innerHTML = `<div class="flex items-center justify-between gap-2 py-2"><span class="font-mono text-mono-sm text-light-on-surface">${ref}</span><span class="px-2.5 py-0.5 rounded-full ${status === 'Approved' ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container'} text-label-sm">${status} by Owner</span></div>`;
+      }
+      pendingCount = Math.max(0, pendingCount - 1);
+      const badge = document.getElementById('nav-approval-badge');
+      if (badge) badge.textContent = String(pendingCount);
+      const feed = document.getElementById('audit-feed');
+      if (feed) {
+        const entry = document.createElement('div');
+        entry.className = 'px-4 py-2.5 flex items-start justify-between gap-2 bg-light-surface-container-low';
+        entry.innerHTML = `<div><p class="text-light-on-surface">Owner ${status} · <span class="font-mono text-mono-sm">${ref}</span></p><p class="text-light-on-surface-variant">Owner (Bengaluru) · Audit record locked</p></div><span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">Just now</span>`;
+        feed.prepend(entry);
+      }
+      showToast(`${ref} ${status.toLowerCase()} and logged to audit trail`);
+    }
+
+    function toggleMobileNav(open) {
+      const nav = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        nav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      el.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.setAttribute('hidden', ''), 2800);
+    }
+  </script>
+
+
+</body></html>

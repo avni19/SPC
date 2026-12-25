@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; GST Exports — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SP</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Owner · Bengaluru</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">GST &amp; Reports</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Reports &amp; GST Exports</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">GSTR-1/3B filing summaries, HSN tax breakdown, and stock valuation</p>
+            </div>
+          </div>
+
+          <!-- Switcher Tabs -->
+          <div role="tablist" aria-label="Report categories" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" type="button" id="tab-gst" aria-selected="true" onclick="switchReportTab(&#39;gst&#39;)" class="rep-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm">GST Returns</button>
+            <button role="tab" type="button" id="tab-hsn" aria-selected="false" onclick="switchReportTab(&#39;hsn&#39;)" class="rep-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">HSN Summary</button>
+            <button role="tab" type="button" id="tab-exports" aria-selected="false" onclick="switchReportTab(&#39;exports&#39;)" class="rep-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Stock &amp; Aging</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- KPI Summary Strip -->
+        <section aria-label="GST and valuation summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Output GST (Dec 2026)</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">receipt</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹3,27,330</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">CGST ₹1.63L · SGST ₹1.63L</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Eligible Input Tax (ITC)</span>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">verified</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹2,41,890</p>
+            <p class="font-body text-body-sm text-success tabular-nums">Matched across 34 GRN bills</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Net GST Payable</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Due 20 Jan</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-primary tabular-nums">₹85,440</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">GSTR-3B net liability</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Stock Valuation (WAC)</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">inventory</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹48,72,450</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3,842 active SKUs in shop</p>
+          </div>
+        </section>
+
+        <!-- PANEL 1: GST RETURNS (GSTR-1 / 3B) -->
+        <section id="panel-gst" class="flex flex-col gap-6">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">GSTR-1 Outward Supplies</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">GSTIN 29AABCS1429B1Z5 · Karnataka (29)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select aria-label="Select GST filing period" class="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm focus:border-light-primary focus:ring-0">
+                  <option>December 2026 (Current)</option>
+                  <option>November 2026 (Filed)</option>
+                  <option>October 2026 (Filed)</option>
+                </select>
+                <button type="button" onclick="showToast(&#39;GSTR-1 JSON &amp; Excel CA pack prepared&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                  <span>Export CA Pack</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Table / Section</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Invoices</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Taxable Value</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">CGST</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">SGST</th>
+                    <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Total Tax</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">4A · B2B Registered Invoices</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">142</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹13,84,200.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹1,24,578.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹1,24,578.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹2,49,156.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">7 · B2C Counter Sales (Unregistered)</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">286</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹4,58,400.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹41,256.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹41,256.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹82,512.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-4 py-3 font-body text-body-md text-light-error">9B · Credit / Return Notes</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-error text-right tabular-nums">6</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-error text-right tabular-nums">- ₹24,100.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-error text-right tabular-nums">- ₹2,169.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-error text-right tabular-nums">- ₹2,169.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-error text-right tabular-nums">- ₹4,338.00</td>
+                  </tr>
+                  <tr class="bg-light-surface-container-low font-semibold">
+                    <td class="px-4 py-3 font-body text-label-lg text-light-on-surface">Total Net Outward Supplies</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">434</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹18,18,500.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹1,63,665.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹1,63,665.00</td>
+                    <td class="px-4 py-3 font-mono text-mono-md text-light-primary text-right tabular-nums">₹3,27,330.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: HSN SUMMARY -->
+        <section id="panel-hsn" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">HSN-Wise Tax Summary (Table 12)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Grouped by pneumatic product HSN codes for December 2026</p>
+            </div>
+            <button type="button" onclick="showToast(&#39;HSN Table-12 CSV exported&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">Export HSN CSV</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">HSN Code</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Category Description</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Qty Sold</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Taxable Value</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">GST Rate</th>
+                  <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">Total GST</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">8467</td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Pneumatic Jackhammers, Grinding Motors &amp; Tools</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">184</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹7,42,800.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹1,33,704.00</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">8481</td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Industrial Solenoid Valves, FRL Units &amp; Regulators</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">612</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹5,18,400.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹93,312.00</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">3917</td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface">PU Pneumatic Hoses, Pipes &amp; Push-in Fittings</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">1,490</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹3,12,500.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹56,250.00</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">2710</td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Castrol CRB Plus &amp; Pneumatic Tool Lubricants</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">340</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹2,44,800.00</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-right tabular-nums">18%</td>
+                  <td class="px-4 py-3 font-mono text-mono-md text-right tabular-nums">₹44,064.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL 3: STOCK & AGING EXPORTS -->
+        <section id="panel-exports" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface">Stock Valuation Report (WAC)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Complete SKU-level closing stock quantity, weighted average cost, and rack location across 3,842 items.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Total: ₹48,72,450</span>
+              <button type="button" onclick="showToast(&#39;Stock Valuation Excel exported&#39;)" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm">Export Excel</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface">Dead &amp; Slow-Moving Stock (&gt;90 Days)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Identifies spare parts with zero sales in the last 90 days to free up working capital.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-warning">184 SKUs · ₹3,18,900</span>
+              <button type="button" onclick="showToast(&#39;Slow-moving stock CSV exported&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface">Customer Receivables Aging</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">B2B credit balances bucketed into 0–30, 31–60, and 60+ days overdue for follow-up.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Outstanding: ₹4,86,200</span>
+              <button type="button" onclick="showToast(&#39;Receivables Aging CSV exported&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface">Supplier Purchase &amp; GRN Register</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">All confirmed GRNs, supplier GSTINs, freight charges, and ITC eligibility for GSTR-2B matching.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">34 GRN Bills · Dec 2026</span>
+              <button type="button" onclick="showToast(&#39;Purchase Register Excel exported&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm">Export Excel</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded shadow-lg flex items-center gap-3 font-body text-body-md">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Export ready</span>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      const aside = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        aside.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        aside.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchReportTab(tab) {
+      const tabs = ['gst', 'hsn', 'exports'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const isActive = t === tab;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'rep-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm';
+          panel.removeAttribute('hidden');
+        } else {
+          btn.className = 'rep-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 3200);
+    }
+  </script>
+
+
+</body></html>

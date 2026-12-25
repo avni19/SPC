@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales &amp; Billing (POS) — Shiv Pneumatic Company (SPC)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="06a4124ede02a0ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F5E5',
+        'on-success-container': '#064E2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#593300',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleMobileNav(false)"></div>
+
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside id="sidebar-nav" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 px-2 py-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"></circle>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">SPC Ledger</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Co.</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Close navigation" onclick="toggleMobileNav(false)" class="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main modules" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Control Centre</span>
+          </a>
+          <a href="#sales-pos" class="flex items-center gap-3 px-3 py-2 rounded-sm bg-light-surface-container-low text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">point_of_sale</span>
+            <span>Sales &amp; Billing (POS)</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span>Product Master</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3,842</span>
+          </a>
+          <a href="#purchases" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span>Purchase &amp; Inward</span>
+          </a>
+          <a href="#inventory-ledger" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+            <span>Stock Ledger</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>Customers (B2B/B2C)</span>
+          </a>
+          <a href="#suppliers" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">factory</span>
+            <span>Suppliers</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Financials &amp; Closing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span>Reports &amp; GST</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Employees &amp; Roles</span>
+          </a>
+          <a href="#audit" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Audit &amp; Approvals</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Employee Session Footer -->
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">SG</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate">Suresh Gowda</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Shop Staff · Counter 1</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" title="Live sync connected"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main POS Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" aria-label="Open navigation" onclick="toggleMobileNav(true)" class="lg:hidden p-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Sales &amp; Billing (POS)</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Invoice <span class="font-mono text-mono-sm text-light-primary">INV-2026-0843</span> · 25 Dec 2026 · Billed by <span class="font-semibold text-light-on-surface">Suresh Gowda</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Sales Return lookup opened — enter original invoice #&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_return</span>
+              <span>Sales Return</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="clearBill()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span>Clear Bill</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- POS Two-Column Split: Left (Search + Quick Products + Active Bill) | Right (Customer + GST + Payment) -->
+      <main class="flex-1 p-4 lg:p-6 pb-24 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT 8 COLS: Search, Quick-Tap Catalog, Active Bill Items -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+
+          <!-- Barcode / SKU / Product Search Bar -->
+          <section aria-label="Product Search" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">qr_code_scanner</span>
+                <input id="product-search" type="text" oninput="filterQuickCatalog(this.value)" placeholder="Scan barcode or search by product name, SKU, HSN (e.g., Piston, SPC-PU-008)..." class="w-full pl-10 pr-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1.5 rounded-sm bg-light-surface-container-low text-light-primary font-mono text-mono-sm">F2 Search</span>
+              </div>
+            </div>
+
+            <!-- Quick-Tap Popular Pneumatic Parts -->
+            <div id="quick-catalog" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Active Bill Items Table -->
+          <section aria-label="Active Bill Items" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 class="font-headline text-headline-md text-light-on-surface">Current Bill Items</h2>
+                <span id="bill-item-count" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-sm tabular-nums">3 items</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Negative stock blocked · Price &amp; discount edits logged</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+                  <tr>
+                    <th class="px-4 py-2.5 text-label-sm uppercase">Product / HSN</th>
+                    <th class="px-3 py-2.5 text-label-sm uppercase text-center">Qty</th>
+                    <th class="px-3 py-2.5 text-label-sm uppercase text-right">Rate (₹)</th>
+                    <th class="px-3 py-2.5 text-label-sm uppercase text-right">Disc %</th>
+                    <th class="px-3 py-2.5 text-label-sm uppercase text-right">GST</th>
+                    <th class="px-4 py-2.5 text-label-sm uppercase text-right">Total (₹)</th>
+                    <th class="px-2 py-2.5 text-label-sm uppercase text-center">Del</th>
+                  </tr>
+                </thead>
+                <tbody id="bill-rows" class="divide-y divide-light-outline-variant text-body-sm">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty state (hidden when items exist) -->
+            <div id="empty-bill-state" hidden class="p-8 text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">shopping_cart</span>
+              <p class="font-body text-title-md text-light-on-surface">No items in this bill yet</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Tap any pneumatic part above or scan a barcode to start billing.</p>
+            </div>
+          </section>
+
+          <!-- Audit & Guardrail Banner (shown when discount > 10% or price below min) -->
+          <div id="audit-warning-banner" hidden class="bg-warning-container border border-warning/30 rounded p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-on-warning-container shrink-0" aria-hidden="true">warning</span>
+              <p class="font-body text-body-sm text-on-warning-container">
+                <strong>Owner Alert Triggered:</strong> Item discount exceeds 10% threshold. This bill will be flagged in the Owner&#39;s Audit Log.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-warning-container shrink-0">LOGGED</span>
+          </div>
+        </div>
+
+        <!-- RIGHT 4 COLS: Customer Profile + GST Summary + Payment Collection -->
+        <aside aria-label="Customer and Payment Panel" class="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20">
+
+          <!-- Customer Selection Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Customer Details</h2>
+              <button type="button" onclick="showToast(&#39;Quick Add Customer modal opened&#39;)" class="text-label-sm text-light-primary hover:underline">+ New Customer</button>
+            </div>
+
+            <select id="customer-select" onchange="updateCustomerInfo(this.value)" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="lakshmi">Sri Lakshmi Borewells (B2B)</option>
+              <option value="apex">Apex Automation Pvt Ltd (B2B)</option>
+              <option value="walkin">Walk-in Retail Customer (B2C)</option>
+            </select>
+
+            <div id="customer-meta" class="bg-light-surface-container-low rounded-sm p-3 flex flex-col gap-1.5 text-body-sm">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Type / Phone</span>
+                <span id="cust-type-phone" class="font-mono text-mono-sm text-light-on-surface">B2B · +91 98450 22190</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">GSTIN</span>
+                <span id="cust-gstin" class="font-mono text-mono-sm text-light-on-surface">29AABCS1429B1Z5</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Prev. Outstanding</span>
+                <span id="cust-outstanding" class="font-mono text-mono-sm text-warning tabular-nums">₹28,400</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- GST & Bill Summary Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Bill &amp; Payment Summary</h2>
+
+            <div class="flex flex-col gap-2 text-body-sm">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Taxable Subtotal</span>
+                <span id="summary-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Item Discounts</span>
+                <span id="summary-discount" class="font-mono text-mono-md text-success tabular-nums">−₹0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">CGST (9%) + SGST (9%)</span>
+                <span id="summary-gst" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+              </div>
+              <div class="flex justify-between pt-2.5 border-t border-light-outline-variant items-baseline">
+                <span class="font-headline text-title-md text-light-on-surface">Grand Total</span>
+                <span id="summary-grand-total" class="font-headline text-headline-lg text-light-primary tabular-nums">₹0</span>
+              </div>
+            </div>
+
+            <!-- Payment Method Selector (Large Shop-Floor Buttons) -->
+            <div class="flex flex-col gap-2">
+              <span class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Payment Method</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-pay="UPI" onclick="setPaymentMethod(&#39;UPI&#39;)" class="pay-btn px-3 py-2.5 rounded-sm border-2 border-light-primary bg-light-surface-container-low text-light-primary font-body text-label-lg flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                  <span>UPI</span>
+                </button>
+                <button type="button" data-pay="Cash" onclick="setPaymentMethod(&#39;Cash&#39;)" class="pay-btn px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+                  <span>Cash</span>
+                </button>
+                <button type="button" data-pay="Bank" onclick="setPaymentMethod(&#39;Bank&#39;)" class="pay-btn px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+                  <span>Bank NEFT</span>
+                </button>
+                <button type="button" data-pay="Credit" onclick="setPaymentMethod(&#39;Credit&#39;)" class="pay-btn px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_score</span>
+                  <span>Credit</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Amount Collected / Partial Payment -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="amount-paid" class="font-body text-label-sm text-light-on-surface-variant">Amount Collected Now (₹)</label>
+                <span id="balance-due-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Balance: ₹0</span>
+              </div>
+              <input id="amount-paid" type="number" min="0" oninput="updateBalanceDue()" class="w-full rounded-sm border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <!-- Primary CTA + Print / PDF / WhatsApp -->
+            <div class="flex flex-col gap-2 pt-1">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="confirmSale()" class="w-full py-3 px-4 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span>Confirm Sale &amp; Reduce Stock</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openInvoiceModal()" class="py-2 px-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container-low flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+                  <span>Print / PDF</span>
+                </button>
+                <button type="button" onclick="shareWhatsApp()" class="py-2 px-3 rounded-sm border border-light-outline-variant bg-success-container text-on-success-container text-label-sm hover:opacity-90 flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                  <span>WhatsApp Bill</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Printable GST Invoice Preview Modal -->
+  <div id="invoice-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h3 class="font-headline text-headline-md text-light-on-surface">TAX INVOICE · INV-2026-0843</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Shiv Pneumatic Company (SPC) · Bengaluru</p>
+        </div>
+        <button type="button" aria-label="Close invoice preview" onclick="closeInvoiceModal()" class="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-invoice-body" class="flex flex-col gap-2 text-body-sm">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button type="button" onclick="shareWhatsApp()" class="px-3.5 py-2 rounded-sm bg-success-container text-on-success-container text-label-sm">Send on WhatsApp</button>
+        <button type="button" onclick="showToast(&#39;Downloading INV-2026-0843.pdf...&#39;); closeInvoiceModal();" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-4 right-4 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded shadow-lg font-body text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    const catalog = [
+      { id: 'SPC-CS-001', name: 'Counter Shaft (Transmission)', hsn: '8483', price: 3578, minPrice: 3250, gst: 18, stock: 24, unit: 'pcs' },
+      { id: 'SPC-PU-008', name: 'Pneumatic PU Hose (8mm)', hsn: '3917', price: 80, minPrice: 70, gst: 18, stock: 45, unit: 'm' },
+      { id: 'SPC-PS-014', name: 'Industrial Pneumatic Piston', hsn: '8412', price: 1200, minPrice: 1080, gst: 18, stock: 42, unit: 'pcs' },
+      { id: 'SPC-PG-009', name: 'PAT Gear Shaft', hsn: '8483', price: 2149, minPrice: 1950, gst: 18, stock: 19, unit: 'pcs' },
+      { id: 'SPC-EO-040', name: 'Castrol CRB Plus 20W-40', hsn: '2710', price: 389, minPrice: 360, gst: 18, stock: 64, unit: 'can' },
+      { id: 'SPC-GM-012', name: 'Grinding Motor (Heavy Duty)', hsn: '8501', price: 3350, minPrice: 3100, gst: 18, stock: 14, unit: 'pcs' },
+      { id: 'SPC-CN-005', name: 'Chuck Nut (Heavy Duty)', hsn: '7318', price: 160, minPrice: 140, gst: 18, stock: 110, unit: 'pcs' },
+      { id: 'SPC-LT-021', name: 'LT Button Bit (Rock Drill)', hsn: '8207', price: 1100, minPrice: 1000, gst: 18, stock: 0, unit: 'pcs' }
+    ];
+
+    let billItems = [
+      { ...catalog[0], qty: 2, disc: 0 },
+      { ...catalog[1], qty: 15, disc: 5 },
+      { ...catalog[2], qty: 3, disc: 0 }
+    ];
+
+    const customers = {
+      lakshmi: { name: 'Sri Lakshmi Borewells', typePhone: 'B2B · +91 98450 22190', gstin: '29AABCS1429B1Z5', outstanding: '₹28,400' },
+      apex: { name: 'Apex Automation Pvt Ltd', typePhone: 'B2B · +91 99001 44812', gstin: '29AAACA8821K1Z2', outstanding: '₹12,600' },
+      walkin: { name: 'Walk-in Retail Customer', typePhone: 'B2C · Cash / UPI', gstin: 'Unregistered (B2C)', outstanding: '₹0' }
+    };
+
+    let selectedPayment = 'UPI';
+    let manualPaidOverride = false;
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function renderQuickCatalog(filter = '') {
+      const container = document.getElementById('quick-catalog');
+      const q = filter.trim().toLowerCase();
+      const filtered = catalog.filter(p =>
+        !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.hsn.includes(q)
+      );
+      container.innerHTML = filtered.map(p => {
+        const out = p.stock === 0;
+        return `
+          <button type="button" onclick="addProduct('${p.id}')" class="text-left p-2.5 rounded-sm border ${out ? 'border-light-error/40 bg-light-error-container/30' : 'border-light-outline-variant bg-light-surface hover:border-light-primary hover:bg-light-surface-container-low'} transition-colors flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${p.id}</span>
+              <span class="font-mono text-mono-sm ${out ? 'text-light-error' : 'text-success'} tabular-nums">${out ? '0 left' : p.stock + ' ' + p.unit}</span>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface line-clamp-1">${p.name}</p>
+            <p class="font-mono text-mono-sm text-light-primary tabular-nums">${formatINR(p.price)} / ${p.unit}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterQuickCatalog(val) {
+      renderQuickCatalog(val);
+    }
+
+    function addProduct(id) {
+      const prod = catalog.find(p => p.id === id);
+      if (!prod) return;
+      if (prod.stock === 0) {
+        showToast(`Blocked: ${prod.name} is out of stock (0 ${prod.unit}). Owner override required.`);
+        return;
+      }
+      const existing = billItems.find(i => i.id === id);
+      if (existing) {
+        if (existing.qty + 1 > prod.stock) {
+          showToast(`Stock limit reached: Only ${prod.stock} ${prod.unit} available.`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        billItems.push({ ...prod, qty: 1, disc: 0 });
+      }
+      renderBill();
+    }
+
+    function updateQty(idx, delta) {
+      const item = billItems[idx];
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next <= 0) {
+        billItems.splice(idx, 1);
+      } else if (next > item.stock) {
+        showToast(`Negative stock prevented: Max ${item.stock} ${item.unit} available for ${item.name}`);
+        return;
+      } else {
+        item.qty = next;
+      }
+      renderBill();
+    }
+
+    function updateDisc(idx, val) {
+      const item = billItems[idx];
+      if (!item) return;
+      item.disc = Math.max(0, Math.min(50, Number(val) || 0));
+      renderBill();
+    }
+
+    function updateRate(idx, val) {
+      const item = billItems[idx];
+      if (!item) return;
+      item.price = Math.max(1, Number(val) || 0);
+      renderBill();
+    }
+
+    function removeItem(idx) {
+      billItems.splice(idx, 1);
+      renderBill();
+    }
+
+    function clearBill() {
+      billItems = [];
+      manualPaidOverride = false;
+      renderBill();
+      showToast('Bill cleared');
+    }
+
+    function renderBill() {
+      const tbody = document.getElementById('bill-rows');
+      const empty = document.getElementById('empty-bill-state');
+      const countBadge = document.getElementById('bill-item-count');
+      countBadge.textContent = `${billItems.length} item${billItems.length === 1 ? '' : 's'}`;
+
+      if (billItems.length === 0) {
+        tbody.innerHTML = '';
+        empty.removeAttribute('hidden');
+      } else {
+        empty.setAttribute('hidden', '');
+        tbody.innerHTML = billItems.map((item, idx) => {
+          const gross = item.qty * item.price;
+          const discAmt = gross * (item.disc / 100);
+          const taxable = gross - discAmt;
+          const gstAmt = taxable * (item.gst / 100);
+          const total = taxable + gstAmt;
+          return `
+            <tr class="hover:bg-light-surface-container-low/50">
+              <td class="px-4 py-3">
+                <p class="font-body text-title-md text-light-on-surface">${item.name}</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">${item.id} · HSN ${item.hsn} · Stock: ${item.stock}</p>
+              </td>
+              <td class="px-3 py-3">
+                <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface">
+                  <button type="button" aria-label="Decrease quantity" onclick="updateQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center hover:bg-light-surface-container">−</button>
+                  <span class="w-8 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
+                  <button type="button" aria-label="Increase quantity" onclick="updateQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center hover:bg-light-surface-container">+</button>
+                </div>
+              </td>
+              <td class="px-3 py-3 text-right">
+                <input type="number" value="${item.price}" onchange="updateRate(${idx}, this.value)" class="w-20 text-right rounded-sm border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm tabular-nums">
+              </td>
+              <td class="px-3 py-3 text-right">
+                <input type="number" min="0" max="50" value="${item.disc}" onchange="updateDisc(${idx}, this.value)" class="w-16 text-right rounded-sm border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm tabular-nums">
+              </td>
+              <td class="px-3 py-3 text-right font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.gst}%</td>
+              <td class="px-4 py-3 text-right font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">${formatINR(total)}</td>
+              <td class="px-2 py-3 text-center">
+                <button type="button" aria-label="Remove item" onclick="removeItem(${idx})" class="p-1 rounded-sm text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container/40">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      let subtotal = 0;
+      let totalDisc = 0;
+      let totalGst = 0;
+      let hasHighDiscount = false;
+
+      billItems.forEach(item => {
+        if (item.disc > 10 || item.price < item.minPrice) hasHighDiscount = true;
+        const gross = item.qty * item.price;
+        const discAmt = gross * (item.disc / 100);
+        const taxable = gross - discAmt;
+        const gstAmt = taxable * (item.gst / 100);
+        subtotal += gross;
+        totalDisc += discAmt;
+        totalGst += gstAmt;
+      });
+
+      const grandTotal = Math.round(subtotal - totalDisc + totalGst);
+      document.getElementById('summary-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('summary-discount').textContent = '−' + formatINR(totalDisc);
+      document.getElementById('summary-gst').textContent = formatINR(totalGst);
+      document.getElementById('summary-grand-total').textContent = formatINR(grandTotal);
+
+      const warnBanner = document.getElementById('audit-warning-banner');
+      if (hasHighDiscount) warnBanner.removeAttribute('hidden');
+      else warnBanner.setAttribute('hidden', '');
+
+      const paidInput = document.getElementById('amount-paid');
+      if (!manualPaidOverride) {
+        paidInput.value = selectedPayment === 'Credit' ? 0 : grandTotal;
+      }
+      updateBalanceDue();
+    }
+
+    function updateBalanceDue() {
+      const grandText = document.getElementById('summary-grand-total').textContent.replace(/[₹,]/g, '');
+      const grand = Number(grandText) || 0;
+      const paid = Number(document.getElementById('amount-paid').value) || 0;
+      const due = Math.max(0, grand - paid);
+      document.getElementById('balance-due-label').textContent = `Balance: ${formatINR(due)}`;
+    }
+
+    function setPaymentMethod(method) {
+      selectedPayment = method;
+      manualPaidOverride = false;
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        const active = btn.dataset.pay === method;
+        btn.className = active
+          ? 'pay-btn px-3 py-2.5 rounded-sm border-2 border-light-primary bg-light-surface-container-low text-light-primary font-body text-label-lg flex items-center justify-center gap-1.5'
+          : 'pay-btn px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg flex items-center justify-center gap-1.5';
+      });
+      renderBill();
+    }
+
+    function updateCustomerInfo(key) {
+      const c = customers[key] || customers.lakshmi;
+      document.getElementById('cust-type-phone').textContent = c.typePhone;
+      document.getElementById('cust-gstin').textContent = c.gstin;
+      document.getElementById('cust-outstanding').textContent = c.outstanding;
+    }
+
+    function confirmSale() {
+      if (billItems.length === 0) {
+        showToast('Add at least one product before confirming sale');
+        return;
+      }
+      const total = document.getElementById('summary-grand-total').textContent;
+      showToast(`Sale INV-2026-0843 confirmed (${total} · ${selectedPayment}). Stock updated & logged.`);
+      openInvoiceModal();
+    }
+
+    function openInvoiceModal() {
+      const custKey = document.getElementById('customer-select').value;
+      const cust = customers[custKey] || customers.lakshmi;
+      const total = document.getElementById('summary-grand-total').textContent;
+      const body = document.getElementById('modal-invoice-body');
+      body.innerHTML = `
+        <div class="bg-light-surface-container-low p-3 rounded-sm flex justify-between">
+          <div>
+            <p class="font-semibold text-light-on-surface">${cust.name}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">GSTIN: ${cust.gstin}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-light-on-surface-variant">Payment: <strong>${selectedPayment}</strong></p>
+            <p class="font-mono text-mono-sm text-light-primary">${total}</p>
+          </div>
+        </div>
+        <div class="divide-y divide-light-outline-variant">
+          ${billItems.map(i => `<div class="py-1.5 flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-mono tabular-nums">${formatINR(i.qty * i.price * (1 - i.disc/100) * (1 + i.gst/100))}</span></div>`).join('')}
+        </div>
+      `;
+      document.getElementById('invoice-modal').removeAttribute('hidden');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoice-modal').setAttribute('hidden', '');
+    }
+
+    function shareWhatsApp() {
+      const total = document.getElementById('summary-grand-total').textContent;
+      showToast(`WhatsApp invoice INV-2026-0843 (${total}) ready to send!`);
+    }
+
+    function toggleMobileNav(open) {
+      const nav = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        nav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      el.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.setAttribute('hidden', ''), 3000);
+    }
+
+    document.getElementById('amount-paid').addEventListener('input', () => { manualPaidOverride = true; });
+    renderQuickCatalog();
+    renderBill();
+  </script>
+
+
+</body></html>
