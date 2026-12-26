@@ -77,6 +77,8 @@ const L = {
     typePhone: 'Type / Phone',
     outstanding: 'Outstanding',
     billPaySummary: 'Bill & Payment Summary',
+    noGstToggle: 'No GST Bill',
+    noGstLabel: 'GST waived (simple bill)',
     taxableSubtotal: 'Taxable Subtotal',
     itemDiscounts: 'Item Discounts',
     grandTotal: 'Grand Total',
@@ -142,6 +144,8 @@ const L = {
     typePhone: 'प्रकार / फोन',
     outstanding: 'बकाया',
     billPaySummary: 'बिल और भुगतान सारांश',
+    noGstToggle: 'GST रहित बिल',
+    noGstLabel: 'GST माफ (सामान्य बिल)',
     taxableSubtotal: 'कर योग्य उप-कुल',
     itemDiscounts: 'आइटम छूट',
     grandTotal: 'कुल राशि',
@@ -198,6 +202,7 @@ export const SalesPOS: React.FC = () => {
   const [paymentMode, setPaymentMode] = useState<PaymentMethod>('UPI');
   const [amountPaid, setAmountPaid] = useState<number>(0);
   const [manualPaidOverride, setManualPaidOverride] = useState(false);
+  const [noGst, setNoGst] = useState(false);
 
   const [billLines, setBillLines] = useState<BillLine[]>([]);
 
@@ -246,14 +251,14 @@ export const SalesPOS: React.FC = () => {
       const gross = line.qty * line.rate;
       const discAmt = gross * (line.discPct / 100);
       const taxable = gross - discAmt;
-      const gstAmt = taxable * (prod.gst / 100);
+      const gstAmt = noGst ? 0 : taxable * (prod.gst / 100);
       const total = taxable + gstAmt;
       subtotal += gross; totalDisc += discAmt; totalGst += gstAmt;
       return { ...line, prod, gross, discAmt, taxable, gstAmt, total };
     }).filter((x): x is NonNullable<typeof x> => x !== null);
     const grandTotal = Math.round(subtotal - totalDisc + totalGst);
     return { lines, subtotal, totalDisc, totalGst, grandTotal, hasGuardrailAlert };
-  }, [billLines, products]);
+  }, [billLines, products, noGst]);
 
   useEffect(() => {
     if (!manualPaidOverride) setAmountPaid(paymentMode === 'Credit' ? 0 : billComputed.grandTotal);
@@ -329,11 +334,13 @@ export const SalesPOS: React.FC = () => {
       items: billComputed.lines.map(l => ({ productId: l.productId, qty: l.qty, rate: l.rate, discPct: l.discPct })),
       paymentMode, amountPaid,
       billedBy: currentUser?.name ?? 'Staff',
+      noGst,
     });
     if (created) {
       showToast(`Sale ${created.id} confirmed (${formatINR(created.grandTotal)} · ${paymentMode}). Stock updated & logged.`);
       setBillLines([]);
       setManualPaidOverride(false);
+      setNoGst(false);
       openInvoicePreview(created.id);
     }
   };
@@ -635,7 +642,27 @@ export const SalesPOS: React.FC = () => {
 
           {/* Bill & Payment Summary */}
           <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-4">
-            <h2 className="font-headline text-headline-md text-light-on-surface">{t.billPaySummary}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-headline text-headline-md text-light-on-surface">{t.billPaySummary}</h2>
+              {/* No-GST toggle */}
+              <button
+                type="button"
+                onClick={() => setNoGst(v => !v)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-label-sm font-body border transition-colors ${
+                  noGst
+                    ? 'bg-warning/15 border-warning text-warning'
+                    : 'bg-light-surface-container border-light-outline-variant text-light-on-surface-variant hover:border-light-primary'
+                }`}
+              >
+                <span className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${noGst ? 'border-warning bg-warning' : 'border-light-outline-variant'}`}>
+                  {noGst && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                </span>
+                {t.noGstToggle}
+              </button>
+            </div>
+            {noGst && (
+              <p className="text-label-sm text-warning bg-warning/10 rounded px-3 py-1.5">{t.noGstLabel}</p>
+            )}
             <div className="flex flex-col gap-2 text-body-sm">
               <div className="flex justify-between">
                 <span className="text-light-on-surface-variant">{t.taxableSubtotal}</span>
@@ -645,10 +672,12 @@ export const SalesPOS: React.FC = () => {
                 <span className="text-light-on-surface-variant">{t.itemDiscounts}</span>
                 <span className="font-mono text-mono-md text-success tabular-nums">−{formatINR(billComputed.totalDisc)}</span>
               </div>
+              {!noGst && (
               <div className="flex justify-between">
                 <span className="text-light-on-surface-variant">CGST + SGST</span>
                 <span className="font-mono text-mono-md text-light-on-surface tabular-nums">{formatINR(billComputed.totalGst)}</span>
               </div>
+              )}
               <div className="flex justify-between pt-2.5 border-t border-light-outline-variant items-baseline">
                 <span className="font-headline text-title-md text-light-on-surface">{t.grandTotal}</span>
                 <span className="font-headline text-headline-lg text-light-primary tabular-nums">{formatINR(billComputed.grandTotal)}</span>

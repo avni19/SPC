@@ -112,6 +112,7 @@ export interface CreateSalePayload {
   paymentMode: PaymentMethod;
   amountPaid: number;
   billedBy?: string;
+  noGst?: boolean;
 }
 
 export interface ConfirmGrnPayload {
@@ -262,7 +263,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const gross = line.qty * line.rate;
         const discAmt = gross * (line.discPct / 100);
         const taxable = gross - discAmt;
-        const gstAmount = taxable * (prod.gst / 100);
+        const gstAmount = payload.noGst ? 0 : taxable * (prod.gst / 100);
         const lineTotal = taxable + gstAmount;
 
         subtotal += gross;
