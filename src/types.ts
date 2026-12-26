@@ -50,6 +50,7 @@ export interface Product {
   adjustments: number;
   soldQty: number;
   revenue: number;
+  image?: string;
 }
 
 export interface Customer {

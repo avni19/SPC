@@ -147,6 +147,7 @@ interface StoreContextValue extends PersistedState {
   createSaleInvoice: (payload: CreateSalePayload) => Invoice | null;
   createSalesReturn: (invoiceId: string, reason: string) => void;
   addProduct: (product: Omit<Product, 'opening' | 'inward' | 'outward' | 'customerReturns' | 'supplierReturns' | 'damaged' | 'adjustments' | 'soldQty' | 'revenue'>) => { ok: boolean; error?: string };
+  setProductImage: (productId: string, imageDataUrl: string | null) => void;
   requestStockAdjustment: (productId: string, delta: number, reason: string, requestedBy: string) => void;
   bulkImportProducts: (items: Product[]) => number;
   confirmGRN: (payload: ConfirmGrnPayload) => GoodsReceiptRecord;
@@ -513,6 +514,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return result;
     },
     [activeOperator.name, showToast]
+  );
+
+  const setProductImage = useCallback(
+    (productId: string, imageDataUrl: string | null) => {
+      setState((prev) => ({
+        ...prev,
+        products: prev.products.map((p) =>
+          p.id === productId ? { ...p, image: imageDataUrl ?? undefined } : p
+        ),
+      }));
+    },
+    []
   );
 
   const requestStockAdjustment = useCallback(
@@ -1020,6 +1033,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         createSaleInvoice,
         createSalesReturn,
         addProduct,
+        setProductImage,
         requestStockAdjustment,
         bulkImportProducts,
         confirmGRN,

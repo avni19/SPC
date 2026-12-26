@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Upload,
   Download,
@@ -9,6 +9,8 @@ import {
   X,
   Copy,
   CloudUpload,
+  Camera,
+  Trash2,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -90,6 +92,11 @@ const L = {
     exportedToastSuffix: 'SKUs exported to SPC_Product_Master_2026-12-25.csv',
     nameSkuRequired: 'Enter product name and SKU code',
     saveFailed: 'Product could not be saved',
+    addPhoto: 'Add Photo',
+    changePhoto: 'Change Photo',
+    removePhoto: 'Remove Photo',
+    photoHint: 'JPG/PNG up to 2 MB · will be resized to 400px',
+    noPhoto: 'No photo',
   },
   hi: {
     title: 'उत्पाद मास्टर',
@@ -164,11 +171,16 @@ const L = {
     exportedToastSuffix: 'SKUs SPC_Product_Master_2026-12-25.csv में निर्यात किए',
     nameSkuRequired: 'उत्पाद का नाम और SKU कोड दर्ज करें',
     saveFailed: 'उत्पाद सहेजा नहीं जा सका',
+    addPhoto: 'फ़ोटो जोड़ें',
+    changePhoto: 'फ़ोटो बदलें',
+    removePhoto: 'फ़ोटो हटाएं',
+    photoHint: 'JPG/PNG अधिकतम 2 MB · 400px तक बदलेगा',
+    noPhoto: 'फ़ोटो नहीं',
   },
 };
 
 export const ProductMaster: React.FC = () => {
-  const { products, addProduct, bulkImportProducts, showToast, currentUser } = useStore();
+  const { products, addProduct, bulkImportProducts, showToast, currentUser, setProductImage } = useStore();
   const { lang } = useLanguage();
   const t = L[lang];
   const isOwner = currentUser?.role === 'owner';
@@ -181,6 +193,9 @@ export const ProductMaster: React.FC = () => {
   const [ledgerProductId, setLedgerProductId] = useState<string | null>(null);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+
+  // Image change modal for existing products
+  const [imageTargetId, setImageTargetId] = useState<string | null>(null);
 
   // Add Product form state
   const [name, setName] = useState('');
@@ -195,6 +210,62 @@ export const ProductMaster: React.FC = () => {
   const [selling, setSelling] = useState(1350);
   const [stock, setStock] = useState(20);
   const [unit, setUnit] = useState('pcs');
+  const [newProductImage, setNewProductImage] = useState<string | null>(null);
+
+  const addFileRef = useRef<HTMLInputElement>(null);
+  const editFileRef = useRef<HTMLInputElement>(null);
+
+  // Compress and convert image file to base64 (max 400px, JPEG quality 0.8)
+  const processImageFile = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      if (file.size > 2 * 1024 * 1024) {
+        reject(new Error('Image must be under 2 MB'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 400;
+          const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => reject(new Error('Invalid image'));
+        img.src = ev.target!.result as string;
+      };
+      reader.onerror = () => reject(new Error('File read error'));
+      reader.readAsDataURL(file);
+    });
+
+  const handleAddImagePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await processImageFile(file);
+      setNewProductImage(dataUrl);
+    } catch (err: unknown) {
+      showToast((err as Error).message, 'error');
+    }
+    e.target.value = '';
+  };
+
+  const handleEditImagePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !imageTargetId) return;
+    try {
+      const dataUrl = await processImageFile(file);
+      setProductImage(imageTargetId, dataUrl);
+      setImageTargetId(null);
+      showToast('Photo updated');
+    } catch (err: unknown) {
+      showToast((err as Error).message, 'error');
+    }
+    e.target.value = '';
+  };
 
   const isDuplicateSku = useMemo(
     () => sku.trim().length > 0 && products.some((p) => p.id.toLowerCase() === sku.trim().toLowerCase()),
@@ -279,6 +350,7 @@ export const ProductMaster: React.FC = () => {
       stock,
       minStock: Math.max(5, Math.round(stock * 0.25)),
       unit,
+      image: newProductImage ?? undefined,
     });
     if (!res.ok) {
       showToast(res.error ?? t.saveFailed, 'error');
@@ -287,6 +359,7 @@ export const ProductMaster: React.FC = () => {
     setName('');
     setSku('');
     setBarcode('');
+    setNewProductImage(null);
     setShowAddModal(false);
   };
 
@@ -508,6 +581,7 @@ export const ProductMaster: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                   <tr>
+                    <th className="px-3 py-3 text-label-sm uppercase w-14"></th>
                     <th className="px-4 py-3 text-label-sm uppercase">{t.skuBarcode}</th>
                     <th className="px-4 py-3 text-label-sm uppercase">{t.productBrand}</th>
                     <th className="px-3 py-3 text-label-sm uppercase">{t.category}</th>
@@ -522,6 +596,20 @@ export const ProductMaster: React.FC = () => {
                 <tbody className="divide-y divide-light-outline-variant text-body-sm">
                   {filteredProducts.map((p) => (
                     <tr key={p.id} className="hover:bg-light-surface-container-low/50 transition-colors">
+                      <td className="px-3 py-2">
+                        <button
+                          type="button"
+                          onClick={() => setImageTargetId(p.id)}
+                          title={p.image ? t.changePhoto : t.addPhoto}
+                          className="w-10 h-10 rounded overflow-hidden border border-light-outline-variant flex items-center justify-center bg-light-surface-container-low hover:opacity-80 transition-opacity shrink-0"
+                        >
+                          {p.image ? (
+                            <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <Camera className="w-4 h-4 text-light-on-surface-variant opacity-50" />
+                          )}
+                        </button>
+                      </td>
                       <td className="px-4 py-3">
                         <p className="font-mono text-mono-sm text-light-primary">{p.id}</p>
                         <p className="font-mono text-mono-sm text-light-on-surface-variant">{p.barcode}</p>
@@ -559,7 +647,7 @@ export const ProductMaster: React.FC = () => {
                   ))}
                   {filteredProducts.length === 0 && (
                     <tr>
-                      <td colSpan={isOwner ? 9 : 8} className="px-4 py-10 text-center text-light-on-surface-variant">
+                      <td colSpan={isOwner ? 10 : 9} className="px-4 py-10 text-center text-light-on-surface-variant">
                         {t.noProductsFilter}
                       </td>
                     </tr>
@@ -575,6 +663,22 @@ export const ProductMaster: React.FC = () => {
                 key={p.id}
                 className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-3"
               >
+                {/* Product photo */}
+                <button
+                  type="button"
+                  onClick={() => setImageTargetId(p.id)}
+                  title={p.image ? t.changePhoto : t.addPhoto}
+                  className="w-full h-36 rounded overflow-hidden border border-light-outline-variant flex items-center justify-center bg-light-surface-container-low hover:opacity-80 transition-opacity"
+                >
+                  {p.image ? (
+                    <img src={p.image} alt={p.name} className="w-full h-full object-contain" />
+                  ) : (
+                    <div className="flex flex-col items-center gap-1 text-light-on-surface-variant opacity-40">
+                      <Camera className="w-7 h-7" />
+                      <span className="text-label-sm">{t.addPhoto}</span>
+                    </div>
+                  )}
+                </button>
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-mono-sm text-light-primary">{p.id}</span>
@@ -883,6 +987,50 @@ export const ProductMaster: React.FC = () => {
                   <option value="roll">roll</option>
                 </select>
               </div>
+              <div className="sm:col-span-2">
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.addPhoto}</label>
+                <div className="flex items-center gap-3">
+                  {newProductImage ? (
+                    <img
+                      src={newProductImage}
+                      alt="preview"
+                      className="w-16 h-16 object-cover rounded border border-light-outline-variant"
+                    />
+                  ) : (
+                    <div className="w-16 h-16 rounded border border-dashed border-light-outline-variant flex items-center justify-center bg-light-surface-container-low">
+                      <Camera className="w-6 h-6 text-light-on-surface-variant opacity-40" />
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => addFileRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant text-label-sm text-light-on-surface hover:bg-light-surface-container-low"
+                    >
+                      <Camera className="w-4 h-4" />
+                      {newProductImage ? t.changePhoto : t.addPhoto}
+                    </button>
+                    {newProductImage && (
+                      <button
+                        type="button"
+                        onClick={() => setNewProductImage(null)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-label-sm text-light-error hover:bg-light-error-container"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        {t.removePhoto}
+                      </button>
+                    )}
+                    <p className="text-body-sm text-light-on-surface-variant">{t.photoHint}</p>
+                  </div>
+                </div>
+                <input
+                  ref={addFileRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleAddImagePick}
+                />
+              </div>
             </div>
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
               <button
@@ -903,6 +1051,67 @@ export const ProductMaster: React.FC = () => {
           </form>
         </div>
       )}
+      {/* Hidden file input for editing existing product images */}
+      <input
+        ref={editFileRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleEditImagePick}
+      />
+
+      {/* Change-image modal for existing products */}
+      {imageTargetId && (() => {
+        const targetProd = products.find((p) => p.id === imageTargetId);
+        if (!targetProd) return null;
+        return (
+          <div className="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-sm w-full p-6 flex flex-col gap-4 shadow-xl">
+              <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+                <div>
+                  <h3 className="font-headline text-headline-sm text-light-on-surface">{targetProd.name}</h3>
+                  <p className="font-mono text-mono-sm text-light-on-surface-variant">{targetProd.id}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setImageTargetId(null)}
+                  className="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              {targetProd.image && (
+                <img
+                  src={targetProd.image}
+                  alt={targetProd.name}
+                  className="w-full h-48 object-contain rounded border border-light-outline-variant bg-light-surface-container-low"
+                />
+              )}
+              <p className="text-body-sm text-light-on-surface-variant">{t.photoHint}</p>
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => editFileRef.current?.click()}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
+                >
+                  <Camera className="w-4 h-4" />
+                  {targetProd.image ? t.changePhoto : t.addPhoto}
+                </button>
+                {targetProd.image && (
+                  <button
+                    type="button"
+                    onClick={() => { setProductImage(imageTargetId, null); setImageTargetId(null); showToast('Photo removed'); }}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-error text-light-error text-label-sm hover:bg-light-error-container"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    {t.removePhoto}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </>
   );
 };
