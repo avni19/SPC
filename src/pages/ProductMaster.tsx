@@ -11,12 +11,167 @@ import {
   CloudUpload,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO, PRODUCT_CATEGORIES } from '../data/seedData';
 import { Product } from '../types';
 import { downloadCSV, formatINR } from '../utils/format';
 
+const L = {
+  en: {
+    title: 'Product Master',
+    subtitleSuffix: 'Active Pneumatic SKUs · HSN/GST, Rack Locations & Stock Limits',
+    importCsv: 'Import CSV/Excel',
+    exportCsv: 'Export',
+    addProduct: 'Add Product',
+    totalSkus: 'Total SKUs',
+    stockValuation: 'Stock Valuation (WAC)',
+    lowStockAlert: 'Low Stock Alert',
+    outOfStock: 'Out of Stock',
+    searchPlaceholder: 'Search by name, SKU, barcode, HSN, or rack (e.g. A1, 8483)...',
+    allCategories: 'All Categories',
+    tableView: 'Table',
+    gridView: 'Grid',
+    allItems: 'All Items',
+    inStock: 'In Stock',
+    lowStock: 'Low Stock',
+    skuBarcode: 'SKU / Barcode',
+    productBrand: 'Product & Brand',
+    category: 'Category',
+    hsnGst: 'HSN / GST',
+    purchase: 'Purchase (₹)',
+    selling: 'Selling (₹)',
+    rack: 'Rack',
+    stock: 'Stock',
+    ledger: 'Ledger',
+    minSelling: 'Min. Selling',
+    noProductsFilter: 'No products match the current search and filter.',
+    showing: 'showing',
+    outOf: 'out of',
+    total: 'total',
+    stockOut: '(out)',
+    stockLow: '(low)',
+    openingStock: 'Opening Stock',
+    purchaseInward: '+ Purchase Inward (Confirmed GRN)',
+    customerReturn: '+ Customer Returns',
+    salesOutward: '− Sales Outward',
+    damagedReturn: '− Damaged / Supplier Returns',
+    approvedAdj: '± Approved Adjustments',
+    closingStock: 'Closing Available Stock',
+    stockFormula:
+      'Formula: Closing = Opening + Purchase + Customer Returns − Sales − Supplier Returns − Damaged ± Approved Adjustments.',
+    done: 'Done',
+    closeLedger: 'Close Ledger',
+    minStockLabel: 'Min. Stock',
+    bulkImport: 'Bulk Product Import (CSV / Excel)',
+    duplicateDetect: 'Automatic duplicate SKU and barcode detection enabled',
+    sampleBatch: 'Sample batch ready: SPC_Catalog_Batch.xlsx',
+    sampleBatchDesc:
+      'Checks HSN codes, GST %, minimum selling price, and duplicate barcodes (3 sample rows, 1 intentional duplicate).',
+    duplicateGuard: 'Duplicate Guard:',
+    duplicateGuardDesc:
+      'Matching SKUs or barcodes are flagged and skipped instead of creating duplicate catalogue entries.',
+    cancel: 'Cancel',
+    runImport: 'Run Import Check',
+    closeImport: 'Close Import Modal',
+    addNewProduct: 'Add New Pneumatic Product',
+    addProductDescPre: 'Checks existing',
+    addProductDescPost: 'SKUs for duplicates in real time',
+    productName: 'Product Name',
+    skuCode: 'SKU Code',
+    rackShelf: 'Rack / Shelf',
+    hsnGstPct: 'HSN / GST %',
+    purchasePrice: 'Purchase Price (₹)',
+    sellingPrice: 'Selling Price (₹)',
+    openingStock2: 'Opening Stock',
+    unit: 'Unit',
+    duplicateSkuError: 'Duplicate SKU detected in catalogue!',
+    save: 'Save Product',
+    closeAddModal: 'Close add modal',
+    exportedToastSuffix: 'SKUs exported to SPC_Product_Master_2026-12-25.csv',
+    nameSkuRequired: 'Enter product name and SKU code',
+    saveFailed: 'Product could not be saved',
+  },
+  hi: {
+    title: 'उत्पाद मास्टर',
+    subtitleSuffix: 'सक्रिय न्यूमेटिक SKUs · HSN/GST, रैक स्थान और स्टॉक सीमाएं',
+    importCsv: 'CSV/Excel आयात करें',
+    exportCsv: 'निर्यात करें',
+    addProduct: 'उत्पाद जोड़ें',
+    totalSkus: 'कुल SKUs',
+    stockValuation: 'स्टॉक मूल्यांकन (WAC)',
+    lowStockAlert: 'कम स्टॉक अलर्ट',
+    outOfStock: 'स्टॉक खत्म',
+    searchPlaceholder: 'उत्पाद का नाम, SKU, बारकोड, HSN, या रैक से खोजें (जैसे A1, 8483)...',
+    allCategories: 'सभी श्रेणियां',
+    tableView: 'तालिका',
+    gridView: 'ग्रिड',
+    allItems: 'सब आइटम',
+    inStock: 'स्टॉक में',
+    lowStock: 'कम स्टॉक',
+    skuBarcode: 'SKU / बारकोड',
+    productBrand: 'उत्पाद और ब्रांड',
+    category: 'श्रेणी',
+    hsnGst: 'HSN / GST',
+    purchase: 'खरीद (₹)',
+    selling: 'बिक्री (₹)',
+    rack: 'रैक',
+    stock: 'स्टॉक',
+    ledger: 'बही',
+    minSelling: 'न्यूनतम बिक्री',
+    noProductsFilter: 'कोई उत्पाद वर्तमान खोज और फ़िल्टर से मेल नहीं खाता।',
+    showing: 'दिखाए जा रहे हैं',
+    outOf: 'में से',
+    total: 'कुल',
+    stockOut: '(खत्म)',
+    stockLow: '(कम)',
+    openingStock: 'प्रारंभिक स्टॉक',
+    purchaseInward: '+ खरीद माल आया (पुष्टि GRN)',
+    customerReturn: '+ ग्राहक वापसी',
+    salesOutward: '− बिक्री बाहर',
+    damagedReturn: '− क्षतिग्रस्त / आपूर्तिकर्ता वापसी',
+    approvedAdj: '± अनुमोदित समायोजन',
+    closingStock: 'अंत उपलब्ध स्टॉक',
+    stockFormula:
+      'सूत्र: अंत = प्रारंभिक + खरीद + ग्राहक वापसी − बिक्री − आपूर्तिकर्ता वापसी − क्षतिग्रस्त ± अनुमोदित समायोजन।',
+    done: 'हो गया',
+    closeLedger: 'बही बंद करें',
+    minStockLabel: 'न्यूनतम स्टॉक',
+    bulkImport: 'थोक उत्पाद आयात (CSV / Excel)',
+    duplicateDetect: 'स्वचालित डुप्लिकेट SKU और बारकोड पहचान सक्षम',
+    sampleBatch: 'नमूना बैच तैयार: SPC_Catalog_Batch.xlsx',
+    sampleBatchDesc:
+      'HSN कोड, GST %, न्यूनतम बिक्री मूल्य, और डुप्लिकेट बारकोड की जांच करता है (3 नमूना पंक्तियां, 1 जानबूझकर डुप्लिकेट)।',
+    duplicateGuard: 'डुप्लिकेट गार्ड:',
+    duplicateGuardDesc:
+      'मिलते-जुलते SKU या बारकोड को डुप्लिकेट कैटलॉग प्रविष्टि बनाने के बजाय फ्लैग करके छोड़ दिया जाता है।',
+    cancel: 'रद्द करें',
+    runImport: 'आयात जांच चलाएं',
+    closeImport: 'आयात मॉडल बंद करें',
+    addNewProduct: 'नया न्यूमेटिक उत्पाद जोड़ें',
+    addProductDescPre: 'वास्तविक समय में',
+    addProductDescPost: 'मौजूदा SKUs में डुप्लिकेट की जांच करता है',
+    productName: 'उत्पाद का नाम',
+    skuCode: 'SKU कोड',
+    rackShelf: 'रैक / शेल्फ',
+    hsnGstPct: 'HSN / GST %',
+    purchasePrice: 'खरीद मूल्य (₹)',
+    sellingPrice: 'बिक्री मूल्य (₹)',
+    openingStock2: 'प्रारंभिक स्टॉक',
+    unit: 'यूनिट',
+    duplicateSkuError: 'कैटलॉग में डुप्लिकेट SKU मिला!',
+    save: 'उत्पाद सहेजें',
+    closeAddModal: 'जोड़ें मॉडल बंद करें',
+    exportedToastSuffix: 'SKUs SPC_Product_Master_2026-12-25.csv में निर्यात किए',
+    nameSkuRequired: 'उत्पाद का नाम और SKU कोड दर्ज करें',
+    saveFailed: 'उत्पाद सहेजा नहीं जा सका',
+  },
+};
+
 export const ProductMaster: React.FC = () => {
-  const { products, addProduct, bulkImportProducts, showToast } = useStore();
+  const { products, addProduct, bulkImportProducts, showToast, currentUser } = useStore();
+  const { lang } = useLanguage();
+  const t = L[lang];
+  const isOwner = currentUser?.role === 'owner';
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -73,10 +228,10 @@ export const ProductMaster: React.FC = () => {
 
   const renderStockText = (p: Product) => {
     if (p.stock === 0) {
-      return <span className="font-mono text-mono-sm font-semibold text-light-error tabular-nums">0 {p.unit} (Out)</span>;
+      return <span className="font-mono text-mono-sm font-semibold text-light-error tabular-nums">0 {p.unit} {t.stockOut}</span>;
     }
     if (p.stock < p.minStock) {
-      return <span className="font-mono text-mono-sm font-semibold text-warning tabular-nums">{p.stock} {p.unit} (Low)</span>;
+      return <span className="font-mono text-mono-sm font-semibold text-warning tabular-nums">{p.stock} {p.unit} {t.stockLow}</span>;
     }
     return <span className="font-mono text-mono-sm font-semibold text-success tabular-nums">{p.stock} {p.unit}</span>;
   };
@@ -100,13 +255,13 @@ export const ProductMaster: React.FC = () => {
         p.unit,
       ])
     );
-    showToast(`Exported ${totalSkuLabel} SKUs to SPC_Product_Master_2026-12-25.csv`);
+    showToast(`${totalSkuLabel} ${t.exportedToastSuffix}`);
   };
 
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !sku.trim()) {
-      showToast('Enter product name and SKU code', 'warning');
+      showToast(t.nameSkuRequired, 'warning');
       return;
     }
     const res = addProduct({
@@ -126,7 +281,7 @@ export const ProductMaster: React.FC = () => {
       unit,
     });
     if (!res.ok) {
-      showToast(res.error ?? 'Could not save product', 'error');
+      showToast(res.error ?? t.saveFailed, 'error');
       return;
     }
     setName('');
@@ -200,10 +355,10 @@ export const ProductMaster: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Product Master &amp; Inventory
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {totalSkuLabel} active pneumatic SKUs · HSN/GST, rack locations &amp; stock guardrails
+              {totalSkuLabel} {t.subtitleSuffix}
             </p>
           </div>
 
@@ -214,7 +369,7 @@ export const ProductMaster: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap transition-colors"
             >
               <Upload className="w-4 h-4" />
-              <span>Import CSV/Excel</span>
+              <span>{t.importCsv}</span>
             </button>
             <button
               type="button"
@@ -222,7 +377,7 @@ export const ProductMaster: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap transition-colors"
             >
               <Download className="w-4 h-4" />
-              <span>Export</span>
+              <span>{t.exportCsv}</span>
             </button>
             <button
               type="button"
@@ -230,7 +385,7 @@ export const ProductMaster: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container whitespace-nowrap transition-colors"
             >
               <Plus className="w-4 h-4" />
-              <span>Add Product</span>
+              <span>{t.addProduct}</span>
             </button>
           </div>
         </div>
@@ -240,19 +395,21 @@ export const ProductMaster: React.FC = () => {
         {/* Summary Strip */}
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-stretch">
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
-            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">Total SKUs</span>
+            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">{t.totalSkus}</span>
             <span className="font-headline text-headline-md text-light-on-surface tabular-nums">{totalSkuLabel}</span>
           </div>
+          {isOwner && (
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
-            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">Stock Valuation (WAC)</span>
+            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">{t.stockValuation}</span>
             <span className="font-headline text-headline-md text-light-primary tabular-nums">₹48,92,600</span>
           </div>
+          )}
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
-            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">Low-Stock Alerts</span>
+            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">{t.lowStockAlert}</span>
             <span className="font-headline text-headline-md text-warning tabular-nums">{lowCount} SKUs</span>
           </div>
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col justify-between gap-1">
-            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">Out of Stock</span>
+            <span className="font-body text-label-sm text-light-on-surface-variant uppercase">{t.outOfStock}</span>
             <span className="font-headline text-headline-md text-light-error tabular-nums">{outCount} SKUs</span>
           </div>
         </section>
@@ -266,7 +423,7 @@ export const ProductMaster: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by Product Name, SKU, Barcode, HSN, or Rack (e.g., A1, 8483)..."
+                placeholder={t.searchPlaceholder}
                 className="w-full pl-10 pr-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary"
               />
             </div>
@@ -277,7 +434,7 @@ export const ProductMaster: React.FC = () => {
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 className="rounded-sm border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-2 focus:border-light-primary"
               >
-                <option value="all">All Categories</option>
+                <option value="all">{t.allCategories}</option>
                 {PRODUCT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
                     {cat}
@@ -296,7 +453,7 @@ export const ProductMaster: React.FC = () => {
                   }`}
                 >
                   <TableIcon className="w-4 h-4" />
-                  <span>Table</span>
+                  <span>{t.tableView}</span>
                 </button>
                 <button
                   type="button"
@@ -308,7 +465,7 @@ export const ProductMaster: React.FC = () => {
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
-                  <span>Grid</span>
+                  <span>{t.gridView}</span>
                 </button>
               </div>
             </div>
@@ -318,10 +475,10 @@ export const ProductMaster: React.FC = () => {
             <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant">
               {(
                 [
-                  ['all', 'All Items'],
-                  ['healthy', 'In Stock'],
-                  ['low', 'Low Stock'],
-                  ['out', 'Out of Stock'],
+                  ['all', t.allItems],
+                  ['healthy', t.inStock],
+                  ['low', t.lowStock],
+                  ['out', t.outOfStock],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -339,7 +496,7 @@ export const ProductMaster: React.FC = () => {
               ))}
             </div>
             <span className="font-mono text-mono-sm text-light-on-surface-variant">
-              Showing {filteredProducts.length} of {products.length} loaded SKUs ({totalSkuLabel} total)
+              {filteredProducts.length} {t.showing} {products.length} {t.outOf} ({totalSkuLabel} {t.total})
             </span>
           </div>
         </section>
@@ -351,15 +508,15 @@ export const ProductMaster: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                   <tr>
-                    <th className="px-4 py-3 text-label-sm uppercase">SKU / Barcode</th>
-                    <th className="px-4 py-3 text-label-sm uppercase">Product &amp; Brand</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">Category</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">HSN / GST</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Purchase (₹)</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Selling (₹)</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-center">Rack</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Stock</th>
-                    <th className="px-4 py-3 text-label-sm uppercase text-right">Ledger</th>
+                    <th className="px-4 py-3 text-label-sm uppercase">{t.skuBarcode}</th>
+                    <th className="px-4 py-3 text-label-sm uppercase">{t.productBrand}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.category}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.hsnGst}</th>
+                    {isOwner && <th className="px-3 py-3 text-label-sm uppercase text-right">{t.purchase}</th>}
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.selling}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-center">{t.rack}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.stock}</th>
+                    <th className="px-4 py-3 text-label-sm uppercase text-right">{t.ledger}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-light-outline-variant text-body-sm">
@@ -372,16 +529,18 @@ export const ProductMaster: React.FC = () => {
                       <td className="px-4 py-3">
                         <p className="font-body text-title-md text-light-on-surface">{p.name}</p>
                         <p className="text-body-sm text-light-on-surface-variant">
-                          {p.brand} · Min sell: {formatINR(p.minSelling)}
+                          {p.brand} · {t.minSelling}: {formatINR(p.minSelling)}
                         </p>
                       </td>
                       <td className="px-3 py-3 text-light-on-surface-variant">{p.category}</td>
                       <td className="px-3 py-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
                         {p.hsn} · {p.gst}%
                       </td>
+                      {isOwner && (
                       <td className="px-3 py-3 text-right font-mono tabular-nums whitespace-nowrap">
                         {formatINR(p.purchase)}
                       </td>
+                      )}
                       <td className="px-3 py-3 text-right font-mono tabular-nums font-semibold text-light-on-surface whitespace-nowrap">
                         {formatINR(p.selling)}
                       </td>
@@ -393,15 +552,15 @@ export const ProductMaster: React.FC = () => {
                           onClick={() => setLedgerProductId(p.id)}
                           className="px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-label-sm text-light-primary hover:bg-light-surface-container-low"
                         >
-                          Ledger
+                          {t.ledger}
                         </button>
                       </td>
                     </tr>
                   ))}
                   {filteredProducts.length === 0 && (
                     <tr>
-                      <td colSpan={9} className="px-4 py-10 text-center text-light-on-surface-variant">
-                        No products match the current search and filter criteria.
+                      <td colSpan={isOwner ? 9 : 8} className="px-4 py-10 text-center text-light-on-surface-variant">
+                        {t.noProductsFilter}
                       </td>
                     </tr>
                   )}
@@ -423,7 +582,7 @@ export const ProductMaster: React.FC = () => {
                   </div>
                   <h3 className="font-body text-title-md text-light-on-surface">{p.name}</h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    {p.category} · Rack {p.rack}
+                    {p.category} · {t.rack} {p.rack}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
@@ -443,7 +602,7 @@ export const ProductMaster: React.FC = () => {
                     onClick={() => setLedgerProductId(p.id)}
                     className="px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-label-sm text-light-primary hover:bg-light-surface-container-low"
                   >
-                    Ledger
+                    {t.ledger}
                   </button>
                 </div>
               </article>
@@ -462,12 +621,12 @@ export const ProductMaster: React.FC = () => {
                   {ledgerProduct.name}
                 </h3>
                 <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                  {ledgerProduct.id} · Rack {ledgerProduct.rack} · Min Stock: {ledgerProduct.minStock} {ledgerProduct.unit}
+                  {ledgerProduct.id} · {t.rack} {ledgerProduct.rack} · {t.minStockLabel}: {ledgerProduct.minStock} {ledgerProduct.unit}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close ledger"
+                aria-label={t.closeLedger}
                 onClick={() => setLedgerProductId(null)}
                 className="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container"
               >
@@ -476,40 +635,40 @@ export const ProductMaster: React.FC = () => {
             </div>
             <div className="bg-light-surface-container-low rounded-sm p-4 flex flex-col gap-2 text-body-sm">
               <div className="flex justify-between">
-                <span>Opening Stock</span>
+                <span>{t.openingStock}</span>
                 <span className="font-mono tabular-nums">{ledgerProduct.opening} {ledgerProduct.unit}</span>
               </div>
               <div className="flex justify-between text-success">
-                <span>+ Purchases Inward (Confirmed GRN)</span>
+                <span>{t.purchaseInward}</span>
                 <span className="font-mono tabular-nums">+{ledgerProduct.inward} {ledgerProduct.unit}</span>
               </div>
               <div className="flex justify-between text-success">
-                <span>+ Customer Returns</span>
+                <span>{t.customerReturn}</span>
                 <span className="font-mono tabular-nums">+{ledgerProduct.customerReturns} {ledgerProduct.unit}</span>
               </div>
               <div className="flex justify-between text-light-error">
-                <span>− Sales Outward</span>
+                <span>{t.salesOutward}</span>
                 <span className="font-mono tabular-nums">−{ledgerProduct.outward} {ledgerProduct.unit}</span>
               </div>
               <div className="flex justify-between text-light-error">
-                <span>− Damaged / Supplier Returns</span>
+                <span>{t.damagedReturn}</span>
                 <span className="font-mono tabular-nums">
                   −{ledgerProduct.damaged + ledgerProduct.supplierReturns} {ledgerProduct.unit}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span>± Approved Adjustments</span>
+                <span>{t.approvedAdj}</span>
                 <span className="font-mono tabular-nums">
                   {ledgerProduct.adjustments >= 0 ? `+${ledgerProduct.adjustments}` : ledgerProduct.adjustments} {ledgerProduct.unit}
                 </span>
               </div>
               <div className="flex justify-between pt-2 border-t border-light-outline-variant font-semibold text-light-on-surface">
-                <span>Closing Available Stock</span>
+                <span>{t.closingStock}</span>
                 <span className="font-mono tabular-nums">{ledgerProduct.stock} {ledgerProduct.unit}</span>
               </div>
             </div>
             <p className="text-body-sm text-light-on-surface-variant">
-              Formula: Closing = Opening + Purchases + Customer Returns − Sales − Supplier Returns − Damaged ± Approved Adjustments.
+              {t.stockFormula}
             </p>
             <div className="flex justify-end pt-2 border-t border-light-outline-variant">
               <button
@@ -517,7 +676,7 @@ export const ProductMaster: React.FC = () => {
                 onClick={() => setLedgerProductId(null)}
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
-                Done
+                {t.done}
               </button>
             </div>
           </div>
@@ -531,15 +690,15 @@ export const ProductMaster: React.FC = () => {
             <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
               <div>
                 <h3 className="font-headline text-headline-md text-light-on-surface">
-                  Bulk Import Products (CSV / Excel)
+                  {t.bulkImport}
                 </h3>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Automatic duplicate SKU &amp; barcode detection enabled
+                  {t.duplicateDetect}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close import modal"
+                aria-label={t.closeImport}
                 onClick={() => setShowImportModal(false)}
                 className="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container"
               >
@@ -549,16 +708,16 @@ export const ProductMaster: React.FC = () => {
             <div className="border-2 border-dashed border-light-outline-variant rounded p-6 text-center bg-light-surface flex flex-col items-center gap-2">
               <CloudUpload className="w-8 h-8 text-light-primary" />
               <p className="font-body text-title-md text-light-on-surface">
-                Sample batch ready: SPC_Catalog_Batch.xlsx
+                {t.sampleBatch}
               </p>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Validates HSN codes, GST %, Minimum Selling Price, and duplicate barcodes (3 sample rows, 1 intentional duplicate).
+                {t.sampleBatchDesc}
               </p>
             </div>
             <div className="bg-warning-container rounded-sm p-3 text-body-sm text-on-warning-container flex items-start gap-2">
               <Copy className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                <strong>Duplicate Guard:</strong> Matching SKUs or barcodes are flagged and skipped instead of creating duplicate catalogue entries.
+                <strong>{t.duplicateGuard}</strong> {t.duplicateGuardDesc}
               </span>
             </div>
             <div className="flex items-center justify-end gap-2 pt-2">
@@ -567,14 +726,14 @@ export const ProductMaster: React.FC = () => {
                 onClick={() => setShowImportModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-light-on-surface text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"
                 onClick={handleRunSampleImport}
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
-                Run Import Check
+                {t.runImport}
               </button>
             </div>
           </div>
@@ -591,15 +750,15 @@ export const ProductMaster: React.FC = () => {
             <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
               <div>
                 <h3 className="font-headline text-headline-md text-light-on-surface">
-                  Add New Pneumatic Product
+                  {t.addNewProduct}
                 </h3>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Checks existing {totalSkuLabel} SKUs for duplicates in real time
+                  {t.addProductDescPre} {totalSkuLabel} {t.addProductDescPost}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close add modal"
+                aria-label={t.closeAddModal}
                 onClick={() => setShowAddModal(false)}
                 className="p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container"
               >
@@ -609,7 +768,7 @@ export const ProductMaster: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
               <div className="sm:col-span-2">
                 <label className="block text-label-sm text-light-on-surface-variant mb-1">
-                  Product Name
+                  {t.productName}
                 </label>
                 <input
                   type="text"
@@ -621,7 +780,7 @@ export const ProductMaster: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">SKU Code</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.skuCode}</label>
                 <input
                   type="text"
                   required
@@ -634,12 +793,12 @@ export const ProductMaster: React.FC = () => {
                 />
                 {isDuplicateSku && (
                   <p className="text-body-sm text-light-error mt-1">
-                    Duplicate SKU detected in catalogue!
+                    {t.duplicateSkuError}
                   </p>
                 )}
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Rack / Shelf</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.rackShelf}</label>
                 <input
                   type="text"
                   value={rack}
@@ -648,7 +807,7 @@ export const ProductMaster: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Category</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.category}</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
@@ -662,7 +821,7 @@ export const ProductMaster: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">HSN / GST %</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.hsnGstPct}</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -678,8 +837,9 @@ export const ProductMaster: React.FC = () => {
                   />
                 </div>
               </div>
+              {isOwner && (
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Purchase Price (₹)</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.purchasePrice}</label>
                 <input
                   type="number"
                   min="1"
@@ -688,8 +848,9 @@ export const ProductMaster: React.FC = () => {
                   className="w-full rounded-sm border border-light-outline-variant bg-light-surface px-3 py-2 font-mono"
                 />
               </div>
+              )}
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Selling Price (₹)</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.sellingPrice}</label>
                 <input
                   type="number"
                   min="1"
@@ -699,7 +860,7 @@ export const ProductMaster: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Opening Stock</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.openingStock2}</label>
                 <input
                   type="number"
                   min="0"
@@ -709,7 +870,7 @@ export const ProductMaster: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-label-sm text-light-on-surface-variant mb-1">Unit</label>
+                <label className="block text-label-sm text-light-on-surface-variant mb-1">{t.unit}</label>
                 <select
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
@@ -729,14 +890,14 @@ export const ProductMaster: React.FC = () => {
                 onClick={() => setShowAddModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-light-on-surface text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="submit"
                 disabled={isDuplicateSku}
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm disabled:opacity-50"
               >
-                Save Product
+                {t.save}
               </button>
             </div>
           </form>

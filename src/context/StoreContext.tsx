@@ -18,6 +18,7 @@ import {
   AppRoute,
   ApprovalRequest,
   AuditEvent,
+  AuthUser,
   Customer,
   DailyClosingRecord,
   Employee,
@@ -33,7 +34,13 @@ import {
 } from '../types';
 import { formatINR, nowShortTime, nowTimestampLabel } from '../utils/format';
 
-const STORAGE_KEY = 'spc_ledger_state_v1';
+const STORAGE_KEY = 'spc_ledger_state_v4';
+
+const REGISTERED_USERS: Array<AuthUser & { password: string }> = [
+  { username: 'rahul', password: 'staff123', name: 'Rahul', initials: 'R', role: 'staff' },
+  { username: 'karan', password: 'staff123', name: 'Karan', initials: 'K', role: 'staff' },
+  { username: 'vijay', password: 'owner123', name: 'Vijay', initials: 'V', role: 'owner' },
+];
 
 interface PersistedState {
   products: Product[];
@@ -84,7 +91,16 @@ function loadInitialState(): PersistedState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw);
-    return { ...DEFAULT_STATE, ...parsed };
+    const state: PersistedState = { ...DEFAULT_STATE, ...parsed };
+    // Auto-release shift lock when a new calendar day begins
+    if (state.todayShiftLocked) {
+      const todayFull = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const lastClosing = state.closings?.[0];
+      if (!lastClosing || lastClosing.date !== todayFull) {
+        state.todayShiftLocked = false;
+      }
+    }
+    return state;
   } catch {
     return DEFAULT_STATE;
   }
@@ -151,6 +167,9 @@ interface StoreContextValue extends PersistedState {
   setAuditTabTarget: (tab: 'staff' | 'approvals' | 'log') => void;
   selectedPoForGrn: string;
   setSelectedPoForGrn: (poId: string) => void;
+  currentUser: AuthUser | null;
+  login: (username: string, password: string) => boolean;
+  logout: () => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -158,15 +177,35 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<PersistedState>(loadInitialState);
   const [activeRoute, setActiveRoute] = useState<AppRoute>('dashboard');
-  const [selectedInvoiceId, setSelectedInvoiceId] = useState<string>(INITIAL_INVOICES[0].id);
+  const [selectedInvoiceId, setSelectedInvoiceId] = useState<string>(INITIAL_INVOICES[0]?.id ?? '');
   const [toast, setToast] = useState<ToastState | null>(null);
   const [auditTabTarget, setAuditTabTarget] = useState<'staff' | 'approvals' | 'log'>('staff');
-  const [selectedPoForGrn, setSelectedPoForGrn] = useState<string>('PO-2026-0412');
+  const [selectedPoForGrn, setSelectedPoForGrn] = useState<string>('');
   const [activeOperator, setActiveOperator] = useState({
     name: 'Owner · Bengaluru',
     initials: 'SP',
     role: 'Shop Counter 1 Live',
   });
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+
+  const login = useCallback((username: string, password: string): boolean => {
+    const found = REGISTERED_USERS.find(u => u.username === username && u.password === password);
+    if (!found) return false;
+    const { password: _pw, ...authUser } = found;
+    setCurrentUser(authUser);
+    setActiveOperator({
+      name: authUser.name,
+      initials: authUser.initials,
+      role: authUser.role === 'owner' ? 'Owner' : 'Staff',
+    });
+    setActiveRoute(authUser.role === 'staff' ? 'sales-pos' : 'dashboard');
+    return true;
+  }, []);
+
+  const logout = useCallback(() => {
+    setCurrentUser(null);
+    setActiveRoute('dashboard');
+  }, []);
 
   useEffect(() => {
     try {
@@ -271,7 +310,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       created = {
         id: invoiceId,
-        date: '25 Dec 2026',
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
         time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase(),
         customerId: customer.id,
         customerName: customer.name,
@@ -381,13 +420,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ...p,
           stock: p.stock + line.qty,
           customerReturns: p.customerReturns + line.qty,
+          soldQty: Math.max(0, p.soldQty - line.qty),
+          outward: Math.max(0, p.outward - line.qty),
+          revenue: Math.max(0, p.revenue - line.taxable),
         };
       });
       const updatedInvoices = prev.invoices.map((i) =>
         i.id === invoiceId ? { ...i, status: 'Returned' as const } : i
       );
       const updatedCustomers = prev.customers.map((c) =>
-        c.id === inv.customerId ? { ...c, due: Math.max(0, c.due - inv.balanceDue) } : c
+        c.id === inv.customerId
+          ? {
+              ...c,
+              due: Math.max(0, c.due - inv.balanceDue),
+              totalPurchases: Math.max(0, c.totalPurchases - inv.grandTotal),
+            }
+          : c
       );
       return {
         ...prev,
@@ -450,7 +498,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ...prev,
           products: [newProd, ...prev.products],
           auditEvents: appendAudit(prev, {
-            user: 'Ramesh Kumar',
+            user: activeOperator.name,
             module: 'Catalogue',
             title: `Product Added · ${newProd.id}`,
             detail: `${newProd.name} · Rack ${newProd.rack} · Selling ${formatINR(newProd.selling)}`,
@@ -463,7 +511,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return result;
     },
-    [showToast]
+    [activeOperator.name, showToast]
   );
 
   const requestStockAdjustment = useCallback(
@@ -517,7 +565,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ...prev,
           products: [...unique, ...prev.products],
           auditEvents: appendAudit(prev, {
-            user: 'Ramesh Kumar',
+            user: activeOperator.name,
             module: 'Catalogue',
             title: `Bulk CSV Import · ${added} SKUs`,
             detail: `Imported ${added} validated rows (${items.length - added} duplicates skipped)`,
@@ -528,7 +576,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       showToast(`Validated ${items.length} rows: ${added} added, ${items.length - added} duplicate SKUs flagged`);
       return added;
     },
-    [showToast]
+    [activeOperator.name, showToast]
   );
 
   const confirmGRN = useCallback(
@@ -546,7 +594,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const updatedProducts = prev.products.map((p) => {
           const line = payload.lines.find((l) => l.productId === p.id);
           if (!line) return p;
-          const saleable = Math.max(0, line.received);
+          const saleable = Math.max(0, line.received - line.damaged); // net units fit for shelf
           const damaged = Math.max(0, line.damaged);
           unitsAdded += saleable;
           damagedUnits += damaged;
@@ -597,7 +645,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           attachmentName: payload.attachmentName,
         };
 
-        const addPayable = payload.paymentStatus === 'Paid' ? 0 : payload.paymentStatus === 'Partial' ? Math.round(grandTotal / 2) : grandTotal;
+        // Partial GRN: record full amount owed; actual partial payment is settled via recordPartyPayment
+        const addPayable = payload.paymentStatus === 'Paid' ? 0 : grandTotal;
         const updatedSuppliers = prev.suppliers.map((s) =>
           s.id === sup.id
             ? { ...s, totalPurchased: s.totalPurchased + grandTotal, due: s.due + addPayable }
@@ -641,7 +690,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           purchaseOrders: [created, ...prev.purchaseOrders],
           nextPoSeq: prev.nextPoSeq + 1,
           auditEvents: appendAudit(prev, {
-            user: 'Ramesh Kumar',
+            user: activeOperator.name,
             module: 'GRN Inward',
             title: `Purchase Order Created · ${id}`,
             detail: `${po.supplierName} · ${formatINR(po.value)} (non-stock commitment)`,
@@ -652,14 +701,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       showToast(`New Purchase Order ${created.id} created (stock unchanged until GRN)`);
       return created;
     },
-    [showToast]
+    [activeOperator.name, showToast]
   );
 
   const logSupplierReturn = useCallback(
     (entry: Omit<SupplierReturn, 'id' | 'date'>) => {
       setState((prev) => {
         const id = `DN-2026-0${19 + prev.supplierReturns.length}`;
-        const created: SupplierReturn = { ...entry, id, date: '25 Dec 2026' };
+        const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const created: SupplierReturn = { ...entry, id, date: today };
         const updatedSuppliers = prev.suppliers.map((s) =>
           s.name === entry.supplierName ? { ...s, due: Math.max(0, s.due - entry.debitAmount) } : s
         );
@@ -779,7 +829,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       let created!: ExpenseVoucher;
       setState((prev) => {
         const id = `EXP-2026-${prev.nextExpenseSeq}`;
-        created = { ...exp, id, date: '25 Dec' };
+        const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+        created = { ...exp, id, date: today };
         return {
           ...prev,
           expenses: [created, ...prev.expenses],
@@ -802,20 +853,33 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const submitDailyClosing = useCallback(
     (countedCash: number, retainedFloat: number, remarks: string) => {
       setState((prev) => {
+        const todayLabel = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+        const todayFull = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const closingId = `CLS-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+
         const todayExpenses = prev.expenses
-          .filter((e) => e.date === '25 Dec' && e.paymentSource === 'Petty Cash')
+          .filter((e) => e.date === todayLabel && e.paymentSource === 'Petty Cash')
           .reduce((acc, e) => acc + e.amount, 0);
-        const openingFloat = 12000;
-        const cashInflow = 64950;
+
+        const cashInflow = prev.invoices
+          .filter((inv) => {
+            const invDate = inv.date ?? '';
+            return invDate === todayLabel && (inv.paymentMode === 'Cash' || inv.paymentMode === 'UPI');
+          })
+          .reduce((acc, inv) => acc + inv.amountPaid, 0);
+
+        const lastClosing = prev.closings[0];
+        const openingFloat = lastClosing ? lastClosing.retainedFloat : 0;
+
         const expectedCash = openingFloat + cashInflow - todayExpenses;
         const variance = countedCash - expectedCash;
         const status: DailyClosingRecord['status'] =
           variance === 0 ? 'Balanced' : variance > 0 ? 'Excess' : 'Shortage';
 
         const rec: DailyClosingRecord = {
-          id: 'CLS-2026-1225',
-          date: '25 Dec 2026',
-          closedBy: 'Ramesh K.',
+          id: closingId,
+          date: todayFull,
+          closedBy: activeOperator.name,
           time: new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }),
           openingFloat,
           cashInflow,
@@ -830,11 +894,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return {
           ...prev,
           todayShiftLocked: true,
-          closings: [rec, ...prev.closings.filter((c) => c.id !== 'CLS-2026-1225')],
+          closings: [rec, ...prev.closings.filter((c) => c.id !== closingId)],
           auditEvents: appendAudit(prev, {
-            user: 'Owner',
+            user: activeOperator.name,
             module: 'Daily Close',
-            title: `Daily Close Locked · 25 Dec`,
+            title: `Daily Close Locked · ${todayLabel}`,
             detail: `Counted ${formatINR(countedCash)} vs Expected ${formatINR(expectedCash)} (${status})`,
             terminal: 'Remote-Web',
           }),
@@ -842,11 +906,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       });
       showToast('Daily close locked & synced with Owner Control Centre');
     },
-    [showToast]
+    [activeOperator.name, showToast]
   );
 
   const resolveApproval = useCallback(
     (id: string, status: 'Approved' | 'Rejected') => {
+      if (currentUser?.role !== 'owner') return;
       setState((prev) => {
         const target = prev.approvals.find((a) => a.id === id);
         if (!target || target.status !== 'Pending') return prev;
@@ -886,6 +951,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const toggleEmployeeShift = useCallback(
     (id: string) => {
+      if (currentUser?.role !== 'owner') return;
       setState((prev) => ({
         ...prev,
         employees: prev.employees.map((e) =>
@@ -905,6 +971,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const toggleRolePermission = useCallback(
     (rowId: string, role: 'counterLead' | 'warehouseClerk' | 'gstAssistant') => {
+      if (currentUser?.role !== 'owner') return;
       setState((prev) => ({
         ...prev,
         rolePermissions: prev.rolePermissions.map((r) =>
@@ -973,6 +1040,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setAuditTabTarget,
         selectedPoForGrn,
         setSelectedPoForGrn,
+        currentUser,
+        login,
+        logout,
       }}
     >
       {children}

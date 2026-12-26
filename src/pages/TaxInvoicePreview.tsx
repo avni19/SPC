@@ -4,6 +4,58 @@ import { BrandMark } from '../components/BrandMark';
 import { useStore } from '../context/StoreContext';
 import { COMPANY_INFO } from '../data/seedData';
 import { formatINRDecimals, numberToIndianWords } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
+
+const L = {
+  en: {
+    print: 'Print',
+    downloadPdf: 'Download PDF',
+    back: 'Back',
+    taxInvoice: 'TAX INVOICE',
+    billTo: 'Bill To',
+    invoiceNo: 'Invoice No',
+    date: 'Date',
+    billedBy: 'Billed By',
+    srNo: 'Sr',
+    description: 'Description',
+    hsn: 'HSN',
+    qty: 'Qty',
+    rate: 'Rate',
+    disc: 'Disc %',
+    taxable: 'Taxable',
+    gst: 'GST',
+    amount: 'Amount',
+    subtotal: 'Subtotal',
+    total: 'Grand Total',
+    paymentMode: 'Payment Mode',
+    amountInWords: 'Amount in Words',
+    thankYou: 'Thank you for your business!',
+  },
+  hi: {
+    print: 'प्रिंट',
+    downloadPdf: 'PDF डाउनलोड',
+    back: 'वापस',
+    taxInvoice: 'कर चालान',
+    billTo: 'बिल प्राप्तकर्ता',
+    invoiceNo: 'बिल नंबर',
+    date: 'तारीख',
+    billedBy: 'बिल बनाया',
+    srNo: 'क्र',
+    description: 'विवरण',
+    hsn: 'HSN',
+    qty: 'मात्रा',
+    rate: 'मूल्य',
+    disc: 'छूट %',
+    taxable: 'कर योग्य',
+    gst: 'GST',
+    amount: 'राशि',
+    subtotal: 'उप-कुल',
+    total: 'कुल राशि',
+    paymentMode: 'भुगतान प्रकार',
+    amountInWords: 'राशि शब्दों में',
+    thankYou: 'आपके व्यापार के लिए धन्यवाद!',
+  },
+};
 
 export const TaxInvoicePreview: React.FC = () => {
   const { invoices, selectedInvoiceId, openInvoicePreview, setActiveRoute, showToast } = useStore();
@@ -39,6 +91,9 @@ export const TaxInvoicePreview: React.FC = () => {
     return Array.from(map.values());
   }, [invoice]);
 
+  const { lang } = useLanguage();
+  const t = L[lang];
+
   const paymentLabel =
     invoice.paymentMode === 'UPI'
       ? 'HDFC UPI Verified'
@@ -70,7 +125,7 @@ export const TaxInvoicePreview: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>POS</span>
+              <span>{t.back}</span>
             </button>
             <div>
               <h1 className="font-headline text-headline-lg text-light-on-surface">
@@ -121,7 +176,7 @@ export const TaxInvoicePreview: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm"
             >
               <Printer className="w-4 h-4" />
-              <span>Print / PDF</span>
+              <span>{t.print}</span>
             </button>
           </div>
         </div>
@@ -157,7 +212,7 @@ export const TaxInvoicePreview: React.FC = () => {
             <div className="flex flex-col sm:items-end gap-1.5">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-headline text-label-sm">
-                  TAX INVOICE
+                  {t.taxInvoice}
                 </span>
                 <span className={`px-2.5 py-1 rounded font-body text-label-sm uppercase ${statusTone}`}>
                   {invoice.status}
@@ -168,7 +223,7 @@ export const TaxInvoicePreview: React.FC = () => {
                 {invoice.id}
               </p>
               <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                Date: {invoice.date} · {invoice.time}
+                {t.date}: {invoice.date} · {invoice.time}
               </p>
             </div>
           </div>
@@ -177,7 +232,7 @@ export const TaxInvoicePreview: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant border-b border-light-outline-variant bg-light-surface-container-low/40">
             <div className="p-5 flex flex-col gap-1">
               <span className="font-body text-label-sm text-light-on-surface-variant">
-                Billed To (Customer)
+                {t.billTo}
               </span>
               <p className="font-headline text-title-md text-light-on-surface">
                 {invoice.customerName}
@@ -192,7 +247,7 @@ export const TaxInvoicePreview: React.FC = () => {
 
             <div className="p-5 grid grid-cols-2 gap-3">
               <div>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Payment Mode</span>
+                <span className="font-body text-body-sm text-light-on-surface-variant">{t.paymentMode}</span>
                 <p className="font-body text-label-lg text-light-on-surface">{paymentLabel}</p>
               </div>
               <div>
@@ -202,7 +257,7 @@ export const TaxInvoicePreview: React.FC = () => {
                 </p>
               </div>
               <div>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Billed By</span>
+                <span className="font-body text-body-sm text-light-on-surface-variant">{t.billedBy}</span>
                 <p className="font-body text-body-md text-light-on-surface">{invoice.billedBy}</p>
               </div>
               <div>
@@ -217,28 +272,28 @@ export const TaxInvoicePreview: React.FC = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">#</th>
+                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">{t.srNo}</th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">
-                    Product Description
+                    {t.description}
                   </th>
-                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">HSN</th>
+                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">{t.hsn}</th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    Qty
-                  </th>
-                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    Rate
+                    {t.qty}
                   </th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    Disc
+                    {t.rate}
                   </th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    Taxable
+                    {t.disc}
                   </th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    GST
+                    {t.taxable}
                   </th>
                   <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
-                    Amount
+                    {t.gst}
+                  </th>
+                  <th className="px-4 py-3 font-body text-label-sm text-light-on-surface-variant text-right">
+                    {t.amount}
                   </th>
                 </tr>
               </thead>
@@ -317,7 +372,7 @@ export const TaxInvoicePreview: React.FC = () => {
               </div>
               <div className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
                 <span className="font-body text-body-sm text-light-on-surface-variant">
-                  Amount in Words:
+                  {t.amountInWords}:
                 </span>
                 <p className="font-body text-label-lg text-light-on-surface">
                   {numberToIndianWords(invoice.grandTotal)}
@@ -329,7 +384,7 @@ export const TaxInvoicePreview: React.FC = () => {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <span className="font-body text-body-md text-light-on-surface-variant">
-                    Taxable Subtotal
+                    {t.subtotal}
                   </span>
                   <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
                     {formatINRDecimals(invoice.taxableTotal)}
@@ -357,7 +412,7 @@ export const TaxInvoicePreview: React.FC = () => {
               </div>
               <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-headline text-title-md text-light-on-surface">Grand Total</span>
+                  <span className="font-headline text-title-md text-light-on-surface">{t.total}</span>
                   <span className="font-headline text-headline-lg text-light-primary tabular-nums">
                     {formatINRDecimals(invoice.grandTotal)}
                   </span>

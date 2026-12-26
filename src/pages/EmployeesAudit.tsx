@@ -2,6 +2,54 @@ import React, { useMemo, useState } from 'react';
 import { Check, Download, Save, Search, ShieldCheck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { downloadCSV, formatINR } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
+
+const L = {
+  en: {
+    title: 'Employees & Audit',
+    staffTab: 'Staff & Roles',
+    approvalsTab: 'Approvals',
+    auditTab: 'Audit Log',
+    name: 'Name',
+    role: 'Role',
+    status: 'Status',
+    shift: 'Shift',
+    onShift: 'On Shift',
+    offShift: 'Off Shift',
+    billsToday: 'Bills Today',
+    salesToday: 'Sales Today',
+    approve: 'Approve',
+    reject: 'Reject',
+    user: 'User',
+    action: 'Action',
+    date: 'Date / Time',
+    noPendingApprovals: 'No pending approvals',
+    noAuditEvents: 'No audit events',
+    filterAll: 'All',
+  },
+  hi: {
+    title: 'कर्मचारी & ऑडिट',
+    staffTab: 'स्टाफ & भूमिकाएं',
+    approvalsTab: 'स्वीकृतियां',
+    auditTab: 'ऑडिट लॉग',
+    name: 'नाम',
+    role: 'भूमिका',
+    status: 'स्थिति',
+    shift: 'शिफ्ट',
+    onShift: 'शिफ्ट पर',
+    offShift: 'शिफ्ट से बाहर',
+    billsToday: 'आज के बिल',
+    salesToday: 'आज की बिक्री',
+    approve: 'स्वीकार करें',
+    reject: 'अस्वीकार करें',
+    user: 'उपयोगकर्ता',
+    action: 'क्रिया',
+    date: 'तारीख / समय',
+    noPendingApprovals: 'कोई बाकी स्वीकृति नहीं',
+    noAuditEvents: 'कोई ऑडिट घटना नहीं',
+    filterAll: 'सब',
+  },
+};
 
 export const EmployeesAudit: React.FC = () => {
   const {
@@ -17,6 +65,8 @@ export const EmployeesAudit: React.FC = () => {
     toggleRolePermission,
     saveRolePermissions,
     showToast,
+    currentUser,
+    setActiveRoute,
   } = useStore();
 
   const [auditSearch, setAuditSearch] = useState('');
@@ -36,6 +86,15 @@ export const EmployeesAudit: React.FC = () => {
     });
   }, [auditEvents, auditSearch, auditModuleFilter]);
 
+  const { lang } = useLanguage();
+  const t = L[lang];
+
+  if (currentUser?.role !== 'owner') {
+    setActiveRoute('dashboard');
+    return null;
+  }
+
+
   const handleExportAudit = () => {
     downloadCSV(
       'SPC_Immutable_Audit_Trail_2026-12-25.csv',
@@ -51,7 +110,7 @@ export const EmployeesAudit: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Employees, Roles &amp; Audit Log
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               Shift monitoring, role-based access control, owner approvals, and immutable event trail
@@ -73,7 +132,7 @@ export const EmployeesAudit: React.FC = () => {
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               }`}
             >
-              Staff &amp; Roles
+              {t.staffTab}
             </button>
             <button
               role="tab"
@@ -86,7 +145,7 @@ export const EmployeesAudit: React.FC = () => {
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               }`}
             >
-              <span>Approvals</span>
+              <span>{t.approvalsTab}</span>
               {pendingApprovalCount > 0 && (
                 <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-[11px] tabular-nums">
                   {pendingApprovalCount}
@@ -104,7 +163,7 @@ export const EmployeesAudit: React.FC = () => {
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               }`}
             >
-              Audit Log
+              {t.auditTab}
             </button>
           </div>
         </div>
@@ -173,17 +232,17 @@ export const EmployeesAudit: React.FC = () => {
                         emp.status === 'On Shift' ? 'text-success' : 'text-light-on-surface-variant'
                       }`}
                     >
-                      {emp.status}
+                      {emp.status === 'On Shift' ? t.onShift : t.offShift}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-body-sm pt-3 border-t border-light-outline-variant">
                     <div>
-                      <span className="text-light-on-surface-variant">Bills Today</span>
+                      <span className="text-light-on-surface-variant">{t.billsToday}</span>
                       <p className="font-mono text-mono-sm text-light-on-surface tabular-nums">{emp.billsToday}</p>
                     </div>
                     <div>
-                      <span className="text-light-on-surface-variant">Sales Today</span>
+                      <span className="text-light-on-surface-variant">{t.salesToday}</span>
                       <p className="font-mono text-mono-sm text-light-on-surface tabular-nums">
                         {formatINR(emp.salesToday)}
                       </p>
@@ -302,6 +361,9 @@ export const EmployeesAudit: React.FC = () => {
         {/* TAB 2: OWNER APPROVAL QUEUE */}
         {auditTabTarget === 'approvals' && (
           <section className="flex flex-col gap-3">
+            {approvals.length === 0 && (
+              <p className="py-6 text-center text-body-sm text-light-on-surface-variant">{t.noPendingApprovals}</p>
+            )}
             {approvals.map((req) => (
               <div
                 key={req.id}
@@ -335,7 +397,7 @@ export const EmployeesAudit: React.FC = () => {
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-light-outline-variant text-light-error hover:bg-light-error-container/40 text-label-sm"
                     >
                       <X className="w-4 h-4" />
-                      <span>Reject</span>
+                      <span>{t.reject}</span>
                     </button>
                     <button
                       type="button"
@@ -343,7 +405,7 @@ export const EmployeesAudit: React.FC = () => {
                       className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-sm"
                     >
                       <Check className="w-4 h-4" />
-                      <span>Approve</span>
+                      <span>{t.approve}</span>
                     </button>
                   </div>
                 ) : (
@@ -380,7 +442,7 @@ export const EmployeesAudit: React.FC = () => {
                   onChange={(e) => setAuditModuleFilter(e.target.value)}
                   className="rounded-sm border border-light-outline-variant bg-light-surface px-3 py-1.5 text-body-sm focus:border-light-primary"
                 >
-                  <option value="All">All Modules</option>
+                  <option value="All">{t.filterAll}</option>
                   <option value="Sales POS">Sales POS</option>
                   <option value="GRN Inward">GRN Inward</option>
                   <option value="Stock Adjust">Stock Adjust</option>
@@ -405,13 +467,20 @@ export const EmployeesAudit: React.FC = () => {
                 <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                   <tr>
                     <th className="px-4 py-3 text-label-sm uppercase">Timestamp</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">User</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.user}</th>
                     <th className="px-3 py-3 text-label-sm uppercase">Module</th>
                     <th className="px-3 py-3 text-label-sm uppercase">Event &amp; Detail</th>
                     <th className="px-4 py-3 text-label-sm uppercase text-right">Terminal</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-light-outline-variant text-body-sm">
+                  {filteredAudit.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="px-4 py-6 text-center text-body-sm text-light-on-surface-variant">
+                        {t.noAuditEvents}
+                      </td>
+                    </tr>
+                  )}
                   {filteredAudit.map((ev) => (
                     <tr key={ev.id} className="hover:bg-light-surface-container-low/40">
                       <td className="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">

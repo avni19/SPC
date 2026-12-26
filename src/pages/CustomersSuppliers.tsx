@@ -3,6 +3,60 @@ import { Download, Search, UserPlus, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { Customer, Supplier } from '../types';
 import { downloadCSV, formatINR } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
+
+const L = {
+  en: {
+    customersTab: 'Customers & Receivables',
+    suppliersTab: 'Suppliers & Payables',
+    addCustomer: 'Add Customer',
+    addSupplier: 'Add Supplier',
+    name: 'Name',
+    contact: 'Contact',
+    phone: 'Phone',
+    address: 'Address',
+    gstin: 'GSTIN',
+    state: 'State',
+    type: 'Type',
+    totalPurchases: 'Total Purchases',
+    due: 'Outstanding Due',
+    save: 'Save',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    search: 'Search…',
+    noCustomers: 'No customers yet',
+    noSuppliers: 'No suppliers yet',
+    editCustomer: 'Edit Customer',
+    editSupplier: 'Edit Supplier',
+    products: 'Products',
+    totalPurchased: 'Total Purchased',
+  },
+  hi: {
+    customersTab: 'ग्राहक & बकाया',
+    suppliersTab: 'आपूर्तिकर्ता & देय',
+    addCustomer: 'ग्राहक जोड़ें',
+    addSupplier: 'आपूर्तिकर्ता जोड़ें',
+    name: 'नाम',
+    contact: 'संपर्क',
+    phone: 'फोन',
+    address: 'पता',
+    gstin: 'GSTIN',
+    state: 'राज्य',
+    type: 'प्रकार',
+    totalPurchases: 'कुल खरीदारी',
+    due: 'बकाया राशि',
+    save: 'सहेजें',
+    cancel: 'रद्द करें',
+    delete: 'हटाएं',
+    search: 'खोजें…',
+    noCustomers: 'अभी कोई ग्राहक नहीं',
+    noSuppliers: 'अभी कोई आपूर्तिकर्ता नहीं',
+    editCustomer: 'ग्राहक संपादित करें',
+    editSupplier: 'आपूर्तिकर्ता संपादित करें',
+    products: 'उत्पाद',
+    totalPurchased: 'कुल खरीद',
+  },
+};
 
 export const CustomersSuppliers: React.FC = () => {
   const {
@@ -13,10 +67,14 @@ export const CustomersSuppliers: React.FC = () => {
     addSupplier,
     recordPartyPayment,
     showToast,
+    currentUser,
   } = useStore();
+  const isOwner = currentUser?.role === 'owner';
+  const { lang } = useLanguage();
+  const t = L[lang];
 
   const [partyTab, setPartyTab] = useState<'customers' | 'suppliers'>(
-    activeRoute === 'suppliers' ? 'suppliers' : 'customers'
+    !isOwner ? 'customers' : activeRoute === 'suppliers' ? 'suppliers' : 'customers'
   );
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -200,8 +258,9 @@ export const CustomersSuppliers: React.FC = () => {
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               }`}
             >
-              Customers (B2B/B2C)
+              {t.customersTab}
             </button>
+            {isOwner && (
             <button
               role="tab"
               type="button"
@@ -213,8 +272,9 @@ export const CustomersSuppliers: React.FC = () => {
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               }`}
             >
-              Suppliers &amp; Payables
+              {t.suppliersTab}
             </button>
+            )}
           </div>
         </div>
       </header>
@@ -282,7 +342,7 @@ export const CustomersSuppliers: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name, company, phone, or GSTIN..."
+              placeholder={t.search}
               className="w-full pl-10 pr-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary"
             />
           </div>
@@ -301,7 +361,7 @@ export const CustomersSuppliers: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container whitespace-nowrap"
             >
               <UserPlus className="w-4 h-4" />
-              <span>{partyTab === 'customers' ? 'Add Customer' : 'Add Supplier'}</span>
+              <span>{partyTab === 'customers' ? t.addCustomer : t.addSupplier}</span>
             </button>
           </div>
         </section>
@@ -319,8 +379,8 @@ export const CustomersSuppliers: React.FC = () => {
                     <th className="px-4 py-3 text-label-sm uppercase">Customer ID</th>
                     <th className="px-4 py-3 text-label-sm uppercase">Name / Company</th>
                     <th className="px-3 py-3 text-label-sm uppercase">Type &amp; GSTIN</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Total Purchases</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Outstanding</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.totalPurchases}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.due}</th>
                     <th className="px-4 py-3 text-label-sm uppercase text-right">Actions</th>
                   </tr>
                 </thead>
@@ -328,7 +388,7 @@ export const CustomersSuppliers: React.FC = () => {
                   {filteredCustomers.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="px-4 py-8 text-center text-light-on-surface-variant">
-                        No matching customer accounts found.
+                        {t.noCustomers}
                       </td>
                     </tr>
                   ) : (
@@ -398,12 +458,12 @@ export const CustomersSuppliers: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                   <tr>
-                    <th className="px-4 py-3 text-label-sm uppercase">Supplier Name</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">Contact &amp; Phone</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">GSTIN</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">Products Supplied</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Total Purchased</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">Payable</th>
+                    <th className="px-4 py-3 text-label-sm uppercase">{t.name}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.contact}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.gstin}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.products}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.totalPurchased}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.due}</th>
                     <th className="px-4 py-3 text-label-sm uppercase text-right">Actions</th>
                   </tr>
                 </thead>
@@ -411,7 +471,7 @@ export const CustomersSuppliers: React.FC = () => {
                   {filteredSuppliers.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="px-4 py-8 text-center text-light-on-surface-variant">
-                        No matching supplier accounts found.
+                        {t.noSuppliers}
                       </td>
                     </tr>
                   ) : (
@@ -515,7 +575,7 @@ export const CustomersSuppliers: React.FC = () => {
                 onClick={() => setPayTarget(null)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"
@@ -539,7 +599,7 @@ export const CustomersSuppliers: React.FC = () => {
             <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
               <div>
                 <h3 className="font-headline text-headline-md text-light-on-surface">
-                  {partyTab === 'customers' ? 'Add New Customer' : 'Add New Supplier'}
+                  {partyTab === 'customers' ? t.addCustomer : t.addSupplier}
                 </h3>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                   Saved directly to SPC party master and logged to audit trail
@@ -670,13 +730,13 @@ export const CustomersSuppliers: React.FC = () => {
                 onClick={() => setShowAddModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="submit"
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container"
               >
-                Save {partyTab === 'customers' ? 'Customer' : 'Supplier'}
+                {t.save}
               </button>
             </div>
           </form>

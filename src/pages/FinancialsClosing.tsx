@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Banknote, CheckCircle2, Lock, Plus, TrendingUp } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
 import { ExpenseVoucher } from '../types';
 import { formatINR, formatINRDecimals } from '../utils/format';
 
@@ -15,8 +16,48 @@ const DENOMINATIONS = [
   { key: 'n10', label: '₹10 Notes & Coins', value: 1, defaultCount: 130 },
 ] as const;
 
+const L = {
+  en: {
+    title: 'Financials & Closing',
+    dailyClosing: 'Daily Closing',
+    expenses: 'Expenses',
+    addExpense: 'Add Expense',
+    cashInHand: 'Cash in Hand',
+    totalSales: 'Total Sales',
+    totalExpenses: 'Total Expenses',
+    closeDay: 'Close Day',
+    category: 'Category',
+    amount: 'Amount',
+    notes: 'Notes',
+    date: 'Date',
+    save: 'Save',
+    cancel: 'Cancel',
+    noExpenses: 'No expenses',
+    closingHistory: 'Closing History',
+  },
+  hi: {
+    title: 'वित्त & क्लोज़िंग',
+    dailyClosing: 'दैनिक क्लोज़िंग',
+    expenses: 'खर्च',
+    addExpense: 'खर्च जोड़ें',
+    cashInHand: 'नकद बाकी',
+    totalSales: 'कुल बिक्री',
+    totalExpenses: 'कुल खर्च',
+    closeDay: 'दिन बंद करें',
+    category: 'श्रेणी',
+    amount: 'राशि',
+    notes: 'टिप्पणी',
+    date: 'तारीख',
+    save: 'सहेजें',
+    cancel: 'रद्द करें',
+    noExpenses: 'कोई खर्च नहीं',
+    closingHistory: 'क्लोज़िंग इतिहास',
+  },
+};
+
 export const FinancialsClosing: React.FC = () => {
-  const { expenses, closings, todayShiftLocked, addExpense, submitDailyClosing, showToast } = useStore();
+  const { expenses, closings, todayShiftLocked, addExpense, submitDailyClosing, showToast, currentUser, setActiveRoute } = useStore();
+
   const [activeTab, setActiveTab] = useState<FinancialsTab>('closing');
 
   // Cash denomination counts
@@ -66,6 +107,14 @@ export const FinancialsClosing: React.FC = () => {
     [expenses, expFilterCat]
   );
 
+  const { lang } = useLanguage();
+  const t = L[lang];
+
+  if (currentUser?.role !== 'owner') {
+    setActiveRoute('dashboard');
+    return null;
+  }
+
   const handleMatchExpected = () => {
     let remaining = Math.max(0, Math.round(expectedCash));
     const n500 = Math.floor(remaining / 500);
@@ -110,10 +159,10 @@ export const FinancialsClosing: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Financials &amp; Daily Closing
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              End-of-day cash drawer reconciliation, petty cash expense ledger, and monthly P&amp;L
+              दिन के अंत में नकद दराज मिलान, पेटी कैश खर्च खाता, और मासिक लाभ-हानि
             </p>
           </div>
 
@@ -123,23 +172,23 @@ export const FinancialsClosing: React.FC = () => {
             className="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container border border-light-outline-variant"
           >
             {[
-              { id: 'closing', label: 'Daily Cash Closing' },
-              { id: 'expenses', label: 'Expenses Ledger' },
-              { id: 'pnl', label: 'Monthly P&L' },
-            ].map((t) => (
+              { id: 'closing', label: t.dailyClosing },
+              { id: 'expenses', label: t.expenses },
+              { id: 'pnl', label: 'मासिक लाभ-हानि' },
+            ].map((tab) => (
               <button
-                key={t.id}
+                key={tab.id}
                 role="tab"
                 type="button"
-                aria-selected={activeTab === t.id}
-                onClick={() => setActiveTab(t.id as FinancialsTab)}
+                aria-selected={activeTab === tab.id}
+                onClick={() => setActiveTab(tab.id as FinancialsTab)}
                 className={`px-3 py-1.5 rounded-sm font-body text-label-sm transition-colors ${
-                  activeTab === t.id
+                  activeTab === tab.id
                     ? 'bg-light-surface-container-lowest text-light-primary shadow-sm'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'
                 }`}
               >
-                {t.label}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -150,35 +199,35 @@ export const FinancialsClosing: React.FC = () => {
         {/* Top Summary Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
-            <span className="text-label-sm text-light-on-surface-variant uppercase">Opening Float (25 Dec)</span>
+            <span className="text-label-sm text-light-on-surface-variant uppercase">प्रारंभिक नकद (25 Dec)</span>
             <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
               {formatINRDecimals(openingFloat)}
             </span>
-            <span className="text-body-sm text-light-on-surface-variant">Retained from 24 Dec close</span>
+            <span className="text-body-sm text-light-on-surface-variant">24 Dec क्लोज़िंग से बचाया</span>
           </div>
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
-            <span className="text-label-sm text-light-on-surface-variant uppercase">Cash Sales Inflow</span>
+            <span className="text-label-sm text-light-on-surface-variant uppercase">नकद बिक्री आवक</span>
             <span className="font-headline text-headline-md text-success tabular-nums">
               + {formatINRDecimals(cashInflow)}
             </span>
-            <span className="text-body-sm text-light-on-surface-variant">Counter cash invoices</span>
+            <span className="text-body-sm text-light-on-surface-variant">काउंटर नकद इनवॉइस</span>
           </div>
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
-            <span className="text-label-sm text-light-on-surface-variant uppercase">Cash Expenses (Today)</span>
+            <span className="text-label-sm text-light-on-surface-variant uppercase">नकद खर्च (आज)</span>
             <span className="font-headline text-headline-md text-light-error tabular-nums">
               − {formatINRDecimals(todayPettyExpenses)}
             </span>
             <span className="text-body-sm text-light-on-surface-variant">
-              {expenses.filter((e) => e.date === '25 Dec' && e.paymentSource === 'Petty Cash').length} petty cash vouchers
+              {expenses.filter((e) => e.date === '25 Dec' && e.paymentSource === 'Petty Cash').length} पेटी कैश वाउचर
             </span>
           </div>
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-1">
-            <span className="text-label-sm text-light-on-surface-variant uppercase">Expected Drawer Cash</span>
+            <span className="text-label-sm text-light-on-surface-variant uppercase">अपेक्षित दराज नकद</span>
             <span className="font-headline text-headline-md text-light-primary tabular-nums">
               {formatINRDecimals(expectedCash)}
             </span>
             <span className={`text-body-sm font-medium ${todayShiftLocked ? 'text-success' : 'text-warning'}`}>
-              {todayShiftLocked ? 'Shift locked & synced' : 'Pending evening lock'}
+              {todayShiftLocked ? 'शिफ्ट लॉक और सिंक' : 'शाम की लॉक बाकी'}
             </span>
           </div>
         </section>
@@ -315,7 +364,7 @@ export const FinancialsClosing: React.FC = () => {
               </div>
 
               <label className="flex flex-col gap-1 text-body-sm">
-                <span className="text-label-sm text-light-on-surface-variant">Closing Remarks</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.notes}</span>
                 <textarea
                   rows={2}
                   value={closingRemarks}
@@ -332,12 +381,12 @@ export const FinancialsClosing: React.FC = () => {
                 {todayShiftLocked ? (
                   <>
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Update &amp; Re-Lock Daily Close</span>
+                    <span>{t.closeDay}</span>
                   </>
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    <span>Confirm &amp; Lock Daily Close</span>
+                    <span>{t.closeDay}</span>
                   </>
                 )}
               </button>
@@ -347,7 +396,7 @@ export const FinancialsClosing: React.FC = () => {
             <section className="lg:col-span-12 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
               <div className="p-4 border-b border-light-outline-variant">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Recent Daily Closing Register
+                  {t.closingHistory}
                 </h2>
                 <p className="text-body-sm text-light-on-surface-variant">
                   Locked evening shift reconciliations synced with Owner Control Centre
@@ -361,7 +410,7 @@ export const FinancialsClosing: React.FC = () => {
                       <th className="px-3 py-3 text-label-sm uppercase">Closed By</th>
                       <th className="px-3 py-3 text-label-sm uppercase text-right">Opening</th>
                       <th className="px-3 py-3 text-label-sm uppercase text-right">Cash Inflow</th>
-                      <th className="px-3 py-3 text-label-sm uppercase text-right">Expenses</th>
+                      <th className="px-3 py-3 text-label-sm uppercase text-right">{t.expenses}</th>
                       <th className="px-3 py-3 text-label-sm uppercase text-right">Counted</th>
                       <th className="px-3 py-3 text-label-sm uppercase text-right">Variance</th>
                       <th className="px-4 py-3 text-label-sm uppercase">Remarks</th>
@@ -418,7 +467,7 @@ export const FinancialsClosing: React.FC = () => {
             >
               <div>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Quick-Add Expense Voucher
+                  {t.addExpense}
                 </h2>
                 <p className="text-body-sm text-light-on-surface-variant">
                   Petty cash vouchers automatically deduct from today&apos;s expected drawer cash
@@ -426,7 +475,7 @@ export const FinancialsClosing: React.FC = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end text-body-sm">
                 <label className="lg:col-span-2 flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Category</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.category}</span>
                   <select
                     value={expCategory}
                     onChange={(e) => setExpCategory(e.target.value as ExpenseVoucher['category'])}
@@ -470,7 +519,7 @@ export const FinancialsClosing: React.FC = () => {
                   </select>
                 </label>
                 <label className="lg:col-span-1 flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Amount</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.amount}</span>
                   <input
                     type="number"
                     min={1}
@@ -520,11 +569,11 @@ export const FinancialsClosing: React.FC = () => {
                   <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                     <tr>
                       <th className="px-4 py-3 text-label-sm uppercase">Voucher ID</th>
-                      <th className="px-3 py-3 text-label-sm uppercase">Date</th>
-                      <th className="px-3 py-3 text-label-sm uppercase">Category</th>
+                      <th className="px-3 py-3 text-label-sm uppercase">{t.date}</th>
+                      <th className="px-3 py-3 text-label-sm uppercase">{t.category}</th>
                       <th className="px-3 py-3 text-label-sm uppercase">Description</th>
                       <th className="px-3 py-3 text-label-sm uppercase">Paid By · Source</th>
-                      <th className="px-4 py-3 text-label-sm uppercase text-right">Amount</th>
+                      <th className="px-4 py-3 text-label-sm uppercase text-right">{t.amount}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-light-outline-variant text-body-sm">

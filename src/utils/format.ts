@@ -78,6 +78,7 @@ export function nowShortTime(): string {
 
 export function nowTimestampLabel(): string {
   const d = new Date();
+  const date = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   const time = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-  return `25 Dec, ${time}`;
+  return `${date}, ${time}`;
 }

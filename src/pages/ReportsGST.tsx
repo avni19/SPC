@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
 import { downloadCSV } from '../utils/format';
 
 type ReportsTab = 'gst' | 'hsn' | 'stock';
@@ -18,10 +19,60 @@ const HSN_ROWS = [
   { hsn: '2710', desc: 'Industrial & Engine Lubricants', qty: 340, taxable: 244800, rate: 18, tax: 44064 },
 ];
 
+const L = {
+  en: {
+    title: 'Reports & GST',
+    salesReport: 'Sales Report',
+    gstSummary: 'GST Summary',
+    month: 'Month',
+    year: 'Year',
+    download: 'Download',
+    export: 'Export',
+    totalSales: 'Total Sales',
+    totalInvoices: 'Total Invoices',
+    totalGST: 'Total GST Collected',
+    noData: 'No data for this period',
+    date: 'Date',
+    invoice: 'Invoice',
+    customer: 'Customer',
+    amount: 'Amount',
+    gst: 'GST',
+    status: 'Status',
+  },
+  hi: {
+    title: 'रिपोर्ट & GST',
+    salesReport: 'बिक्री रिपोर्ट',
+    gstSummary: 'GST सारांश',
+    month: 'महीना',
+    year: 'वर्ष',
+    download: 'डाउनलोड',
+    export: 'निर्यात',
+    totalSales: 'कुल बिक्री',
+    totalInvoices: 'कुल बिल',
+    totalGST: 'कुल GST संग्रह',
+    noData: 'इस अवधि के लिए कोई डेटा नहीं',
+    date: 'तारीख',
+    invoice: 'बिल',
+    customer: 'ग्राहक',
+    amount: 'राशि',
+    gst: 'GST',
+    status: 'स्थिति',
+  },
+};
+
 export const ReportsGST: React.FC = () => {
-  const { products, customers, grns, showToast } = useStore();
+  const { products, customers, grns, showToast, currentUser, setActiveRoute } = useStore();
   const [activeTab, setActiveTab] = useState<ReportsTab>('gst');
   const [period, setPeriod] = useState('December 2026');
+
+  const { lang } = useLanguage();
+  const t = L[lang];
+
+  if (currentUser?.role !== 'owner') {
+    setActiveRoute('dashboard');
+    return null;
+  }
+
 
   const exportGstr1 = () => {
     downloadCSV(
@@ -90,7 +141,7 @@ export const ReportsGST: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Reports &amp; GST Exports
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               Filing-ready GSTR-1, HSN Table 12 summaries, WAC valuation, and aging registers
@@ -117,20 +168,20 @@ export const ReportsGST: React.FC = () => {
                 { id: 'gst', label: 'GST Returns' },
                 { id: 'hsn', label: 'HSN Summary' },
                 { id: 'stock', label: 'Stock & Aging' },
-              ].map((t) => (
+              ].map((tab) => (
                 <button
-                  key={t.id}
+                  key={tab.id}
                   role="tab"
                   type="button"
-                  aria-selected={activeTab === t.id}
-                  onClick={() => setActiveTab(t.id as ReportsTab)}
+                  aria-selected={activeTab === tab.id}
+                  onClick={() => setActiveTab(tab.id as ReportsTab)}
                   className={`px-3 py-1.5 rounded-sm font-body text-label-sm transition-colors ${
-                    activeTab === t.id
+                    activeTab === tab.id
                       ? 'bg-light-surface-container-lowest text-light-primary shadow-sm'
                       : 'text-light-on-surface-variant hover:text-light-on-surface'
                   }`}
                 >
-                  {t.label}
+                  {tab.label}
                 </button>
               ))}
             </div>
@@ -181,7 +232,7 @@ export const ReportsGST: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container"
               >
                 <Download className="w-4 h-4" />
-                <span>Export GSTR-1 CSV</span>
+                <span>{t.export} GSTR-1 CSV</span>
               </button>
             </div>
             <div className="overflow-x-auto">
@@ -253,7 +304,7 @@ export const ReportsGST: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container"
               >
                 <Download className="w-4 h-4" />
-                <span>Export HSN Table 12</span>
+                <span>{t.export} HSN Table 12</span>
               </button>
             </div>
             <div className="overflow-x-auto">
@@ -341,7 +392,7 @@ export const ReportsGST: React.FC = () => {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" />
-                    <span>{card.actionLabel}</span>
+                    <span>{t.download}</span>
                   </button>
                 </div>
               </div>

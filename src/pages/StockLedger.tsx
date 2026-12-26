@@ -2,9 +2,67 @@ import React, { useMemo, useState } from 'react';
 import { Download, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { downloadCSV, formatINR } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
+
+const L = {
+  en: {
+    title: 'Stock Ledger',
+    allProducts: 'All Products',
+    lowStock: 'Low Stock',
+    outOfStock: 'Out of Stock',
+    search: 'Search…',
+    product: 'Product',
+    opening: 'Opening',
+    inward: 'Inward',
+    sold: 'Sold',
+    closing: 'Closing',
+    minStock: 'Min. Stock',
+    rack: 'Rack',
+    status: 'Status',
+    noMovements: 'No stock movements',
+    movements: 'Movements',
+    date: 'Date',
+    type: 'Type',
+    qty: 'Qty',
+    reference: 'Reference',
+    sale: 'Sale',
+    purchase: 'Purchase',
+    adjustment: 'Adjustment',
+    normal: 'Normal',
+    cancel: 'Cancel',
+  },
+  hi: {
+    title: 'स्टॉक बही',
+    allProducts: 'सभी उत्पाद',
+    lowStock: 'कम स्टॉक',
+    outOfStock: 'स्टॉक खत्म',
+    search: 'खोजें…',
+    product: 'उत्पाद',
+    opening: 'प्रारंभिक',
+    inward: 'माल आया',
+    sold: 'बिका',
+    closing: 'अंत',
+    minStock: 'न्यूनतम',
+    rack: 'रैक',
+    status: 'स्थिति',
+    noMovements: 'कोई स्टॉक गतिविधि नहीं',
+    movements: 'गतिविधियां',
+    date: 'तारीख',
+    type: 'प्रकार',
+    qty: 'मात्रा',
+    reference: 'संदर्भ',
+    sale: 'बिक्री',
+    purchase: 'खरीद',
+    adjustment: 'समायोजन',
+    normal: 'सामान्य',
+    cancel: 'रद्द करें',
+  },
+};
 
 export const StockLedger: React.FC = () => {
   const { products, auditEvents, requestStockAdjustment, showToast } = useStore();
+  const { lang } = useLanguage();
+  const t = L[lang];
   const [searchQuery, setSearchQuery] = useState('');
   const [showAdjModal, setShowAdjModal] = useState(false);
   const [adjProdId, setAdjProdId] = useState(products[0]?.id ?? 'SPC-PU-008');
@@ -53,7 +111,7 @@ export const StockLedger: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Stock Ledger &amp; Movements
+              {t.title} &amp; {t.movements}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               Closing = Opening + Purchases + Customer Returns − Sales − Supplier Returns − Damaged ± Approved Adjustments
@@ -89,7 +147,7 @@ export const StockLedger: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter ledger by SKU, product name, or rack..."
+              placeholder={t.search}
               className="w-full pl-10 pr-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary"
             />
           </div>
@@ -102,13 +160,13 @@ export const StockLedger: React.FC = () => {
               <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                 <tr>
                   <th className="px-4 py-3 text-label-sm uppercase">SKU / Rack</th>
-                  <th className="px-4 py-3 text-label-sm uppercase">Product</th>
-                  <th className="px-3 py-3 text-label-sm uppercase text-right">Opening</th>
-                  <th className="px-3 py-3 text-label-sm uppercase text-right">Inward (GRN)</th>
+                  <th className="px-4 py-3 text-label-sm uppercase">{t.product}</th>
+                  <th className="px-3 py-3 text-label-sm uppercase text-right">{t.opening}</th>
+                  <th className="px-3 py-3 text-label-sm uppercase text-right">{t.inward} (GRN)</th>
                   <th className="px-3 py-3 text-label-sm uppercase text-right">Returns</th>
-                  <th className="px-3 py-3 text-label-sm uppercase text-right">Sales Out</th>
+                  <th className="px-3 py-3 text-label-sm uppercase text-right">{t.sold}</th>
                   <th className="px-3 py-3 text-label-sm uppercase text-right">Dmg / Adj</th>
-                  <th className="px-3 py-3 text-label-sm uppercase text-right">Closing</th>
+                  <th className="px-3 py-3 text-label-sm uppercase text-right">{t.closing}</th>
                   <th className="px-4 py-3 text-label-sm uppercase text-right">WAC Value</th>
                 </tr>
               </thead>
@@ -192,7 +250,7 @@ export const StockLedger: React.FC = () => {
             </div>
             <div className="flex flex-col gap-3 text-body-sm">
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Product</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.product}</span>
                 <select
                   value={adjProdId}
                   onChange={(e) => setAdjProdId(e.target.value)}
@@ -232,7 +290,7 @@ export const StockLedger: React.FC = () => {
                 onClick={() => setShowAdjModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"

@@ -6,23 +6,38 @@
 import React from 'react';
 import { Layout } from './components/Layout';
 import { StoreProvider, useStore } from './context/StoreContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { ControlCentre } from './pages/ControlCentre';
 import { CustomersSuppliers } from './pages/CustomersSuppliers';
 import { EmployeesAudit } from './pages/EmployeesAudit';
 import { FinancialsClosing } from './pages/FinancialsClosing';
+import { Login } from './pages/Login';
 import { ProductMaster } from './pages/ProductMaster';
 import { PurchaseInward } from './pages/PurchaseInward';
 import { ReportsGST } from './pages/ReportsGST';
 import { SalesPOS } from './pages/SalesPOS';
+import { StaffDashboard } from './pages/StaffDashboard';
 import { StockLedger } from './pages/StockLedger';
 import { TaxInvoicePreview } from './pages/TaxInvoicePreview';
+import { Demo } from './pages/Demo';
+
+const STAFF_ALLOWED: string[] = ['dashboard', 'sales-pos', 'products', 'inventory-ledger', 'customers', 'purchases', 'invoice-preview'];
 
 const AppContent: React.FC = () => {
-  const { activeRoute } = useStore();
+  const { activeRoute, currentUser, setActiveRoute } = useStore();
+
+  const isStaff = currentUser?.role === 'staff';
+
+  if (isStaff && !STAFF_ALLOWED.includes(activeRoute)) {
+    setActiveRoute('dashboard');
+    return null;
+  }
 
   switch (activeRoute) {
+    case 'demo':
+      return <Demo />;
     case 'dashboard':
-      return <ControlCentre />;
+      return isStaff ? <StaffDashboard /> : <ControlCentre />;
     case 'sales-pos':
       return <SalesPOS />;
     case 'products':
@@ -44,16 +59,26 @@ const AppContent: React.FC = () => {
     case 'invoice-preview':
       return <TaxInvoicePreview />;
     default:
-      return <ControlCentre />;
+      return isStaff ? <StaffDashboard /> : <ControlCentre />;
   }
+};
+
+const AppRoot: React.FC = () => {
+  const { currentUser } = useStore();
+  if (!currentUser) return <Login />;
+  return (
+    <Layout>
+      <AppContent />
+    </Layout>
+  );
 };
 
 export default function App() {
   return (
-    <StoreProvider>
-      <Layout>
-        <AppContent />
-      </Layout>
-    </StoreProvider>
+    <LanguageProvider>
+      <StoreProvider>
+        <AppRoot />
+      </StoreProvider>
+    </LanguageProvider>
   );
 }

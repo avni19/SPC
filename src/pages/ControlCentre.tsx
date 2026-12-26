@@ -13,6 +13,46 @@ import { useStore } from '../context/StoreContext';
 import { CATEGORY_VALUATIONS, SLOW_MOVING_ITEMS } from '../data/seedData';
 import { DateRangeKey } from '../types';
 import { downloadCSV, formatINR } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
+
+const L = {
+  en: {
+    title: 'Control Centre',
+    todaysRevenue: "Today's Revenue",
+    todaysBills: "Today's Bills",
+    totalProducts: 'Total Products',
+    lowStockAlerts: 'Low Stock Alerts',
+    pendingApprovals: 'Pending Approvals',
+    recentSales: 'Recent Sales',
+    topProducts: 'Top Products',
+    staffActivity: 'Staff Activity',
+    noData: 'No data yet',
+    invoice: 'Invoice',
+    customer: 'Customer',
+    amount: 'Amount',
+    date: 'Date',
+    status: 'Status',
+    viewAll: 'View all',
+  },
+  hi: {
+    title: 'कंट्रोल सेंटर',
+    todaysRevenue: 'आज की आय',
+    todaysBills: 'आज के बिल',
+    totalProducts: 'कुल उत्पाद',
+    lowStockAlerts: 'कम स्टॉक अलर्ट',
+    pendingApprovals: 'बाकी स्वीकृतियां',
+    recentSales: 'हाल की बिक्री',
+    topProducts: 'शीर्ष उत्पाद',
+    staffActivity: 'स्टाफ गतिविधि',
+    noData: 'अभी कोई डेटा नहीं',
+    invoice: 'बिल',
+    customer: 'ग्राहक',
+    amount: 'राशि',
+    date: 'तारीख',
+    status: 'स्थिति',
+    viewAll: 'सभी देखें',
+  },
+};
 
 const RANGE_DATA: Record<
   DateRangeKey,
@@ -30,86 +70,38 @@ const RANGE_DATA: Record<
   }
 > = {
   today: {
-    sales: 68420,
-    monthly: 1845900,
-    profit: 482350,
-    cash: 19200,
-    upi: 31820,
-    credit: 17400,
-    todayPurch: 42150,
-    monthPurch: 1218400,
-    billsLabel: '+14.2% vs yesterday · 29 bills',
-    periodLabel: 'Today',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: '0 bills', periodLabel: 'Today',
   },
   yesterday: {
-    sales: 59910,
-    monthly: 1845900,
-    profit: 464200,
-    cash: 16500,
-    upi: 28410,
-    credit: 15000,
-    todayPurch: 28400,
-    monthPurch: 1218400,
-    billsLabel: '25 GST bills closed',
-    periodLabel: 'Yesterday',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: '0 bills', periodLabel: 'Yesterday',
   },
   week: {
-    sales: 412800,
-    monthly: 1845900,
-    profit: 108400,
-    cash: 114200,
-    upi: 192600,
-    credit: 106000,
-    todayPurch: 264000,
-    monthPurch: 1218400,
-    billsLabel: '148 bills this week',
-    periodLabel: 'This Week',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: '0 bills this week', periodLabel: 'This Week',
   },
   month: {
-    sales: 1845900,
-    monthly: 1845900,
-    profit: 482350,
-    cash: 518400,
-    upi: 858300,
-    credit: 469200,
-    todayPurch: 1218400,
-    monthPurch: 1218400,
-    billsLabel: '612 GST invoices',
-    periodLabel: 'This Month',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: '0 invoices', periodLabel: 'This Month',
   },
   year: {
-    sales: 21480000,
-    monthly: 1845900,
-    profit: 5628000,
-    cash: 5840000,
-    upi: 9820000,
-    credit: 5820000,
-    todayPurch: 14260000,
-    monthPurch: 14260000,
-    billsLabel: '7,412 invoices FY 2026',
-    periodLabel: 'This Year',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: '0 invoices FY', periodLabel: 'This Year',
   },
   custom: {
-    sales: 1492300,
-    monthly: 1845900,
-    profit: 389500,
-    cash: 412000,
-    upi: 694300,
-    credit: 386000,
-    todayPurch: 984200,
-    monthPurch: 1218400,
-    billsLabel: 'Selected custom window',
-    periodLabel: 'Custom',
+    sales: 0, monthly: 0, profit: 0, cash: 0, upi: 0, credit: 0,
+    todayPurch: 0, monthPurch: 0, billsLabel: 'Selected custom window', periodLabel: 'Custom',
   },
 };
 
 const TREND_MONTHS = [
-  { month: 'Jul', sales: 12.2, purch: 8.8, profit: 3.1 },
-  { month: 'Aug', sales: 13.4, purch: 9.8, profit: 3.5 },
-  { month: 'Sep', sales: 12.8, purch: 10.2, profit: 3.3 },
-  { month: 'Oct', sales: 14.5, purch: 11.2, profit: 4.1 },
-  { month: 'Nov', sales: 15.2, purch: 10.6, profit: 4.4 },
-  { month: 'Dec', sales: 16.0, purch: 11.4, profit: 4.8 },
+  { month: 'Jul', sales: 0, purch: 0, profit: 0 },
+  { month: 'Aug', sales: 0, purch: 0, profit: 0 },
+  { month: 'Sep', sales: 0, purch: 0, profit: 0 },
+  { month: 'Oct', sales: 0, purch: 0, profit: 0 },
+  { month: 'Nov', sales: 0, purch: 0, profit: 0 },
+  { month: 'Dec', sales: 0, purch: 0, profit: 0 },
 ];
 
 export const ControlCentre: React.FC = () => {
@@ -134,9 +126,8 @@ export const ControlCentre: React.FC = () => {
   const [customTo, setCustomTo] = useState('2026-12-25');
   const [trendMode, setTrendMode] = useState<'pvs' | 'rev' | 'prof'>('pvs');
 
-  // Extra sales added live beyond seed invoices
   const liveExtraSales = useMemo(() => {
-    const newInvs = invoices.filter((i) => i.id !== 'INV-2026-1854' && i.id !== 'INV-2026-0841' && i.status !== 'Returned');
+    const newInvs = invoices.filter((i) => i.status !== 'Returned');
     return {
       total: newInvs.reduce((acc, i) => acc + i.grandTotal, 0),
       cash: newInvs.filter((i) => i.paymentMode === 'Cash').reduce((acc, i) => acc + i.amountPaid, 0),
@@ -153,7 +144,7 @@ export const ControlCentre: React.FC = () => {
   const displayCredit = activeData.credit + liveExtraSales.credit;
 
   const customerReceivables = useMemo(
-    () => 230300 + customers.reduce((acc, c) => acc + c.due, 0),
+    () => customers.reduce((acc, c) => acc + c.due, 0),
     [customers]
   );
   const supplierPayables = useMemo(
@@ -161,20 +152,31 @@ export const ControlCentre: React.FC = () => {
     [suppliers]
   );
   const lowStockCount = useMemo(
-    () => 16 + products.filter((p) => p.stock > 0 && p.stock < p.minStock).length,
+    () => products.filter((p) => p.stock > 0 && p.stock < p.minStock).length,
     [products]
   );
   const outOfStockCount = useMemo(
-    () => 4 + products.filter((p) => p.stock === 0).length,
+    () => products.filter((p) => p.stock === 0).length,
     [products]
   );
 
+  const todayLabel = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+  const currentMonthLabel = new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
   const todayPettyExpenses = useMemo(
     () =>
       expenses
-        .filter((e) => e.date === '25 Dec' && e.paymentSource === 'Petty Cash')
+        .filter((e) => e.date === todayLabel && e.paymentSource === 'Petty Cash')
         .reduce((acc, e) => acc + e.amount, 0),
-    [expenses]
+    [expenses, todayLabel]
+  );
+
+  const totalInventoryValue = useMemo(
+    () => products.reduce((acc, p) => acc + p.stock * p.purchase, 0),
+    [products]
+  );
+  const totalInventoryUnits = useMemo(
+    () => products.reduce((acc, p) => acc + p.stock, 0),
+    [products]
   );
 
   const topProducts = useMemo(
@@ -186,6 +188,9 @@ export const ControlCentre: React.FC = () => {
     () => approvals.filter((a) => a.status === 'Pending').slice(0, 4),
     [approvals]
   );
+
+  const { lang } = useLanguage();
+  const t = L[lang];
 
   const handleExportSummary = () => {
     downloadCSV(
@@ -235,7 +240,7 @@ export const ControlCentre: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">
-              Owner's Control Centre
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               Real-time stock, GST billing &amp; rupee accountability · Peenya / Bengaluru Shop
@@ -337,7 +342,7 @@ export const ControlCentre: React.FC = () => {
             <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-                  {dateRange === 'today' ? "Today's Sales" : `${activeData.periodLabel} Sales`}
+                  {dateRange === 'today' ? t.todaysRevenue : `${activeData.periodLabel} Sales`}
                 </h2>
                 <ScanBarcode className="w-[18px] h-[18px] text-light-primary" />
               </div>
@@ -365,7 +370,7 @@ export const ControlCentre: React.FC = () => {
                   {formatINR(activeData.monthly + liveExtraSales.total)}
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                  Dec 2026 · {612 + liveExtraSales.count} GST invoices
+                  {currentMonthLabel} · {liveExtraSales.count} GST invoices
                 </p>
               </div>
             </article>
@@ -396,10 +401,10 @@ export const ControlCentre: React.FC = () => {
               </div>
               <div>
                 <p className="font-headline text-headline-lg text-light-on-surface tabular-nums">
-                  ₹48,92,600
+                  {formatINR(totalInventoryValue)}
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                  3,842 SKUs · 46,180 units
+                  {products.length} SKUs · {totalInventoryUnits.toLocaleString('en-IN')} units
                 </p>
               </div>
             </article>
@@ -498,7 +503,7 @@ export const ControlCentre: React.FC = () => {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-light-primary" />
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Pending Owner Approvals
+                  {t.pendingApprovals}
                 </h2>
               </div>
               <button
@@ -909,7 +914,7 @@ export const ControlCentre: React.FC = () => {
                   Stock valuation across SPC pneumatic lines
                 </p>
               </div>
-              <span className="font-mono text-mono-sm text-light-primary tabular-nums">₹48,92,600</span>
+              <span className="font-mono text-mono-sm text-light-primary tabular-nums">{formatINR(totalInventoryValue)}</span>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -936,7 +941,7 @@ export const ControlCentre: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Employee-wise Sales &amp; Activity
+                  {t.staffActivity}
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                   Every bill, discount &amp; cash entry linked to staff login
@@ -987,7 +992,7 @@ export const ControlCentre: React.FC = () => {
             <div className="p-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
               <div>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Top Selling Products
+                  {t.topProducts}
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                   Ranked by revenue &amp; gross profit contribution

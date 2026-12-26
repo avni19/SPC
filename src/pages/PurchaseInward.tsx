@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Paperclip, PackageCheck, Plus, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
 import { formatINR } from '../utils/format';
 
 interface GrnLine {
@@ -13,6 +14,159 @@ interface GrnLine {
   gst: number;
   unit: string;
 }
+
+const L = {
+  en: {
+    title: 'Purchase & Inward',
+    subtitle: 'Stock only increases on confirmed GRN, not on creating a PO',
+    tabGrn: 'Goods Receipt (GRN)',
+    tabPo: 'Open POs',
+    tabReturns: 'Supplier Returns',
+    confirmGrn: 'Confirm Receipt & Add Stock',
+    newPo: 'New PO',
+    newReturn: 'New Return',
+    cancel: 'Cancel',
+    savePo: 'Save PO',
+    saveReturn: 'Issue Debit Note',
+    newGrn: 'New Goods Receipt',
+    linkedPo: 'Linked to purchase order',
+    draft: 'Draft · Stock not yet added',
+    supplier: 'Supplier',
+    supplierInvoice: 'Supplier Invoice #',
+    poRef: 'PO Reference',
+    invoiceDate: 'Invoice Date',
+    receiptDate: 'Receipt Date',
+    receivedBy: 'Received By',
+    receivedQtyTitle: 'Received Quantities & Inspection',
+    receivedQtyDesc: 'Partial receipts supported — only sellable received qty goes to stock',
+    lineItems: 'line items',
+    productSku: 'Product / SKU',
+    ordered: 'Ordered',
+    received: 'Received',
+    damaged: 'Damaged',
+    costPerUnit: 'Cost per Unit (₹)',
+    lineTotal: 'Line Total (₹)',
+    partial: 'Partial receipt',
+    recentInwardTitle: 'Recent Goods Inward Ledger',
+    auditLock: 'Audit Lock',
+    receivedByLabel: 'received by',
+    confirmed: 'Confirmed · Stock Added',
+    supplierSummary: 'Supplier Summary',
+    supplierGstin: 'Supplier GSTIN',
+    currentDue: 'Current Outstanding Due',
+    valuationTitle: 'Inward Valuation & Payment',
+    taxablePurchase: 'Taxable Purchase Value',
+    inputGst: 'Input GST',
+    freight: 'Freight / Transport (₹)',
+    totalInvoice: 'Total Invoice Value',
+    paymentStatus: 'Payment Status',
+    pendingCredit: 'Pending (Credit)',
+    partialPaid: 'Partial Payment',
+    paid: 'Paid',
+    paymentMethod: 'Method',
+    attached: 'attached',
+    view: 'View',
+    openPoTitle: 'Open Purchase Orders',
+    openPoDesc: 'POs are non-stock commitments until goods are physically received and confirmed',
+    poNumber: 'PO Number',
+    expectedDate: 'Expected Date',
+    poValue: 'PO Value',
+    status: 'Status',
+    action: 'Action',
+    receiveGoods: 'Receive Goods',
+    done: 'Done',
+    returnsTitle: 'Supplier Returns & Transit Damage',
+    returnsDesc: 'Creates a debit note against supplier payable and logs an audit entry',
+    loggedBy: 'logged by',
+    debit: 'Debit',
+    createPoModal: 'Create Purchase Order',
+    product: 'Product',
+    orderQty: 'Order Quantity',
+    expectedDateLabel: 'Expected Date',
+    returnModal: 'Log Supplier Debit Note',
+    returnQty: 'Return Quantity',
+    debitAmount: 'Debit Amount (₹)',
+    reason: 'Reason',
+    toastPoLoaded: 'loaded into GRN form',
+    toastMinQty: 'Enter at least 1 received quantity before confirming',
+    toastPdfPreview: 'Supplier invoice PDF preview opened',
+  },
+  hi: {
+    title: 'खरीद और माल आवक',
+    subtitle: 'स्टॉक केवल पुष्टि की गई माल प्राप्ति (GRN) पर बढ़ता है, PO बनाने पर नहीं',
+    tabGrn: 'माल प्राप्ति (GRN)',
+    tabPo: 'खुले PO',
+    tabReturns: 'वापसी और क्षतिग्रस्त',
+    confirmGrn: 'प्राप्ति पुष्टि करें और स्टॉक जोड़ें',
+    newPo: 'PO बनाएं',
+    newReturn: 'आपूर्तिकर्ता वापसी दर्ज करें',
+    cancel: 'रद्द करें',
+    savePo: 'PO सहेजें',
+    saveReturn: 'डेबिट नोट जारी करें',
+    newGrn: 'नई माल प्राप्ति',
+    linkedPo: 'खरीद आदेश से जुड़ा',
+    draft: 'ड्राफ्ट · स्टॉक अभी नहीं जोड़ा',
+    supplier: 'आपूर्तिकर्ता',
+    supplierInvoice: 'आपूर्तिकर्ता इनवॉइस #',
+    poRef: 'PO संदर्भ',
+    invoiceDate: 'इनवॉइस तारीख',
+    receiptDate: 'माल प्राप्ति तारीख',
+    receivedBy: 'कर्मचारी द्वारा प्राप्त',
+    receivedQtyTitle: 'प्राप्त मात्राएं और निरीक्षण',
+    receivedQtyDesc: 'आंशिक प्राप्तियां समर्थित हैं — केवल बिक्री योग्य प्राप्त मात्रा स्टॉक में जाती है',
+    lineItems: 'लाइन आइटम',
+    productSku: 'उत्पाद / SKU',
+    ordered: 'ऑर्डर',
+    received: 'प्राप्त',
+    damaged: 'क्षतिग्रस्त',
+    costPerUnit: 'प्रति इकाई लागत (₹)',
+    lineTotal: 'लाइन कुल (₹)',
+    partial: 'आंशिक प्राप्ति',
+    recentInwardTitle: 'हाल की माल आवक खाता',
+    auditLock: 'ऑडिट लॉक',
+    receivedByLabel: 'द्वारा प्राप्त',
+    confirmed: 'पुष्टि हुई · स्टॉक जोड़ा',
+    supplierSummary: 'आपूर्तिकर्ता सारांश',
+    supplierGstin: 'आपूर्तिकर्ता GSTIN',
+    currentDue: 'मौजूदा देय राशि',
+    valuationTitle: 'आवक मूल्यांकन और भुगतान',
+    taxablePurchase: 'कर योग्य खरीद मूल्य',
+    inputGst: 'इनपुट GST',
+    freight: 'माल भाड़ा / परिवहन (₹)',
+    totalInvoice: 'कुल इनवॉइस मूल्य',
+    paymentStatus: 'भुगतान स्थिति',
+    pendingCredit: 'बाकी (क्रेडिट)',
+    partialPaid: 'आंशिक भुगतान',
+    paid: 'पूरा भुगतान',
+    paymentMethod: 'विधि',
+    attached: 'संलग्न',
+    view: 'देखें',
+    openPoTitle: 'खुले खरीद आदेश',
+    openPoDesc: 'PO गैर-स्टॉक प्रतिबद्धताएं हैं जब तक माल शारीरिक रूप से प्राप्त और पुष्टि नहीं हो जाता',
+    poNumber: 'PO नंबर',
+    expectedDate: 'अपेक्षित तारीख',
+    poValue: 'PO मूल्य',
+    status: 'स्थिति',
+    action: 'कार्रवाई',
+    receiveGoods: 'माल प्राप्त करें',
+    done: 'पूर्ण',
+    returnsTitle: 'आपूर्तिकर्ता वापसी और पारगमन में क्षतिग्रस्त',
+    returnsDesc: 'आपूर्तिकर्ता देय के विरुद्ध डेबिट नोट बनाता है और ऑडिट प्रविष्टि दर्ज करता है',
+    loggedBy: 'द्वारा दर्ज',
+    debit: 'डेबिट',
+    createPoModal: 'खरीद आदेश बनाएं',
+    product: 'उत्पाद',
+    orderQty: 'ऑर्डर मात्रा',
+    expectedDateLabel: 'अपेक्षित तारीख',
+    returnModal: 'आपूर्तिकर्ता डेबिट नोट दर्ज करें',
+    returnQty: 'वापसी मात्रा',
+    debitAmount: 'डेबिट राशि (₹)',
+    reason: 'कारण',
+    toastPoLoaded: 'माल प्राप्ति फॉर्म में लोड किया',
+    toastMinQty: 'पुष्टि करने से पहले कम से कम 1 प्राप्त मात्रा दर्ज करें',
+    toastPdfPreview: 'आपूर्तिकर्ता इनवॉइस PDF पूर्वावलोकन खुला',
+  },
+};
 
 export const PurchaseInward: React.FC = () => {
   const {
@@ -28,23 +182,22 @@ export const PurchaseInward: React.FC = () => {
     selectedPoForGrn,
     setSelectedPoForGrn,
     showToast,
+    currentUser,
   } = useStore();
 
   const [activeTab, setActiveTab] = useState<'grn' | 'po' | 'returns'>('grn');
   const [supplierId, setSupplierId] = useState(suppliers[0]?.id ?? 'SUP-01');
-  const [supplierInvoiceNo, setSupplierInvoiceNo] = useState('JAN/BLR/26-8841');
-  const [poRef, setPoRef] = useState(selectedPoForGrn || 'PO-2026-0412');
-  const [invoiceDate, setInvoiceDate] = useState('2026-12-24');
-  const [receiptDate, setReceiptDate] = useState('2026-12-25');
-  const [freight, setFreight] = useState(850);
+  const [supplierInvoiceNo, setSupplierInvoiceNo] = useState('');
+  const [poRef, setPoRef] = useState(selectedPoForGrn || '');
+  const today = new Date().toISOString().slice(0, 10);
+  const [invoiceDate, setInvoiceDate] = useState(today);
+  const [receiptDate, setReceiptDate] = useState(today);
+  const [freight, setFreight] = useState(0);
   const [paymentStatus, setPaymentStatus] = useState<'Pending Credit' | 'Partial' | 'Paid'>('Pending Credit');
   const [paymentMethod, setPaymentMethod] = useState<'Bank NEFT' | 'UPI' | 'Cash'>('Bank NEFT');
 
-  const [grnLines, setGrnLines] = useState<GrnLine[]>([
-    { productId: 'SPC-PU-008', name: 'Pneumatic PU Hose (8mm)', ordered: 200, received: 180, damaged: 5, cost: 54, gst: 18, unit: 'm' },
-    { productId: 'SPC-FR-019', name: 'FRL Filter Regulator Lubricator 1/2"', ordered: 15, received: 15, damaged: 0, cost: 1420, gst: 18, unit: 'set' },
-    { productId: 'SPC-SV-027', name: '5/2 Solenoid Valve 24V DC', ordered: 25, received: 20, damaged: 0, cost: 1150, gst: 18, unit: 'pcs' },
-  ]);
+  const [grnLines, setGrnLines] = useState<GrnLine[]>([]);
+  const [isConfirming, setIsConfirming] = useState(false);
 
   const [showPoModal, setShowPoModal] = useState(false);
   const [newPoSupId, setNewPoSupId] = useState(suppliers[0]?.id ?? 'SUP-01');
@@ -56,8 +209,11 @@ export const PurchaseInward: React.FC = () => {
   const [retSupName, setRetSupName] = useState(suppliers[0]?.name ?? '');
   const [retProdName, setRetProdName] = useState(products[0]?.name ?? '');
   const [retQty, setRetQty] = useState(2);
-  const [retReason, setRetReason] = useState('Transit damage detected at inspection');
-  const [retAmt, setRetAmt] = useState(4900);
+  const [retReason, setRetReason] = useState('');
+  const [retAmt, setRetAmt] = useState(0);
+
+  const { lang } = useLanguage();
+  const t = L[lang];
 
   const supplier = suppliers.find((s) => s.id === supplierId) ?? suppliers[0];
 
@@ -102,26 +258,28 @@ export const PurchaseInward: React.FC = () => {
       }))
     );
     setActiveTab('grn');
-    showToast(`Loaded ${po.id} into Goods Receipt form`);
+    showToast(`${po.id} ${t.toastPoLoaded}`);
   };
 
   const handleConfirmGrn = () => {
+    if (isConfirming) return;
     const totalRecv = grnLines.reduce((acc, l) => acc + l.received, 0);
     if (totalRecv <= 0) {
-      showToast('Enter at least 1 received quantity before confirming', 'warning');
+      showToast(t.toastMinQty, 'warning');
       return;
     }
+    setIsConfirming(true);
     confirmGRN({
       poRef,
       supplierId,
       supplierInvoiceNo,
       invoiceDate,
       receiptDate,
-      receivedBy: 'Ramesh Kumar',
+      receivedBy: currentUser?.name ?? '',
       freight,
       paymentStatus,
       paymentMethod,
-      attachmentName: 'JAN_INV_8841.pdf',
+      attachmentName: '',
       lines: grnLines.map((l) => ({
         productId: l.productId,
         ordered: l.ordered,
@@ -131,6 +289,7 @@ export const PurchaseInward: React.FC = () => {
         gst: l.gst,
       })),
     });
+    setIsConfirming(false);
   };
 
   const openPoCount = purchaseOrders.filter((p) => p.status !== 'Received').length;
@@ -142,10 +301,10 @@ export const PurchaseInward: React.FC = () => {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">
-              Purchase &amp; Stock Inward
+              {t.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Stock increases only on Confirmed Goods Receipt (GRN), never on PO creation
+              {t.subtitle}
             </p>
           </div>
 
@@ -156,10 +315,10 @@ export const PurchaseInward: React.FC = () => {
           >
             {(
               [
-                ['grn', 'Goods Receipt (GRN)'],
-                ['po', `Open POs (${openPoCount})`],
-                ['returns', 'Returns & Damaged'],
-              ] as const
+                ['grn', t.tabGrn],
+                ['po', `${t.tabPo} (${openPoCount})`],
+                ['returns', t.tabReturns],
+              ] as ['grn' | 'po' | 'returns', string][]
             ).map(([key, label]) => (
               <button
                 key={key}
@@ -189,20 +348,20 @@ export const PurchaseInward: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
                   <div>
                     <h2 className="font-headline text-headline-md text-light-on-surface">
-                      New Goods Receipt · <span className="font-mono text-light-primary">{currentGrnLabel}</span>
+                      {t.newGrn} · <span className="font-mono text-light-primary">{currentGrnLabel}</span>
                     </h2>
                     <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Linked to Purchase Order <span className="font-mono">{poRef}</span>
+                      {t.linkedPo} <span className="font-mono">{poRef}</span>
                     </p>
                   </div>
                   <span className="font-body text-label-sm text-warning">
-                    Draft · Stock Not Added Yet
+                    {t.draft}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-body-sm">
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Supplier</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.supplier}</span>
                     <select
                       value={supplierId}
                       onChange={(e) => setSupplierId(e.target.value)}
@@ -216,7 +375,7 @@ export const PurchaseInward: React.FC = () => {
                     </select>
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Supplier Invoice #</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.supplierInvoice}</span>
                     <input
                       type="text"
                       value={supplierInvoiceNo}
@@ -225,7 +384,7 @@ export const PurchaseInward: React.FC = () => {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">PO Reference</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.poRef}</span>
                     <input
                       type="text"
                       value={poRef}
@@ -234,7 +393,7 @@ export const PurchaseInward: React.FC = () => {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Invoice Date</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.invoiceDate}</span>
                     <input
                       type="date"
                       value={invoiceDate}
@@ -243,7 +402,7 @@ export const PurchaseInward: React.FC = () => {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Goods Receipt Date</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.receiptDate}</span>
                     <input
                       type="date"
                       value={receiptDate}
@@ -252,10 +411,10 @@ export const PurchaseInward: React.FC = () => {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Received By Employee</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.receivedBy}</span>
                     <input
                       type="text"
-                      value="Ramesh Kumar (Manager)"
+                      value={currentUser?.name ?? ''}
                       readOnly
                       className="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-light-on-surface-variant"
                     />
@@ -268,14 +427,14 @@ export const PurchaseInward: React.FC = () => {
                 <div className="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="font-headline text-headline-md text-light-on-surface">
-                      Received Quantities &amp; Inspection
+                      {t.receivedQtyTitle}
                     </h2>
                     <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Supports partial receipts — only saleable Received Qty enters stock
+                      {t.receivedQtyDesc}
                     </p>
                   </div>
                   <span className="font-mono text-mono-sm text-light-primary">
-                    {grnLines.length} Line Items
+                    {grnLines.length} {t.lineItems}
                   </span>
                 </div>
 
@@ -283,13 +442,13 @@ export const PurchaseInward: React.FC = () => {
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                       <tr>
-                        <th className="px-4 py-2.5 text-label-sm uppercase">Product / SKU</th>
-                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">Ordered</th>
-                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">Received</th>
-                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">Damaged</th>
-                        <th className="px-3 py-2.5 text-label-sm uppercase text-right">Unit Cost (₹)</th>
+                        <th className="px-4 py-2.5 text-label-sm uppercase">{t.productSku}</th>
+                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">{t.ordered}</th>
+                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">{t.received}</th>
+                        <th className="px-3 py-2.5 text-label-sm uppercase text-center">{t.damaged}</th>
+                        <th className="px-3 py-2.5 text-label-sm uppercase text-right">{t.costPerUnit}</th>
                         <th className="px-3 py-2.5 text-label-sm uppercase text-right">GST</th>
-                        <th className="px-4 py-2.5 text-label-sm uppercase text-right">Line Total (₹)</th>
+                        <th className="px-4 py-2.5 text-label-sm uppercase text-right">{t.lineTotal}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-light-outline-variant text-body-sm">
@@ -302,7 +461,7 @@ export const PurchaseInward: React.FC = () => {
                             <td className="px-4 py-3">
                               <p className="font-body text-title-md text-light-on-surface">{item.name}</p>
                               <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                                {item.productId} {partial ? '· Partial Receipt' : ''}
+                              {item.productId} {partial ? `· ${t.partial}` : ''}
                               </p>
                             </td>
                             <td className="px-3 py-3 text-center font-mono tabular-nums whitespace-nowrap">
@@ -349,9 +508,9 @@ export const PurchaseInward: React.FC = () => {
               <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
                 <div className="p-4 border-b border-light-outline-variant flex items-center justify-between">
                   <h2 className="font-headline text-headline-md text-light-on-surface">
-                    Recent Stock Inward Ledger
+                    {t.recentInwardTitle}
                   </h2>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant">Audit Locked</span>
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant">{t.auditLock}</span>
                 </div>
                 <div className="divide-y divide-light-outline-variant text-body-sm">
                   {grns.map((rec) => (
@@ -364,14 +523,14 @@ export const PurchaseInward: React.FC = () => {
                           {rec.id} · {rec.supplierName}
                         </p>
                         <p className="text-body-sm text-light-on-surface-variant">
-                          Received by {rec.receivedBy} · {rec.summary}
+                          {rec.receivedBy} {t.receivedByLabel} · {rec.summary}
                         </p>
                       </div>
                       <div className="text-right">
                         <p className="font-mono text-mono-md text-light-on-surface tabular-nums">
                           {formatINR(rec.grandTotal)}
                         </p>
-                        <span className="text-label-sm text-success">Confirmed · Stock Added</span>
+                        <span className="text-label-sm text-success">{t.confirmed}</span>
                       </div>
                     </div>
                   ))}
@@ -382,17 +541,17 @@ export const PurchaseInward: React.FC = () => {
             {/* RIGHT 4 COLS */}
             <aside className="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20">
               <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-2 text-body-sm">
-                <h2 className="font-headline text-headline-md text-light-on-surface">Supplier Summary</h2>
+                <h2 className="font-headline text-headline-md text-light-on-surface">{t.supplierSummary}</h2>
                 {supplier && (
                   <div className="bg-light-surface-container-low rounded-sm p-3 flex flex-col gap-1.5">
                     <div className="flex justify-between gap-2">
-                      <span className="text-light-on-surface-variant">Supplier GSTIN</span>
+                      <span className="text-light-on-surface-variant">{t.supplierGstin}</span>
                       <span className="font-mono text-mono-sm text-light-on-surface">
                         {supplier.gstin}
                       </span>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <span className="text-light-on-surface-variant">Existing Payable</span>
+                      <span className="text-light-on-surface-variant">{t.currentDue}</span>
                       <span className="font-mono text-mono-sm text-warning tabular-nums">
                         {formatINR(supplier.due)}
                       </span>
@@ -403,23 +562,23 @@ export const PurchaseInward: React.FC = () => {
 
               <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-4">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Inward Valuation &amp; Payment
+                  {t.valuationTitle}
                 </h2>
 
                 <div className="flex flex-col gap-2 text-body-sm">
                   <div className="flex justify-between">
-                    <span className="text-light-on-surface-variant">Taxable Purchase Value</span>
+                    <span className="text-light-on-surface-variant">{t.taxablePurchase}</span>
                     <span className="font-mono text-mono-md tabular-nums">
                       {formatINR(totals.taxable)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-light-on-surface-variant">Input GST (18%)</span>
+                    <span className="text-light-on-surface-variant">{t.inputGst} (18%)</span>
                     <span className="font-mono text-mono-md tabular-nums">{formatINR(totals.gst)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <label htmlFor="freight-cost" className="text-light-on-surface-variant">
-                      Freight / Transport (₹)
+                      {t.freight}
                     </label>
                     <input
                       id="freight-cost"
@@ -432,7 +591,7 @@ export const PurchaseInward: React.FC = () => {
                   </div>
                   <div className="flex justify-between pt-2.5 border-t border-light-outline-variant items-baseline">
                     <span className="font-headline text-title-md text-light-on-surface">
-                      Total Invoice Value
+                      {t.totalInvoice}
                     </span>
                     <span className="font-headline text-headline-lg text-light-primary tabular-nums">
                       {formatINR(totals.grand)}
@@ -442,7 +601,7 @@ export const PurchaseInward: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2 text-body-sm">
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Payment Status</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.paymentStatus}</span>
                     <select
                       value={paymentStatus}
                       onChange={(e) =>
@@ -450,13 +609,13 @@ export const PurchaseInward: React.FC = () => {
                       }
                       className="w-full rounded-sm border border-light-outline-variant bg-light-surface px-2.5 py-2"
                     >
-                      <option value="Pending Credit">Pending (Credit)</option>
-                      <option value="Partial">Partial Paid</option>
-                      <option value="Paid">Fully Paid</option>
+                      <option value="Pending Credit">{t.pendingCredit}</option>
+                      <option value="Partial">{t.partialPaid}</option>
+                      <option value="Paid">{t.paid}</option>
                     </select>
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-label-sm text-light-on-surface-variant">Method</span>
+                    <span className="text-label-sm text-light-on-surface-variant">{t.paymentMethod}</span>
                     <select
                       value={paymentMethod}
                       onChange={(e) =>
@@ -475,25 +634,26 @@ export const PurchaseInward: React.FC = () => {
                   <div className="flex items-center gap-2 min-w-0">
                     <Paperclip className="w-4 h-4 text-light-primary shrink-0" />
                     <span className="text-body-sm text-light-on-surface-variant truncate">
-                      JAN_INV_8841.pdf attached
+                      {supplierInvoiceNo ? `${supplierInvoiceNo}.pdf ${t.attached}` : t.attached}
                     </span>
                   </div>
                   <button
                     type="button"
-                    onClick={() => showToast('Supplier Invoice PDF preview opened')}
+                    onClick={() => showToast(t.toastPdfPreview)}
                     className="text-label-sm text-light-primary shrink-0 hover:underline"
                   >
-                    View
+                    {t.view}
                   </button>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleConfirmGrn}
-                  className="w-full py-3 px-4 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors flex items-center justify-center gap-2"
+                  disabled={isConfirming}
+                  className="w-full py-3 px-4 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <PackageCheck className="w-5 h-5" />
-                  <span>Confirm Receipt &amp; Add Stock</span>
+                  <span>{t.confirmGrn}</span>
                 </button>
               </section>
             </aside>
@@ -506,10 +666,10 @@ export const PurchaseInward: React.FC = () => {
             <div className="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Open Purchase Orders
+                  {t.openPoTitle}
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  POs are non-stock commitments until goods are physically received and confirmed
+                  {t.openPoDesc}
                 </p>
               </div>
               <button
@@ -518,19 +678,19 @@ export const PurchaseInward: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
                 <Plus className="w-4 h-4" />
-                <span>Create PO</span>
+                <span>{t.newPo}</span>
               </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead className="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
                   <tr>
-                    <th className="px-4 py-3 text-label-sm uppercase">PO Number</th>
-                    <th className="px-4 py-3 text-label-sm uppercase">Supplier</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">Expected Date</th>
-                    <th className="px-3 py-3 text-label-sm uppercase text-right">PO Value</th>
-                    <th className="px-3 py-3 text-label-sm uppercase">Status</th>
-                    <th className="px-4 py-3 text-label-sm uppercase text-right">Action</th>
+                    <th className="px-4 py-3 text-label-sm uppercase">{t.poNumber}</th>
+                    <th className="px-4 py-3 text-label-sm uppercase">{t.supplier}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.expectedDate}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase text-right">{t.poValue}</th>
+                    <th className="px-3 py-3 text-label-sm uppercase">{t.status}</th>
+                    <th className="px-4 py-3 text-label-sm uppercase text-right">{t.action}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-light-outline-variant text-body-sm">
@@ -560,10 +720,10 @@ export const PurchaseInward: React.FC = () => {
                             onClick={() => loadPoIntoGrn(po.id)}
                             className="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
                           >
-                            Receive Goods
+                            {t.receiveGoods}
                           </button>
                         ) : (
-                          <span className="text-body-sm text-light-on-surface-variant">Completed</span>
+                          <span className="text-body-sm text-light-on-surface-variant">{t.done}</span>
                         )}
                       </td>
                     </tr>
@@ -580,10 +740,10 @@ export const PurchaseInward: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
               <div>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Supplier Returns &amp; Damaged-in-Transit
+                  {t.returnsTitle}
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Creates debit note against supplier payable and records audit entry
+                  {t.returnsDesc}
                 </p>
               </div>
               <button
@@ -591,7 +751,7 @@ export const PurchaseInward: React.FC = () => {
                 onClick={() => setShowReturnModal(true)}
                 className="px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
-                Log Supplier Return
+                {t.newReturn}
               </button>
             </div>
             <div className="divide-y divide-light-outline-variant text-body-sm">
@@ -602,11 +762,11 @@ export const PurchaseInward: React.FC = () => {
                       {ret.id} · {ret.supplierName}
                     </p>
                     <p className="text-body-sm text-light-on-surface-variant">
-                      {ret.qty} {ret.unit} {ret.productName} · {ret.reason} · Logged by {ret.loggedBy}
+                      {ret.qty} {ret.unit} {ret.productName} · {ret.reason} · {ret.loggedBy} {t.loggedBy}
                     </p>
                   </div>
                   <span className="font-mono text-mono-sm font-semibold text-light-error tabular-nums">
-                    −{formatINR(ret.debitAmount)} Debit
+                    −{formatINR(ret.debitAmount)} {t.debit}
                   </span>
                 </div>
               ))}
@@ -621,7 +781,7 @@ export const PurchaseInward: React.FC = () => {
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-6 flex flex-col gap-4 shadow-xl">
             <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
               <h3 className="font-headline text-headline-md text-light-on-surface">
-                Create Purchase Order
+                {t.createPoModal}
               </h3>
               <button
                 type="button"
@@ -633,7 +793,7 @@ export const PurchaseInward: React.FC = () => {
             </div>
             <div className="flex flex-col gap-3 text-body-sm">
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Supplier</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.supplier}</span>
                 <select
                   value={newPoSupId}
                   onChange={(e) => setNewPoSupId(e.target.value)}
@@ -645,7 +805,7 @@ export const PurchaseInward: React.FC = () => {
                 </select>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Product</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.product}</span>
                 <select
                   value={newPoProdId}
                   onChange={(e) => setNewPoProdId(e.target.value)}
@@ -658,7 +818,7 @@ export const PurchaseInward: React.FC = () => {
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Order Qty</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.orderQty}</span>
                   <input
                     type="number"
                     min="1"
@@ -668,7 +828,7 @@ export const PurchaseInward: React.FC = () => {
                   />
                 </label>
                 <label className="flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Expected Date</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.expectedDateLabel}</span>
                   <input
                     type="text"
                     value={newPoDate}
@@ -684,7 +844,7 @@ export const PurchaseInward: React.FC = () => {
                 onClick={() => setShowPoModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"
@@ -711,7 +871,7 @@ export const PurchaseInward: React.FC = () => {
                 }}
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
-                Save PO
+                {t.savePo}
               </button>
             </div>
           </div>
@@ -724,7 +884,7 @@ export const PurchaseInward: React.FC = () => {
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-6 flex flex-col gap-4 shadow-xl">
             <div className="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
               <h3 className="font-headline text-headline-md text-light-on-surface">
-                Log Supplier Debit Note
+                {t.returnModal}
               </h3>
               <button
                 type="button"
@@ -736,7 +896,7 @@ export const PurchaseInward: React.FC = () => {
             </div>
             <div className="flex flex-col gap-3 text-body-sm">
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Supplier</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.supplier}</span>
                 <select
                   value={retSupName}
                   onChange={(e) => setRetSupName(e.target.value)}
@@ -748,7 +908,7 @@ export const PurchaseInward: React.FC = () => {
                 </select>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Product</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.product}</span>
                 <input
                   type="text"
                   value={retProdName}
@@ -758,7 +918,7 @@ export const PurchaseInward: React.FC = () => {
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Qty Returned</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.returnQty}</span>
                   <input
                     type="number"
                     min="1"
@@ -768,7 +928,7 @@ export const PurchaseInward: React.FC = () => {
                   />
                 </label>
                 <label className="flex flex-col gap-1">
-                  <span className="text-label-sm text-light-on-surface-variant">Debit Amount (₹)</span>
+                  <span className="text-label-sm text-light-on-surface-variant">{t.debitAmount}</span>
                   <input
                     type="number"
                     min="1"
@@ -779,7 +939,7 @@ export const PurchaseInward: React.FC = () => {
                 </label>
               </div>
               <label className="flex flex-col gap-1">
-                <span className="text-label-sm text-light-on-surface-variant">Reason</span>
+                <span className="text-label-sm text-light-on-surface-variant">{t.reason}</span>
                 <input
                   type="text"
                   value={retReason}
@@ -794,7 +954,7 @@ export const PurchaseInward: React.FC = () => {
                 onClick={() => setShowReturnModal(false)}
                 className="px-3.5 py-2 rounded-sm border border-light-outline-variant text-label-sm"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"
@@ -806,13 +966,13 @@ export const PurchaseInward: React.FC = () => {
                     unit: 'pcs',
                     reason: retReason,
                     debitAmount: retAmt,
-                    loggedBy: 'Ramesh Kumar',
+                    loggedBy: currentUser?.name ?? '',
                   });
                   setShowReturnModal(false);
                 }}
                 className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-sm"
               >
-                Issue Debit Note
+                {t.saveReturn}
               </button>
             </div>
           </div>

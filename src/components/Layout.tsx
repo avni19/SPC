@@ -16,12 +16,61 @@ import {
   CheckCircle2,
   AlertTriangle,
   AlertCircle,
+  LogOut,
   RotateCcw,
+  Languages,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/seedData';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
 import { AppRoute } from '../types';
 import { BrandMark } from './BrandMark';
+
+const L = {
+  en: {
+    dashboard: 'Control Centre',
+    salesPos: 'Sales & Billing (POS)',
+    products: 'Product Master',
+    purchases: 'Purchase & Inward',
+    inventory: 'Stock Ledger',
+    customers: 'Customers (B2B/B2C)',
+    suppliers: 'Suppliers',
+    financials: 'Financials & Closing',
+    reports: 'Reports & GST',
+    employees: 'Employees & Roles',
+    audit: 'Audit & Approvals',
+    myDashboard: 'My Dashboard',
+    demoTour: '🎬 Demo Tour',
+    factoryReset: 'Factory Reset',
+    factoryResetConfirm: 'Factory Reset: delete ALL data and start blank?\nThis cannot be undone.',
+    signOut: 'Sign out',
+    closeNav: 'Close navigation',
+    openNav: 'Open navigation',
+    dismiss: 'Dismiss message',
+  },
+  hi: {
+    dashboard: 'कंट्रोल सेंटर',
+    salesPos: 'बिक्री & बिलिंग (POS)',
+    products: 'उत्पाद मास्टर',
+    purchases: 'खरीद & माल आवक',
+    inventory: 'स्टॉक बही',
+    customers: 'ग्राहक (B2B/B2C)',
+    suppliers: 'आपूर्तिकर्ता',
+    financials: 'वित्त & क्लोज़िंग',
+    reports: 'रिपोर्ट & GST',
+    employees: 'कर्मचारी & भूमिकाएं',
+    audit: 'ऑडिट & अनुमोदन',
+    myDashboard: 'मेरा डैशबोर्ड',
+    demoTour: '🎬 डेमो टूर देखें',
+    factoryReset: 'फ़ैक्टरी रीसेट',
+    factoryResetConfirm: 'फ़ैक्टरी रीसेट: सभी डेटा हटाएं?\nयह क्रिया पूर्ववत नहीं की जा सकती।',
+    signOut: 'साइन आउट',
+    closeNav: 'नेविगेशन बंद करें',
+    openNav: 'नेविगेशन खोलें',
+    dismiss: 'संदेश बंद करें',
+  },
+};
+
 
 interface NavItem {
   route: AppRoute;
@@ -41,36 +90,37 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     dismissToast,
     activeOperator,
     setAuditTabTarget,
+    currentUser,
+    logout,
     resetDemoData,
   } = useStore();
+  const { lang, setLang } = useLanguage();
+  const t = L[lang];
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const skuDisplayCount = (COMPANY_INFO.totalCatalogueBaseline + Math.max(0, products.length - 10)).toLocaleString('en-IN');
 
   const navItems: NavItem[] = [
-    { route: 'dashboard', label: 'Control Centre', icon: LayoutDashboard },
-    { route: 'sales-pos', label: 'Sales & Billing (POS)', icon: ScanBarcode },
-    { route: 'products', label: 'Product Master', icon: Package, badgeType: 'sku' },
-    { route: 'purchases', label: 'Purchase & Inward', icon: Truck },
-    { route: 'inventory-ledger', label: 'Stock Ledger', icon: Warehouse },
-    { route: 'customers', label: 'Customers (B2B/B2C)', icon: Users },
-    { route: 'suppliers', label: 'Suppliers', icon: Factory },
-    { route: 'financials', label: 'Financials & Closing', icon: Wallet },
-    { route: 'reports', label: 'Reports & GST', icon: FileSpreadsheet },
-    {
-      route: 'employees',
-      label: 'Employees & Roles',
-      icon: IdCard,
-      onClickExtra: () => setAuditTabTarget('staff'),
-    },
-    {
-      route: 'audit',
-      label: 'Audit & Approvals',
-      icon: ShieldCheck,
-      badgeType: 'approvals',
-      onClickExtra: () => setAuditTabTarget('approvals'),
-    },
+    { route: 'dashboard', label: t.dashboard, icon: LayoutDashboard },
+    { route: 'sales-pos', label: t.salesPos, icon: ScanBarcode },
+    { route: 'products', label: t.products, icon: Package, badgeType: 'sku' },
+    { route: 'purchases', label: t.purchases, icon: Truck },
+    { route: 'inventory-ledger', label: t.inventory, icon: Warehouse },
+    { route: 'customers', label: t.customers, icon: Users },
+    { route: 'suppliers', label: t.suppliers, icon: Factory },
+    { route: 'financials', label: t.financials, icon: Wallet },
+    { route: 'reports', label: t.reports, icon: FileSpreadsheet },
+    { route: 'employees', label: t.employees, icon: IdCard, onClickExtra: () => setAuditTabTarget('staff') },
+    { route: 'audit', label: t.audit, icon: ShieldCheck, badgeType: 'approvals', onClickExtra: () => setAuditTabTarget('approvals') },
   ];
+
+  const isOwner = currentUser?.role === 'owner';
+
+  const visibleNavItems = isOwner
+    ? navItems
+    : navItems.filter(item =>
+        ['sales-pos', 'products', 'inventory-ledger', 'customers', 'purchases'].includes(item.route)
+      );
 
   const handleNav = (item: NavItem) => {
     item.onClickExtra?.();
@@ -123,7 +173,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </button>
             <button
               type="button"
-              aria-label="Close navigation"
+              aria-label={t.closeNav}
               onClick={() => setMobileNavOpen(false)}
               className="lg:hidden p-1.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container"
             >
@@ -131,9 +181,41 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </button>
           </div>
 
+          {/* Staff home button */}
+          {!isOwner && (
+            <button
+              type="button"
+              onClick={() => { setActiveRoute('dashboard'); setMobileNavOpen(false); }}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-sm text-left transition-colors duration-100 ${
+                activeRoute === 'dashboard'
+                  ? 'bg-light-surface-container-low text-light-primary font-semibold text-label-lg'
+                  : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-body-md'
+              }`}
+            >
+              <LayoutDashboard className="w-[18px] h-[18px] shrink-0" />
+              <span>{t.myDashboard}</span>
+            </button>
+          )}
+
+          {/* Demo Tour Button — owner only */}
+          {isOwner && (
+          <button
+            type="button"
+            onClick={() => { setActiveRoute('demo'); setMobileNavOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); }}
+            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-left font-semibold text-label-lg transition-colors duration-100 ${
+              activeRoute === 'demo'
+                ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
+            }`}
+          >
+            <span className="text-lg">🎬</span>
+            <span>{t.demoTour}</span>
+          </button>
+          )}
+
           {/* Primary Navigation */}
           <nav aria-label="Main modules" className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {visibleNavItems.map((item) => {
               const Icon = item.icon;
               const active = isNavActive(item.route);
               return (
@@ -171,7 +253,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </nav>
         </div>
 
-        {/* Owner Session Footer */}
+        {/* Session Footer */}
         <div className="p-4 border-t border-light-outline-variant bg-light-surface-container-low/50 flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">
@@ -186,13 +268,45 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </p>
             </div>
           </div>
+          {isOwner && (
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm(t.factoryResetConfirm)) {
+                  resetDemoData();
+                }
+              }}
+              className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error hover:bg-light-error-container/30 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{t.factoryReset}</span>
+            </button>
+          )}
+          {/* Language Toggle */}
+          <div className="flex items-center justify-center gap-1 p-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest">
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`flex-1 py-1 px-2 rounded-xs text-body-sm font-medium transition-colors ${lang === 'en' ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container'}`}
+            >
+              EN
+            </button>
+            <Languages className="w-3.5 h-3.5 text-light-on-surface-variant shrink-0" />
+            <button
+              type="button"
+              onClick={() => setLang('hi')}
+              className={`flex-1 py-1 px-2 rounded-xs text-body-sm font-medium transition-colors ${lang === 'hi' ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container'}`}
+            >
+              हिं
+            </button>
+          </div>
           <button
             type="button"
-            onClick={resetDemoData}
-            className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors"
+            onClick={logout}
+            className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error hover:bg-light-error-container/30 transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset Demo Data</span>
+            <LogOut className="w-3.5 h-3.5" />
+              <span>{t.signOut}</span>
           </button>
         </div>
       </aside>
@@ -203,7 +317,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="lg:hidden no-print sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 bg-light-surface-container-lowest border-b border-light-outline-variant">
           <button
             type="button"
-            aria-label="Open navigation"
+            aria-label={t.openNav}
             onClick={() => setMobileNavOpen(true)}
             className="p-2 -ml-2 rounded-sm text-light-on-surface hover:bg-light-surface-container-low"
           >
@@ -240,7 +354,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <button
             type="button"
             onClick={dismissToast}
-            aria-label="Dismiss message"
+            aria-label={t.dismiss}
             className="opacity-70 hover:opacity-100 p-0.5"
           >
             <X className="w-3.5 h-3.5" />

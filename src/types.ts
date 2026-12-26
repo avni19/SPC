@@ -1,3 +1,12 @@
+export type UserRole = 'owner' | 'staff';
+
+export interface AuthUser {
+  username: string;
+  name: string;
+  initials: string;
+  role: UserRole;
+}
+
 export type AppRoute =
   | 'dashboard'
   | 'sales-pos'
@@ -10,7 +19,8 @@ export type AppRoute =
   | 'reports'
   | 'employees'
   | 'audit'
-  | 'invoice-preview';
+  | 'invoice-preview'
+  | 'demo';
 
 export type PaymentMethod = 'UPI' | 'Cash' | 'Bank NEFT' | 'Credit';
 
