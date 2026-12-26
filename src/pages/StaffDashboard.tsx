@@ -103,14 +103,18 @@ export const StaffDashboard: React.FC = () => {
 
       {/* Today's Stats */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4">
+        <button
+          type="button"
+          onClick={() => setActiveRoute('invoice-preview')}
+          className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 text-left hover:bg-light-surface-container-low transition-colors"
+        >
           <div className="flex items-center gap-2 text-light-on-surface-variant mb-1">
             <FileText className="w-4 h-4" />
             <span className="font-body text-label-sm uppercase tracking-wide">{t.todayBills}</span>
           </div>
           <p className="font-headline text-display-sm text-light-on-surface">{todayInvoices.length}</p>
           <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">{t.invoicesCreated}</p>
-        </div>
+        </button>
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4">
           <div className="flex items-center gap-2 text-light-on-surface-variant mb-1">
             <IndianRupee className="w-4 h-4" />
