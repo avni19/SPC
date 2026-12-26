@@ -34,7 +34,7 @@ import {
 } from '../types';
 import { formatINR, nowShortTime, nowTimestampLabel } from '../utils/format';
 
-const STORAGE_KEY = 'spc_ledger_state_v5';
+const STORAGE_KEY = 'spc_ledger_state_v6';
 
 const REGISTERED_USERS: Array<AuthUser & { password: string }> = [
   { username: 'rahul', password: 'staff123', name: 'Rahul', initials: 'R', role: 'staff' },
