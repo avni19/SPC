@@ -195,9 +195,11 @@ export const TaxInvoicePreview: React.FC = () => {
           {/* 1. Letterhead & Invoice Meta */}
           <div className="p-6 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-start justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
-                <BrandMark size={28} />
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}spc-logo.png`}
+                alt="Shiv Pneumatic Company"
+                className="w-20 h-20 object-contain shrink-0"
+              />
               <div className="flex flex-col gap-1">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
                   {COMPANY_INFO.legalName}
