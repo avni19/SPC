@@ -6,7 +6,9 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.GITHUB_ACTIONS ? '/SPC/' : '/';
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -21,8 +23,8 @@ export default defineConfig(() => {
           background_color: '#F8FAFF',
           display: 'standalone',
           orientation: 'portrait-primary',
-          scope: '/',
-          start_url: '/',
+          scope: base,
+          start_url: base,
           icons: [
             {
               src: '/icon-192.png',
