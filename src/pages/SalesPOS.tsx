@@ -509,9 +509,14 @@ export const SalesPOS: React.FC = () => {
                 const out = p.stock === 0;
                 return (
                   <button key={p.id} type="button" onClick={() => addProductToBill(p.id)}
-                    className={`text-left p-2.5 rounded-sm border transition-colors flex flex-col justify-between gap-1 ${
+                    className={`text-left p-2.5 rounded-sm border transition-colors flex flex-col gap-1.5 ${
                       out ? 'border-light-error/40 bg-light-error-container/30' : 'border-light-outline-variant bg-light-surface hover:border-light-primary hover:bg-light-surface-container-low'
                     }`}>
+                    {p.image && (
+                      <div className="w-full h-20 rounded overflow-hidden bg-light-surface-container-low">
+                        <img src={p.image} alt={p.name} className="w-full h-full object-contain" />
+                      </div>
+                    )}
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-mono text-mono-sm text-light-on-surface-variant truncate">{p.id}</span>
                       <span className={`font-mono text-mono-sm tabular-nums shrink-0 ${out ? 'text-light-error' : 'text-success'}`}>
@@ -560,8 +565,16 @@ export const SalesPOS: React.FC = () => {
                     {billComputed.lines.map((line, idx) => (
                       <tr key={line.productId} className="hover:bg-light-surface-container-low/40">
                         <td className="px-4 py-3">
-                          <p className="font-body text-label-md text-light-on-surface">{line.prod.name}</p>
-                          <p className="font-mono text-mono-sm text-light-on-surface-variant">{line.productId} · {line.prod.gst}% GST</p>
+                          <div className="flex items-center gap-2.5">
+                            {line.prod.image && (
+                              <img src={line.prod.image} alt={line.prod.name}
+                                className="w-10 h-10 rounded object-contain border border-light-outline-variant bg-light-surface-container-low shrink-0" />
+                            )}
+                            <div>
+                              <p className="font-body text-label-md text-light-on-surface">{line.prod.name}</p>
+                              <p className="font-mono text-mono-sm text-light-on-surface-variant">{line.productId} · {line.prod.gst}% GST</p>
+                            </div>
+                          </div>
                         </td>
                         <td className="px-3 py-3 text-center">
                           <div className="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface">
