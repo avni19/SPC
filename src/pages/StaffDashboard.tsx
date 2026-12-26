@@ -86,7 +86,7 @@ export const StaffDashboard: React.FC = () => {
     { label: t.stock, icon: Warehouse, route: 'inventory-ledger' as const, color: 'bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-100' },
     { label: t.customers, icon: Users, route: 'customers' as const, color: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100' },
     { label: t.purchaseGrn, icon: Truck, route: 'purchases' as const, color: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100' },
-    { label: t.myInvoices, icon: FileText, route: 'invoice-preview' as const, color: 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' },
+    { label: t.myInvoices, icon: FileText, route: 'invoice-list' as const, color: 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' },
   ];
 
   return (
@@ -105,7 +105,7 @@ export const StaffDashboard: React.FC = () => {
       <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={() => setActiveRoute('invoice-preview')}
+          onClick={() => setActiveRoute('invoice-list')}
           className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 text-left hover:bg-light-surface-container-low transition-colors"
         >
           <div className="flex items-center gap-2 text-light-on-surface-variant mb-1">

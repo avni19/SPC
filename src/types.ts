@@ -19,6 +19,7 @@ export type AppRoute =
   | 'reports'
   | 'employees'
   | 'audit'
+  | 'invoice-list'
   | 'invoice-preview'
   | 'demo';
 

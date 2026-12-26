@@ -19,9 +19,10 @@ import { SalesPOS } from './pages/SalesPOS';
 import { StaffDashboard } from './pages/StaffDashboard';
 import { StockLedger } from './pages/StockLedger';
 import { TaxInvoicePreview } from './pages/TaxInvoicePreview';
+import { InvoiceList } from './pages/InvoiceList';
 import { Demo } from './pages/Demo';
 
-const STAFF_ALLOWED: string[] = ['dashboard', 'sales-pos', 'products', 'inventory-ledger', 'customers', 'purchases', 'invoice-preview'];
+const STAFF_ALLOWED: string[] = ['dashboard', 'sales-pos', 'products', 'inventory-ledger', 'customers', 'purchases', 'invoice-preview', 'invoice-list'];
 
 const AppContent: React.FC = () => {
   const { activeRoute, currentUser, setActiveRoute } = useStore();
@@ -58,6 +59,8 @@ const AppContent: React.FC = () => {
       return <EmployeesAudit />;
     case 'invoice-preview':
       return <TaxInvoicePreview />;
+    case 'invoice-list':
+      return <InvoiceList />;
     default:
       return isStaff ? <StaffDashboard /> : <ControlCentre />;
   }
