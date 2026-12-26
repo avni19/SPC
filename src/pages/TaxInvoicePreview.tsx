@@ -447,46 +447,8 @@ export const TaxInvoicePreview: React.FC = () => {
             </div>
           </div>
 
-          {/* 5. Bank Details, UPI QR & Authorized Signatory */}
-          <div className="p-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded border border-light-outline-variant bg-light-surface p-2 shrink-0 flex items-center justify-center">
-                <svg
-                  viewBox="0 0 36 36"
-                  width="64"
-                  height="64"
-                  fill="currentColor"
-                  className="text-light-on-surface"
-                  aria-label="UPI Payment QR"
-                >
-                  <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <rect x="5" y="5" width="4" height="4" />
-                  <rect x="24" y="2" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <rect x="27" y="5" width="4" height="4" />
-                  <rect x="2" y="24" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <rect x="5" y="27" width="4" height="4" />
-                  <rect x="15" y="4" width="3" height="3" />
-                  <rect x="19" y="8" width="3" height="3" />
-                  <rect x="15" y="15" width="6" height="6" />
-                  <rect x="4" y="16" width="4" height="3" />
-                  <rect x="25" y="16" width="4" height="3" />
-                  <rect x="16" y="25" width="4" height="4" />
-                  <rect x="24" y="24" width="4" height="4" />
-                  <rect x="30" y="29" width="4" height="4" />
-                </svg>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="font-body text-label-sm text-light-on-surface">Bank &amp; UPI Details</span>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  {COMPANY_INFO.bankName}
-                </p>
-                <p className="font-mono text-mono-sm text-light-on-surface tabular-nums">
-                  A/c: {COMPANY_INFO.accountNo} · IFSC: {COMPANY_INFO.ifsc}
-                </p>
-                <p className="font-mono text-mono-sm text-light-primary">UPI: {COMPANY_INFO.upiId}</p>
-              </div>
-            </div>
-
+          {/* 5. Authorized Signatory */}
+          <div className="p-6 flex justify-end">
             <div className="flex flex-col sm:items-end gap-4 max-w-sm">
               <p className="font-body text-body-sm text-light-on-surface-variant sm:text-right text-pretty">
                 Declaration: Goods once sold will not be taken back without original invoice. Subject to Bengaluru jurisdiction.
