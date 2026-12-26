@@ -4,23 +4,32 @@ import { useStore } from '../context/StoreContext';
 import { formatINR } from '../utils/format';
 
 export const InvoiceList: React.FC = () => {
-  const { invoices, openInvoicePreview, setActiveRoute } = useStore();
+  const { invoices, currentUser, openInvoicePreview, setActiveRoute } = useStore();
   const [search, setSearch] = useState('');
+  const isStaff = currentUser?.role === 'staff';
+  const myName = currentUser?.name ?? '';
+  // staff default: show only their bills; owner default: show all
+  const [showAll, setShowAll] = useState(!isStaff);
 
   const sorted = useMemo(
     () => [...invoices].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
     [invoices]
   );
 
+  const byScope = useMemo(
+    () => (showAll ? sorted : sorted.filter((inv) => inv.billedBy === myName)),
+    [sorted, showAll, myName]
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return sorted;
-    return sorted.filter(
+    if (!q) return byScope;
+    return byScope.filter(
       (inv) =>
         inv.id.toLowerCase().includes(q) ||
         inv.customerName.toLowerCase().includes(q)
     );
-  }, [sorted, search]);
+  }, [byScope, search]);
 
   return (
     <>
@@ -33,11 +42,41 @@ export const InvoiceList: React.FC = () => {
         >
           <ArrowLeft className="w-5 h-5 text-light-on-surface" />
         </button>
-        <h1 className="font-headline text-title-lg text-light-on-surface flex-1">All Invoices</h1>
+        <h1 className="font-headline text-title-lg text-light-on-surface flex-1">
+          {showAll ? 'All Invoices' : 'My Invoices'}
+        </h1>
         <span className="font-body text-body-sm text-light-on-surface-variant">{filtered.length} bills</span>
       </header>
 
-      <div className="px-4 pt-4 pb-2">
+      {/* scope toggle — only shown to staff */}
+      {isStaff && (
+        <div className="flex gap-2 px-4 pt-3">
+          <button
+            type="button"
+            onClick={() => setShowAll(false)}
+            className={`px-3 py-1.5 rounded-full font-body text-label-sm border transition-colors ${
+              !showAll
+                ? 'bg-light-primary text-light-on-primary border-light-primary'
+                : 'bg-transparent text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-low'
+            }`}
+          >
+            My Bills
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className={`px-3 py-1.5 rounded-full font-body text-label-sm border transition-colors ${
+              showAll
+                ? 'bg-light-primary text-light-on-primary border-light-primary'
+                : 'bg-transparent text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-low'
+            }`}
+          >
+            All Staff Bills
+          </button>
+        </div>
+      )}
+
+      <div className="px-4 pt-3 pb-2">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-light-on-surface-variant" />
           <input
@@ -52,7 +91,9 @@ export const InvoiceList: React.FC = () => {
 
       <main className="flex-1 overflow-y-auto px-4 pb-24">
         {filtered.length === 0 ? (
-          <p className="text-center font-body text-body-md text-light-on-surface-variant mt-16">No invoices found</p>
+          <p className="text-center font-body text-body-md text-light-on-surface-variant mt-16">
+            {showAll ? 'No invoices found' : 'No bills created by you yet'}
+          </p>
         ) : (
           <ul className="divide-y divide-light-outline-variant">
             {filtered.map((inv) => (
@@ -69,8 +110,10 @@ export const InvoiceList: React.FC = () => {
                     </span>
                     <span className="font-body text-body-sm text-light-on-surface-variant">
                       {new Date(inv.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                      {' · '}
-                      {inv.paymentMethod}
+                      {' · '}{inv.paymentMethod}
+                      {showAll && inv.billedBy && (
+                        <span className="ml-1 text-light-on-surface-variant/70"> · {inv.billedBy}</span>
+                      )}
                     </span>
                   </div>
                   <span className="font-headline text-title-md text-light-on-surface shrink-0">
