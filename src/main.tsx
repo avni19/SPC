@@ -5,4 +5,9 @@ import { registerSW } from 'virtual:pwa-register';
 
 registerSW({ immediate: true });
 
-createRoot(document.getElementById('root')!).render(<App />);
+const root = document.getElementById('root')!;
+try {
+  createRoot(root).render(<App />);
+} catch (e) {
+  root.innerHTML = `<pre style="color:red;padding:24px;font-size:14px;white-space:pre-wrap">${e}</pre>`;
+}
