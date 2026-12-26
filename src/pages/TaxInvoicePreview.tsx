@@ -58,12 +58,17 @@ const L = {
 };
 
 export const TaxInvoicePreview: React.FC = () => {
-  const { invoices, selectedInvoiceId, openInvoicePreview, setActiveRoute, showToast } = useStore();
+  const { invoices, products, selectedInvoiceId, openInvoicePreview, setActiveRoute, showToast } = useStore();
   const [copyType, setCopyType] = useState('Original for Recipient');
 
   const invoice = useMemo(
     () => invoices.find((inv) => inv.id === selectedInvoiceId) ?? invoices[0],
     [invoices, selectedInvoiceId]
+  );
+
+  const productImageMap = useMemo(
+    () => new Map(products.map((p) => [p.id, p.image])),
+    [products]
   );
 
   const hsnGroups = useMemo(() => {
@@ -304,10 +309,21 @@ export const TaxInvoicePreview: React.FC = () => {
                       {idx + 1}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-body text-label-lg text-light-on-surface">{item.name}</p>
-                      <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                        SKU: {item.productId} · Rack {item.rack}
-                      </p>
+                      <div className="flex items-center gap-3">
+                        {productImageMap.get(item.productId) && (
+                          <img
+                            src={productImageMap.get(item.productId)}
+                            alt={item.name}
+                            className="w-12 h-12 rounded border border-light-outline-variant object-contain bg-light-surface-container-low shrink-0"
+                          />
+                        )}
+                        <div>
+                          <p className="font-body text-label-lg text-light-on-surface">{item.name}</p>
+                          <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                            SKU: {item.productId} · Rack {item.rack}
+                          </p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">
                       {item.hsn}
